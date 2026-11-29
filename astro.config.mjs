@@ -2,6 +2,9 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { loadEnv } from 'vite';
+// Amazon Associates tag on every Amazon link (Kevin 2026-11-29 L3395 + L3397). Vendored copy of the master in
+// /home/deploy/bin/smp-amazon-link — refresh with `smp-amazon-link install .`, never edit it here.
+import smpAmazonAssociates from "./scripts/smp-amazon-link/astro.mjs";
 
 // Read .env too (git pushd builds without exporting it); CF Pages sets PUBLIC_SITE_URL as an env var.
 const fileEnv = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
@@ -12,7 +15,7 @@ const fileEnv = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '')
 // example.com and grep visibly) instead of shipping silently.
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || fileEnv.PUBLIC_SITE_URL || 'https://example.com',
-  integrations: [
+  integrations: [smpAmazonAssociates(), 
     sitemap({
       filter: (page) => !page.includes('/studio'),
       serialize(item) {
