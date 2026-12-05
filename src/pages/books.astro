@@ -11,7 +11,7 @@ import storeData from '../data/store-books.json';
 
 const data = await sanityClient.fetch(`{
   "page": *[_type == "booksPage"][0],
-  "shelly": *[_type == "book" && section == "shelly"] | order(order asc){_id, title, subtitle, author, cover, description, buyUrl, buyLabel},
+  "shelly": *[_type == "book" && section == "shelly"] | order(order asc){_id, title, subtitle, author, cover, description, story, buyUrl, buyLabel},
   "kevin": *[_type == "book" && section == "kevin"] | order(order asc){_id, title, author, cover, description, buyUrl, buyLabel},
   "ministries": *[_type == "ministry"] | order(order asc){name, summary, url, linkLabel}
 }`);
@@ -84,6 +84,15 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
                 : <p class="book-cta book-avail">{feature.buyLabel ?? 'Available worldwide everywhere books are sold'}</p>}
             </div>
           </article>
+          {feature.story?.body && (
+            <aside class="series-story" aria-labelledby="series-story-heading">
+              <h3 id="series-story-heading" class="eyebrow">{feature.story.heading ?? 'The story behind the series'}</h3>
+              {feature.story.quote && <p class="series-story-quote">{feature.story.quote}</p>}
+              <p class="book-text">{feature.story.body}</p>
+              {feature.story.attribution && <p class="series-story-by">&mdash; {feature.story.attribution}</p>}
+              {feature.story.linkUrl && <a class="link book-cta" href={feature.story.linkUrl}>{feature.story.linkLabel ?? 'Peek inside'}</a>}
+            </aside>
+          )}
           {more.length > 0 && (
             <ul class="books-grid">
               {more.map((b: any) => (
@@ -195,6 +204,11 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
   .cover-link { display: block; min-width: 0; }
   .checkout-note { margin: -8px 0 0; font-size: 13px; line-height: 1.4; color: var(--color-soft); }
   .band-dark .checkout-note { color: var(--color-on-dark-soft); }
+  .series-story { max-width: 680px; margin: clamp(40px, 6vw, 64px) auto 0; display: flex; flex-direction: column; gap: 16px; overflow-wrap: break-word; }
+  .series-story .eyebrow { margin: 0; }
+  .series-story-quote { font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; margin: 0; }
+  .series-story-by { font-family: var(--font-display); font-style: italic; font-size: 18px; margin: 0; }
+  .series-story .book-cta { align-self: flex-start; }
   .review-link { font-size: 14px; color: inherit; opacity: 0.85; text-decoration: underline; text-underline-offset: 3px; }
   .band-dark .review-link { color: var(--color-on-dark-soft); }
   .book-avail { font-weight: 700; color: var(--color-gold); margin: 0; }
