@@ -62,6 +62,7 @@ const og = yt || !ep.thumbnail
           <p class="eyebrow"><a href="/podcast/">{show.title}</a> · Season {ep.season ?? 1} · Episode {ep.episodeNumber} · Coming in 2027</p>
           <h1 class="type-h2">{ep.title}</h1>
           {ep.description && <p class="type-lead">{ep.description}</p>}
+          {ep.relatedLink?.href && <p><a class="link" href={ep.relatedLink.href}>{ep.relatedLink.label || 'Go deeper'} →</a></p>}
           {(yt || listenLinks.length > 0) && (
             <div class="btn-row">
               {yt && <a class="btn btn-primary" href={`https://www.youtube.com/watch?v=${yt}`} rel="noopener" target="_blank">Watch on YouTube</a>}
