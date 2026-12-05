@@ -173,9 +173,9 @@ const ICONS: Record<string, string> = {
         <div class="footer-smp-row">
         <p class="footer-smp-statement">Spirit Media Publishing publishes Christian books and the Father's Heart Bible™ in Divine Voice™ Color. We deliver them through The Believer's Library: one app for every believer worldwide providing free Bibles and access to all Christian books.</p>
         <ul class="footer-smp-links">
-          <li><a href="https://spiritmediapublishing.com"><img src="https://assets.spiritmediapublishing.com/spirit-media-publishing/smp-logo-square-512.png" alt="Spirit Media Publishing" width="56" height="56" loading="lazy" decoding="async" /><span>spiritmediapublishing.com</span></a></li>
-          <li><a href="https://fathersheartbible.com"><img src="https://fathersheartbible.com/apple-touch-icon.png" alt="Father's Heart Bible" width="56" height="56" loading="lazy" decoding="async" /><span>fathersheartbible.com</span></a></li>
-          <li><a href="https://thebelieverslibrary.com"><img src="https://assets.spiritmediapublishing.com/TBL/app/icon/red2-square-180.png" alt="The Believer's Library" width="56" height="56" loading="lazy" decoding="async" /><span>thebelieverslibrary.com</span></a></li>
+          <li><a href="https://spiritmediapublishing.com" aria-label="Spirit Media Publishing"><img src="https://assets.spiritmediapublishing.com/spirit-media-publishing/smp-logo-square-512.png" alt="Spirit Media Publishing" width="56" height="56" loading="lazy" decoding="async" /><span>spiritmediapublishing.com</span></a></li>
+          <li><a href="https://fathersheartbible.com" aria-label="Father's Heart Bible"><img src="https://fathersheartbible.com/apple-touch-icon.png" alt="Father's Heart Bible" width="56" height="56" loading="lazy" decoding="async" /><span>fathersheartbible.com</span></a></li>
+          <li><a href="https://thebelieverslibrary.com" aria-label="The Believer's Library"><img src="https://assets.spiritmediapublishing.com/TBL/app/icon/red2-square-180.png" alt="The Believer's Library" width="56" height="56" loading="lazy" decoding="async" /><span>thebelieverslibrary.com</span></a></li>
         </ul>
         </div>
         <div class="footer-smp-contact">
@@ -254,6 +254,8 @@ const ICONS: Record<string, string> = {
       .footer-smp-links img { display: block; width: 56px; height: 56px; border-radius: 12px; }
       .footer-smp-links a, .footer-smp-phone { color: var(--color-on-dark); text-decoration: none; overflow-wrap: anywhere; }
       .footer-smp-links a:hover, .footer-smp-phone:hover { color: var(--color-gold); }
+      /* Kevin 2026-12-05 "Link icons and urls in the footer": icon + URL are one link; hover underlines the URL text. */
+      .footer-smp-links a:hover span, .footer-smp-links a:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
       /* Kevin 2026-12-05 ~17:55Z: desktop = icons beside the statement (shorter footer); mobile keeps the stack. */
       @media (min-width: 768px) {
         .footer-smp-row { display: flex; align-items: center; gap: 32px; margin-bottom: 16px; }
