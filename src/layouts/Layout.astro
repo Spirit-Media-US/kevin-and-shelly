@@ -295,25 +295,24 @@ const ICONS: Record<string, string> = {
       </script>
     )}
 
-    <!-- Deferred third-party JS (Trait 5) — fill GA4 ID when the property is created.
+    <!-- Deferred third-party JS (Trait 5): GA4 G-D65RTP8N2X (pmseoaeo 2026-12-05) -->
     <script is:inline>
       const loadAnalytics = () => {
         if (window._smpAnalyticsLoaded) return;
         window._smpAnalyticsLoaded = true;
         const s = document.createElement('script');
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=GTM_ID';
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-D65RTP8N2X';
         s.async = true;
         document.head.appendChild(s);
         window.dataLayer = window.dataLayer || [];
         function gtag(){ window.dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', 'GTM_ID');
+        gtag('config', 'G-D65RTP8N2X');
       };
       ['scroll', 'click', 'touchstart', 'keydown', 'mousemove'].forEach((e) =>
         window.addEventListener(e, loadAnalytics, { once: true, passive: true })
       );
       setTimeout(loadAnalytics, 8000);
     </script>
-    -->
   </body>
 </html>
