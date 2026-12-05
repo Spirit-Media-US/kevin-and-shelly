@@ -1,5 +1,5 @@
 ---
-// Books (Kevin 2026-10-14): New from Shelly (Zacchaeus, large, with description) → Kevin's books →
+// Books (Kevin 2026-12-05): Shelly's books (left) | Kevin's books (right), stacked Shelly-then-Kevin on mobile →
 // Father's Heart Bible section (the FHB homepage marquee + FATHER/SON/SPIRIT + back-cover copy +
 // buttons + tagline, every FHB link going to the print page) → Spirit Media Publishing + FHB cards.
 // Covers sit on charcoal bands; the FHB 3D covers sit on stone, as on fathersheartbible.com.
@@ -16,7 +16,8 @@ const data = await sanityClient.fetch(`{
   "ministries": *[_type == "ministry"] | order(order asc){name, summary, url, linkLabel}
 }`);
 const { page, shelly, kevin, ministries } = data;
-const feature = shelly?.[0];
+const story = (shelly ?? []).find((b: any) => b.story?.body)?.story;
+const firstShelly = shelly?.[0];
 // One page, one checkout per book (Kevin 2026-12-05 master plan): every book with a row in
 // author-books.json links cover + title + Buy to its page on The Believer's Library (TBL); this site
 // carries no copied book page. Sanity doc _id = "book-" + slug.
@@ -36,7 +37,10 @@ const ratio = (b: any) => {
   const m = /-(\d+)x(\d+)-/.exec(b?.cover?.asset?._ref ?? '');
   return m ? Number(m[2]) / Number(m[1]) : b?.cover ? 1.5 : 1;
 };
-const more = (shelly ?? []).slice(1);
+const columns = [
+  { key: 'shelly', heading: "Shelly's Books", author: 'Shelly White', books: shelly ?? [] },
+  { key: 'kevin', heading: page?.kevinHeading ?? "Kevin's Books", author: 'Kevin White', books: kevin ?? [] },
+].filter((c) => c.books.length > 0);
 const FHB_PRINT = 'https://fathersheartbible.com/print/';
 const FHB_READ = 'https://fathersheartbible.com/read/';
 ---
@@ -44,7 +48,7 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
 <Layout title="Books | Kevin and Shelly White" description="Books by Shelly White and Kevin White, and the Father's Heart Bible in Divine Voice Color, published by Spirit Media Publishing. Available worldwide everywhere books are sold.">
   <Fragment slot="head">
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
-    {feature && <link rel="preload" as="image" href={cover(feature, 640)} imagesrcset={`${cover(feature, 420)} 420w, ${cover(feature, 640)} 640w`} imagesizes="(max-width: 820px) 80vw, 520px" fetchpriority="high" />}
+    {firstShelly && <link rel="preload" as="image" href={cover(firstShelly, 280)} imagesrcset={`${cover(firstShelly, 280)} 1x, ${cover(firstShelly, 560)} 2x`} fetchpriority="high" />}
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
@@ -58,90 +62,56 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
   </Fragment>
 
   <main id="main-content">
-    <!-- One system for every section: .section-title heading, .book-title for each book,
-         .book-text for every description (Kevin 2026-10-14: "the sections need to be uniform"). -->
-    {feature && (
-      <section class="band band-dark" aria-labelledby="new-heading">
-        <div class="container-site section">
-          <h1 id="new-heading" class="type-h2 section-title">{page?.newLabel ?? 'New from Shelly'}</h1>
-          <article class="book-row book-row--feature">
-            {tblOf(feature) ? <a class="cover-link" href={tblOf(feature)} rel="noopener"><img class="book-cover" src={cover(feature, 640)} srcset={`${cover(feature, 420)} 420w, ${cover(feature, 640)} 640w`}
-              sizes="(max-width: 820px) 80vw, 420px" width="640" height={Math.round(640 * ratio(feature))}
-              alt={feature.cover?.alt ?? `${feature.title} cover`} fetchpriority="high" loading="eager" decoding="async" /></a>
-              : <img class="book-cover" src={cover(feature, 640)} srcset={`${cover(feature, 420)} 420w, ${cover(feature, 640)} 640w`}
-              sizes="(max-width: 820px) 80vw, 420px" width="640" height={Math.round(640 * ratio(feature))}
-              alt={feature.cover?.alt ?? `${feature.title} cover`} fetchpriority="high" loading="eager" decoding="async" />}
-            <div class="stack">
-              <h2 class="book-title">{tblOf(feature) ? <a href={tblOf(feature)} rel="noopener">{feature.title}</a> : feature.title}</h2>
-              <p class="book-author">{feature.author}</p>
-              <div class="book-text">{(feature.description ?? '').split('\n\n').map((p: string) => <p>{p}</p>)}</div>
-              {tblOf(feature)
-                ? <><a class="link book-cta" href={tblOf(feature)} rel="noopener">Buy now</a>
-                  <p class="checkout-note">Secure checkout at The Believer&rsquo;s Library · Sold by Spirit Media Publishing</p>
-                  <a class="review-link" href={`${tblOf(feature)}#reviews`} rel="noopener">Read or write a review on The Believer&rsquo;s Library</a></>
-                : feature.buyUrl
-                ? <a class="link book-cta" href={feature.buyUrl} rel="noopener" target="_blank">{feature.buyLabel ?? 'Get the book'}</a>
-                : <p class="book-cta book-avail">{feature.buyLabel ?? 'Available worldwide everywhere books are sold'}</p>}
-            </div>
-          </article>
-          {feature.story?.body && (
-            <aside class="series-story" aria-labelledby="series-story-heading">
-              <h3 id="series-story-heading" class="eyebrow">{feature.story.heading ?? 'The story behind the series'}</h3>
-              {feature.story.quote && <p class="series-story-quote">{feature.story.quote}</p>}
-              <p class="book-text">{feature.story.body}</p>
-              {feature.story.attribution && <p class="series-story-by">&mdash; {feature.story.attribution}</p>}
-              {feature.story.linkUrl && <a class="link book-cta" href={feature.story.linkUrl}>{feature.story.linkLabel ?? 'Peek inside'}</a>}
-            </aside>
-          )}
-          {more.length > 0 && (
-            <ul class="books-grid">
-              {more.map((b: any) => (
-                <li class="book-row">
-                  {(() => { const img = <img class="book-cover" src={cover(b, 360)} width="360" height={Math.round(360 * ratio(b))} loading="lazy" decoding="async" alt={b.cover?.alt ?? `${b.title} cover`} />;
-                    return tblOf(b) ? <a class="cover-link" href={tblOf(b)} rel="noopener">{img}</a> : img; })()}
-                  <div class="stack">
-                    <h3 class="book-title">{tblOf(b) ? <a href={tblOf(b)} rel="noopener">{b.title}</a> : b.title}</h3>
-                    <p class="book-author">{b.author}</p>
-                    {b.description && <p class="book-text">{b.description}</p>}
-                    {tblOf(b)
-                      ? <><a class="link book-cta" href={tblOf(b)} rel="noopener">Buy now</a>
-                  <p class="checkout-note">Secure checkout at The Believer&rsquo;s Library · Sold by Spirit Media Publishing</p>
-                        <a class="review-link" href={`${tblOf(b)}#reviews`} rel="noopener">Read or write a review on The Believer&rsquo;s Library</a></>
-                      : b.buyUrl && <a class="link book-cta" href={b.buyUrl} rel="noopener" target="_blank">{b.buyLabel ?? 'Get the book'}</a>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
+    <!-- Two equal columns (Kevin 2026-12-05: "shelly column on left and kevin column on the right then on
+         mobile shelly then kevin"). Replaces the old single-book "New from Shelly" feature. Every book uses
+         the SAME card: cover, title, Buy now, checkout note, review link. Order = Sanity order. -->
+    <section class="band band-dark" aria-labelledby="books-heading">
+      <div class="container-site section">
+        <h1 id="books-heading" class="visually-hidden">Books by Shelly White and Kevin White</h1>
+        <div class="author-cols">
+          {columns.map((col) => (
+            <section class="author-col" aria-labelledby={`${col.key}-heading`}>
+              <header class="col-head">
+                <h2 id={`${col.key}-heading`} class="type-h2 section-title">{col.heading}</h2>
+                <p class="book-author">{col.author}</p>
+              </header>
+              {col.key === 'shelly' && story?.body && (
+                <aside class="series-story" aria-labelledby="series-story-heading">
+                  <h3 id="series-story-heading" class="eyebrow">{story.heading ?? 'The story behind the series'}</h3>
+                  {story.quote && <p class="series-story-quote">{story.quote}</p>}
+                  <p class="book-text">{story.body}</p>
+                  {story.attribution && <p class="series-story-by">&mdash; {story.attribution}</p>}
+                  {story.linkUrl && <a class="link book-cta" href={story.linkUrl}>{story.linkLabel ?? 'Peek inside'}</a>}
+                  <a class="link book-cta" href="/blog/why-zacchaeus-has-to-pee/">Read Shelly&rsquo;s story &rarr;</a>
+                </aside>
+              )}
+              <ul class="book-list">
+                {col.books.map((b: any, i: number) => {
+                  const eager = i === 0;
+                  const img = <img class="book-cover" src={cover(b, 280)} srcset={`${cover(b, 280)} 1x, ${cover(b, 560)} 2x`} width="280" height={Math.round(280 * ratio(b))}
+                    loading={eager ? 'eager' : 'lazy'} fetchpriority={eager && col.key === 'shelly' ? 'high' : undefined} decoding="async" alt={b.cover?.alt ?? `${b.title} cover`} />;
+                  return (
+                    <li class="shelf-card">
+                      {tblOf(b) ? <a class="cover-link" href={tblOf(b)} rel="noopener">{img}</a> : img}
+                      <div class="card-body">
+                        <h3 class="book-title">{tblOf(b) ? <a href={tblOf(b)} rel="noopener">{b.title}</a> : b.title}</h3>
+                        {tblOf(b)
+                          ? <><a class="link book-cta" href={tblOf(b)} rel="noopener">Buy now</a>
+                            <p class="checkout-note">Secure checkout at The Believer&rsquo;s Library · Sold by Spirit Media Publishing</p>
+                            <a class="review-link" href={`${tblOf(b)}#reviews`} rel="noopener">Read or write a review on The Believer&rsquo;s Library</a></>
+                          : b.buyUrl
+                          ? <a class="link book-cta" href={b.buyUrl} rel="noopener" target="_blank">{b.buyLabel ?? 'Get the book'}</a>
+                          : <p class="book-cta book-avail">{b.buyLabel ?? 'Available worldwide everywhere books are sold'}</p>}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
         </div>
-      </section>
-    )}
-
-    {kevin?.length > 0 && (
-      <section class="band band-dark band-divided" aria-labelledby="kevin-heading">
-        <div class="container-site section">
-          <h2 id="kevin-heading" class="type-h2 section-title">{page?.kevinHeading ?? "Kevin's Books"}</h2>
-          <ul class="books-grid">
-            {kevin.map((b: any) => (
-              <li class="book-row">
-                {(() => { const img = <img class="book-cover" src={cover(b, 360)} width="360" height={Math.round(360 * ratio(b))} loading="lazy" decoding="async" alt={b.cover?.alt ?? `${b.title} cover`} />;
-                  return tblOf(b) ? <a class="cover-link" href={tblOf(b)} rel="noopener">{img}</a> : img; })()}
-                <div class="stack">
-                  <h3 class="book-title">{tblOf(b) ? <a href={tblOf(b)} rel="noopener">{b.title}</a> : b.title}</h3>
-                  <p class="book-author">{b.author}</p>
-                  <p class="book-text">{b.description}</p>
-                  {tblOf(b)
-                    ? <><a class="link book-cta" href={tblOf(b)} rel="noopener">Buy now</a>
-                  <p class="checkout-note">Secure checkout at The Believer&rsquo;s Library · Sold by Spirit Media Publishing</p>
-                      <a class="review-link" href={`${tblOf(b)}#reviews`} rel="noopener">Read or write a review on The Believer&rsquo;s Library</a></>
-                    : b.buyUrl && <a class="link book-cta" href={b.buyUrl} rel="noopener" target="_blank">{b.buyLabel ?? 'Get the book'}</a>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
+      </div>
+    </section>
 
     <!-- Father's Heart Bible — same marquee, chips and back-cover copy as fathersheartbible.com -->
     <section class="band band-light" aria-labelledby="fhb-heading">
@@ -184,17 +154,23 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
   .section { display: grid; gap: 28px; }
   .section-title { margin: 0; }
   .band-divided { border-top: 1px solid var(--color-line-dark); }
-  /* Every book uses the same row: cover left, text right. The feature only gets a bigger cover. */
-  .book-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: start; }
-  .book-row--feature { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-  @media (max-width: 820px) { .book-row--feature { grid-template-columns: 1fr; } .book-row--feature .book-cover { max-width: 80vw; } }
-  @media (max-width: 480px) { .book-row { grid-template-columns: 110px minmax(0, 1fr); gap: 18px; } }
-  /* Must come after the 480px .book-row rule (same specificity) so the feature cover stays large on phones. */
-  @media (max-width: 480px) { .book-row--feature { grid-template-columns: minmax(0, 1fr); gap: 24px; } .book-row--feature .book-cover { max-width: min(100%, 320px); } }
-  .books-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 48px 48px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* Two equal author columns >=900px; stacked (Shelly first) below. */
+  .author-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(56px, 8vw, 72px); }
+  @media (min-width: 900px) { .author-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px); align-items: start; } }
+  .author-col { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .col-head { display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid var(--color-line-dark); }
+  .book-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 32px; }
+  /* One card for every book: fixed cover column, text beside it. */
+  .shelf-card { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 480px) { .shelf-card { grid-template-columns: 116px minmax(0, 1fr); gap: 16px; } }
+  .book-cover { display: block; width: 100%; height: auto; }
+  .card-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow-wrap: break-word; }
+  .card-body .checkout-note { margin: -4px 0 0; }
   .book-title a { color: inherit; text-decoration: none; }
   .book-title a:hover { text-decoration: underline; }
   .book-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; margin: 0; }
+  .card-body .book-title { font-size: clamp(21px, 2vw, 26px); }
   .book-author { margin: 0; font-weight: 700; font-size: 15px; letter-spacing: 0.02em; color: var(--color-soft); }
   .band-dark .book-author { color: var(--color-on-dark-soft); }
   .book-text { font-size: 17px; line-height: 1.65; color: var(--color-soft); margin: 0; }
@@ -204,7 +180,7 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
   .cover-link { display: block; min-width: 0; }
   .checkout-note { margin: -8px 0 0; font-size: 13px; line-height: 1.4; color: var(--color-soft); }
   .band-dark .checkout-note { color: var(--color-on-dark-soft); }
-  .series-story { max-width: 680px; margin: clamp(40px, 6vw, 64px) auto 0; display: flex; flex-direction: column; gap: 16px; overflow-wrap: break-word; }
+  .series-story { display: flex; flex-direction: column; gap: 16px; overflow-wrap: break-word; }
   .series-story .eyebrow { margin: 0; }
   .series-story-quote { font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; margin: 0; }
   .series-story-by { font-family: var(--font-display); font-style: italic; font-size: 18px; margin: 0; }
