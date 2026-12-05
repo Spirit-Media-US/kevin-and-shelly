@@ -37,7 +37,7 @@ const paras = (show.description ?? '').split('\n\n');
         <img class="show-art" src={art(1000)} srcset={artSrcset} sizes="(max-width: 820px) 100vw, 600px" width="1000" height="737"
           alt={show.artwork?.alt ?? show.title} fetchpriority="high" loading="eager" decoding="async" />
         <div class="stack">
-          <p class="eyebrow">The podcast · {show.schedule}</p>
+          <p class="eyebrow">The podcast{show.schedule && ` · ${show.schedule}`}</p>
           <h1 class="type-hero">{show.title}</h1>
           <p class="type-lead">{show.tagline}</p>
           {show.listenLinks?.length > 0 && (
