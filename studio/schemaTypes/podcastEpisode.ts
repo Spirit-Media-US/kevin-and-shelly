@@ -14,6 +14,7 @@ export default {
     { name: 'youtubeUrl', title: 'YouTube link', type: 'url', description: 'Paste the video link when the episode launches. The site then uses the YouTube thumbnail and video.' },
     { name: 'thumbnail', title: 'Thumbnail (1920×1080, used until the YouTube link is added)', type: 'image', fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }] },
     { name: 'description', title: 'Summary (2–3 sentences, shown on site for search)', type: 'text', rows: 4 },
+    { name: 'seoDescription', title: 'SEO description (optional)', type: 'text', rows: 3, description: 'Search/share description, 140-160 characters. Leave empty to use a shortened version of the summary.', validation: (Rule: any) => Rule.max(165) },
     { name: 'scriptureRef', title: 'Scripture reference', type: 'string', description: 'e.g. Luke 15:20' },
     { name: 'scriptureText', title: 'Scripture text (Father\'s Heart Bible)', type: 'text', rows: 3 },
     { name: 'scriptureUrl', title: 'Scripture link (Father\'s Heart Bible reader)', type: 'url' },

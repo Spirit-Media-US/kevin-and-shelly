@@ -3,9 +3,10 @@
 // the Father's Heart Bible + Spirit Media Publishing on a dark band with links to both.
 import Layout from '../layouts/Layout.astro';
 import { sanityClient, urlFor } from '../lib/sanity';
+import { breadcrumbs, KEVIN, SHELLY, trimDescription } from '../lib/site';
 
 const page = await sanityClient.fetch(`*[_type == "storyPage"][0]{
-  heading, intro, heroImage,
+  heading, intro, seoDescription, heroImage,
   chapters[]{heading, body, image},
   ministries[]->{name, summary, url, linkLabel, image}
 }`);
@@ -23,7 +24,7 @@ const heroSrc = (w: number) => urlFor(page.heroImage).width(w).height(Math.round
 const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000)} 2000w`;
 ---
 
-<Layout title="Our Story | Kevin and Shelly White" description={page.intro}>
+<Layout title="Our Testimony of Revival | Kevin and Shelly White" description={page.seoDescription || trimDescription(page.intro)}>
   <Fragment slot="head">
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <link rel="preload" as="image" href={heroSrc(1200)} imagesrcset={heroSrcset} imagesizes="100vw" fetchpriority="high" />
@@ -31,8 +32,10 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
       name: 'Our Story',
-      about: [{ '@type': 'Person', name: 'Kevin White' }, { '@type': 'Person', name: 'Shelly White' }],
+      url: 'https://kevinandshelly.com/story/',
+      about: [KEVIN, SHELLY],
     })}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(['Our Story', '/story/']))}></script>
   </Fragment>
 
   <main id="main-content">

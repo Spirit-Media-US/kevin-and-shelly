@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { sanityClient } from '../lib/sanity';
+import { breadcrumbs } from '../lib/site';
 
 const rawSanityPosts = await sanityClient.fetch(`
   *[_type == "blogPost"] | order(publishDate desc) {
@@ -34,9 +35,10 @@ const ALL_TAGS: string[] = [...new Set<string>(sanityPostsFormatted.flatMap((p: 
 ---
 
 <Layout
-  title="Blog | Kevin and Shelly"
-  description="Stories from Kevin and Shelly White about knowing God as Father, the moments that shaped their faith, and the heart behind Shelly's children's books."
-  ogImage="https://cdn.sanity.io/images/a53g9qeq/production/4ae68e80c4f86290e7592129b146e7c662fde56b-1600x2400.jpg?w=1200&h=630&fit=crop"
+  title="Blog | Stories from Kevin and Shelly White"
+  description="Christian testimony and Bible stories from Kevin and Shelly White: surrender, knowing our Father's love, and the giggles behind Shelly's funny children's books."
+  ogImage="https://cdn.sanity.io/images/a53g9qeq/production/4ae68e80c4f86290e7592129b146e7c662fde56b-1600x2400.jpg?w=1200&h=630&fit=crop&fm=jpg&q=80"
+  ogImageAlt="Kevin and Shelly White on a bridge"
 >
   <Fragment slot="head">
     <meta name="keywords" content="Kevin and Shelly blog" />
@@ -45,10 +47,11 @@ const ALL_TAGS: string[] = [...new Set<string>(sanityPostsFormatted.flatMap((p: 
       "@context": "https://schema.org",
       "@type": "Blog",
       "name": "Kevin and Shelly Blog",
-      "url": "https://kevinandshelly.com/blog",
-      "description": "Stories from Kevin and Shelly White about knowing God as Father, the moments that shaped their faith, and the heart behind Shelly's children's books.",
+      "url": "https://kevinandshelly.com/blog/",
+      "description": "Christian testimony and Bible stories from Kevin and Shelly White: surrender, knowing our Father's love, and the giggles behind Shelly's funny children's books.",
       "publisher": { "@type": "Organization", "name": "Kevin and Shelly", "url": "https://kevinandshelly.com" }
     })}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(['Blog', '/blog/']))}></script>
   </Fragment>
   <main id="main-content">
 

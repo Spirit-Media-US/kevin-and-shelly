@@ -3,6 +3,7 @@ import RelatedPosts from '../../components/RelatedPosts.astro';
 import ShareBar from '../../components/ShareBar.astro';
 import Layout from '../../layouts/Layout.astro';
 import { sanityClient, urlFor } from '../../lib/sanity';
+import { breadcrumbs, ogFill, getSettings, ORIGIN, STORY_URL, trimDescription } from '../../lib/site';
 
 // Static site — pre-render all blog posts from Sanity at build time
 export async function getStaticPaths() {
@@ -87,6 +88,16 @@ const heroDims = (() => {
   return m ? { w: Number(m[1]), h: Number(m[2]) } : null;
 })();
 const heroIsWide = !heroDims || heroDims.w / heroDims.h >= 1.3;
+// Share image only (SEO/OG audit 2026-12-05): exactly 1200x630 JPG. Wide photos crop (hotspot-aware);
+// square/portrait images (book covers) are FILLED on charcoal so the cover title is never cut off.
+const ogImage = post.heroImage
+  ? (heroIsWide
+      ? urlFor(post.heroImage).width(1200).height(630).fit('crop').format('jpg').quality(80).url()
+      : ogFill(post.heroImage))
+  : undefined;
+const postUrl = `${ORIGIN}/blog/${post.slug.current}/`;
+const settings = await getSettings();
+const publisherLogo = settings?.logo ? urlFor(settings.logo).height(60).format('png').url() : undefined;
 // CHANGE THIS: Match the schema's initialValue for author
 const author = post.author || 'Kevin and Shelly White';
 const tags = post.tags || [];
@@ -96,26 +107,34 @@ const bodyHtml = renderPortableText(post.body);
 
 <Layout
   title={post.seoTitle || `${post.title} | Kevin and Shelly Blog`}
-  description={post.seoDescription || post.excerpt || 'Read this article on the Kevin and Shelly blog'}
-  ogImage={heroImage}
+  description={post.seoDescription || trimDescription(post.excerpt) || 'Read this article on the Kevin and Shelly blog'}
+  ogImage={ogImage ?? heroImage}
+  ogImageAlt={post.heroImage?.alt ?? post.title}
+  ogType="article"
 >
   <Fragment slot="head">
     <meta name="robots" content="index, follow" />
-    <meta property="og:type" content="article" />
     <meta property="article:author" content={author} />
     <meta property="article:published_time" content={post.publishDate} />
+    {post._updatedAt && <meta property="article:modified_time" content={post._updatedAt} />}
     {tags.length > 0 && <meta property="article:section" content={tags[0]} />}
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": post.title,
-      "description": post.excerpt || post.title,
-      "image": heroImage,
-      "author": { "@type": "Person", "name": author },
-      "publisher": { "@type": "Organization", "name": "Kevin and Shelly", "url": "https://kevinandshelly.com" },
-      "url": `https://kevinandshelly.com/blog/${post.slug.current}`,
-      "datePublished": post.publishDate
+      "description": post.seoDescription || post.excerpt || post.title,
+      "image": ogImage ?? heroImage,
+      "author": { "@type": "Person", "name": author, "url": STORY_URL },
+      "publisher": {
+        "@type": "Organization", "name": "Kevin and Shelly", "url": ORIGIN,
+        ...(publisherLogo ? { "logo": { "@type": "ImageObject", "url": publisherLogo } } : {}),
+      },
+      "url": postUrl,
+      "mainEntityOfPage": { "@type": "WebPage", "@id": postUrl },
+      "datePublished": post.publishDate,
+      "dateModified": post._updatedAt || post.publishDate
     })}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(['Blog', '/blog/'], [post.title, `/blog/${post.slug.current}/`]))}></script>
   </Fragment>
 
   <main id="main-content">

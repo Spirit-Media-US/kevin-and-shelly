@@ -3,7 +3,7 @@
 // listen links, then every episode as a card (thumbnail, title, summary) linking to its own page.
 import Layout from '../layouts/Layout.astro';
 import { sanityClient, urlFor } from '../lib/sanity';
-import { EPISODE_FIELDS, EPISODE_FILTER, episodeThumb } from '../lib/site';
+import { breadcrumbs, ogFill, EPISODE_FIELDS, EPISODE_FILTER, episodeThumb, trimDescription } from '../lib/site';
 
 const data = await sanityClient.fetch(`{
   "show": *[_type == "podcastShow"][0],
@@ -13,9 +13,12 @@ const { show, episodes } = data;
 const art = (w: number) => urlFor(show.artwork).width(w).format('webp').quality(80).url();
 const artSrcset = `${art(640)} 640w, ${art(1000)} 1000w`;
 const paras = (show.description ?? '').split('\n\n');
+const seoDescription = show.seoDescription || trimDescription(paras[0]);
+// Share image (SEO/OG audit 2026-12-05): the show art FILLED to 1200x630 on charcoal, never cropped.
+const ogImage = show.artwork ? ogFill(show.artwork) : undefined;
 ---
 
-<Layout title="Revived by Our Father's Love Podcast | Kevin and Shelly White" description={paras[0]}>
+<Layout title="Daily Affirmations & Prayer | Revived by Our Father's Love" description={seoDescription} ogImage={ogImage} ogImageAlt={show.artwork?.alt ?? show.title}>
   <Fragment slot="head">
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <link rel="preload" as="image" href={art(1000)} imagesrcset={artSrcset} imagesizes="(max-width: 820px) 100vw, 600px" fetchpriority="high" />
@@ -23,12 +26,13 @@ const paras = (show.description ?? '').split('\n\n');
       '@context': 'https://schema.org',
       '@type': 'PodcastSeries',
       name: show.title,
-      description: paras[0],
+      description: seoDescription,
       url: new URL('/podcast/', Astro.site ?? Astro.url).href,
       author: [{ '@type': 'Person', name: 'Kevin White' }, { '@type': 'Person', name: 'Shelly White' }],
       publisher: { '@type': 'Organization', name: 'Spirit Media Publishing' },
       hasPart: episodes.map((ep: any) => ({ '@type': 'PodcastEpisode', name: ep.title, episodeNumber: ep.episodeNumber, url: new URL(`/podcast/${ep.slug}/`, Astro.site ?? Astro.url).href })),
     })}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(['Podcast', '/podcast/']))}></script>
   </Fragment>
 
   <main id="main-content">

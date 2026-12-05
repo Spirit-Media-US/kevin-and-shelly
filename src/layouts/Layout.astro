@@ -14,6 +14,12 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  /** og:image pixel size + alt (defaults: 1200x630, the share image's alt). */
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
+  /** og:type — 'website' (default) or 'article' for blog posts. */
+  ogType?: string;
   noindex?: boolean;
   /** Home page: header floats over the hero photo on a semi-transparent charcoal bar (white logo). */
   overlayHeader?: boolean;
@@ -22,7 +28,11 @@ const settings = await getSettings();
 const {
   title,
   description = settings?.seoDescription ?? '',
-  ogImage = settings?.ogImage ? urlFor(settings.ogImage).width(1200).height(630).format('jpg').quality(80).url() : undefined,
+  ogImage = settings?.ogImage ? urlFor(settings.ogImage).width(1200).height(630).fit('crop').format('jpg').quality(80).url() : undefined,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
+  ogImageAlt = settings?.ogImage?.alt ?? SITE_NAME,
+  ogType = 'website',
   noindex = false,
   overlayHeader = false,
 } = Astro.props;
@@ -71,10 +81,17 @@ const ICONS: Record<string, string> = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content={String(ogImageWidth)} />}
+    {ogImage && <meta property="og:image:height" content={String(ogImageHeight)} />}
+    {ogImage && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {ogImage && <meta name="twitter:image:alt" content={ogImageAlt} />}
 
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',

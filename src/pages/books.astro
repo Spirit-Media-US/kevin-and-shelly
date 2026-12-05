@@ -8,6 +8,7 @@ import Layout from '../layouts/Layout.astro';
 import { sanityClient, urlFor } from '../lib/sanity';
 import authorBooks from '../data/author-books.json';
 import storeData from '../data/store-books.json';
+import { breadcrumbs, ogFill } from '../lib/site';
 
 const data = await sanityClient.fetch(`{
   "page": *[_type == "booksPage"][0],
@@ -27,6 +28,11 @@ const UTM = '?utm_source=kevinandshelly&utm_medium=referral&utm_campaign=author-
 const tblOf = (b: any) => (authorBooks.books.some((r: any) => r.slug === slugOf(b)) ? `${TBL}${slugOf(b)}${UTM}` : null);
 const store = (b: any) => (storeData as any).books?.[slugOf(b)];
 const isbnOf = (b: any) => store(b)?.editions?.find((e: any) => e.isbn)?.isbn;
+// Offer price only where the store data carries a real one (first priced edition); never invented.
+const pricedOf = (b: any) => store(b)?.editions?.find((e: any) => e.price && e.currency);
+// Share image (SEO/OG audit 2026-12-05): Shelly's newest Sanity cover FILLED to 1200x630 on charcoal (title never cut).
+const shareCover = (shelly ?? []).find((b: any) => b.cover);
+const ogImage = shareCover ? ogFill(shareCover.cover) : undefined;
 // Sanity cover when the doc has one; otherwise the store's pre-sized cover (-300/-600.webp).
 const cover = (b: any, w: number) => {
   if (b.cover) return urlFor(b.cover).width(w).format('webp').quality(82).url();
@@ -45,7 +51,7 @@ const FHB_PRINT = 'https://fathersheartbible.com/print/';
 const FHB_READ = 'https://fathersheartbible.com/read/';
 ---
 
-<Layout title="Books | Kevin and Shelly White" description="Books by Shelly White and Kevin White, and the Father's Heart Bible in Divine Voice Color, published by Spirit Media Publishing. Available worldwide everywhere books are sold.">
+<Layout title="Children's Books and Bible Stories | Kevin and Shelly White" description="Children's books and Bible stories by Shelly White: funny Bible stories and bedtime stories for kids, plus Kevin White's books on generosity from Christian authors." ogImage={ogImage} ogImageAlt={shareCover ? `${shareCover.title} by Shelly White, book cover` : undefined}>
   <Fragment slot="head">
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     {firstShelly && <link rel="preload" as="image" href={cover(firstShelly, 280)} imagesrcset={`${cover(firstShelly, 280)} 1x, ${cover(firstShelly, 560)} 2x`} fetchpriority="high" />}
@@ -57,8 +63,13 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
         author: { '@type': 'Person', name: b.author, url: 'https://kevinandshelly.com/story/' },
         url: `${TBL}${slugOf(b)}`, image: store(b)?.cover ?? cover(b, 600),
         ...(isbnOf(b) ? { isbn: isbnOf(b) } : {}),
+        offers: {
+          '@type': 'Offer', url: `${TBL}${slugOf(b)}`, availability: 'https://schema.org/InStock',
+          ...(pricedOf(b) ? { price: pricedOf(b).price, priceCurrency: pricedOf(b).currency } : {}),
+        },
       } })),
     })}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(['Books', '/books/']))}></script>
   </Fragment>
 
   <main id="main-content">
