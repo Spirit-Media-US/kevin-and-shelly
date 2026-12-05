@@ -143,11 +143,16 @@ const ICONS: Record<string, string> = {
       <!-- SMP publisher block (Kevin 2026-12-05 ~16:30Z): SMP identity statement + 3 sites + SMP contact.
            Secondary weight: below the site's own footer row, never hidden. Email address is never printed (MailtoLink). -->
       <div class="container-site footer-smp">
+        <!-- Kevin 2026-12-05 ~17:10Z: SMP logo with the red dove tops the statement; each site = icon stacked over its URL.
+             All images are the official production assets (SMP R2, FHB apple-touch-icon, TBL app icon); none in git. -->
+        <a href="https://spiritmediapublishing.com" class="footer-smp-logo" aria-label="Spirit Media Publishing">
+          <img src="https://assets.spiritmediapublishing.com/spirit-media-publishing/smp-logo-redwhite.webp" alt="Spirit Media Publishing" width="440" height="44" loading="lazy" decoding="async" />
+        </a>
         <p class="footer-smp-statement">Spirit Media Publishing publishes Christian books and the Father's Heart Bible™ in Divine Voice™ Color. We deliver them through The Believer's Library: one app for every believer worldwide providing free Bibles and access to all Christian books.</p>
         <ul class="footer-smp-links">
-          <li><a href="https://spiritmediapublishing.com">spiritmediapublishing.com</a></li>
-          <li><a href="https://fathersheartbible.com">fathersheartbible.com</a></li>
-          <li><a href="https://thebelieverslibrary.com">thebelieverslibrary.com</a></li>
+          <li><a href="https://spiritmediapublishing.com"><img src="https://assets.spiritmediapublishing.com/spirit-media-publishing/smp-logo-square-512.png" alt="Spirit Media Publishing" width="56" height="56" loading="lazy" decoding="async" /><span>spiritmediapublishing.com</span></a></li>
+          <li><a href="https://fathersheartbible.com"><img src="https://fathersheartbible.com/apple-touch-icon.png" alt="Father's Heart Bible" width="56" height="56" loading="lazy" decoding="async" /><span>fathersheartbible.com</span></a></li>
+          <li><a href="https://thebelieverslibrary.com"><img src="https://assets.spiritmediapublishing.com/TBL/app/icon/red2-square-180.png" alt="The Believer's Library" width="56" height="56" loading="lazy" decoding="async" /><span>thebelieverslibrary.com</span></a></li>
         </ul>
         <div class="footer-smp-contact">
           <MailtoLink email={['hello', 'spiritmediapublishing.com'].join('@')} class="footer-smp-btn">Email us</MailtoLink>
@@ -202,7 +207,11 @@ const ICONS: Record<string, string> = {
       .footer-socials a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--color-on-dark-soft); }
       .footer-smp { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--color-line-dark); font-size: 14px; color: var(--color-on-dark-soft); }
       .footer-smp-statement { margin: 0 0 10px; max-width: 72ch; line-height: 1.55; }
-      .footer-smp-links { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+      .footer-smp-logo { display: inline-block; margin-bottom: 12px; }
+      .footer-smp-logo img { display: block; width: 260px; max-width: 100%; height: auto; }
+      .footer-smp-links { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 28px; }
+      .footer-smp-links a { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; }
+      .footer-smp-links img { display: block; width: 56px; height: 56px; border-radius: 12px; }
       .footer-smp-links a, .footer-smp-phone { color: var(--color-on-dark); text-decoration: none; overflow-wrap: anywhere; }
       .footer-smp-links a:hover, .footer-smp-phone:hover { color: var(--color-gold); }
       .footer-smp-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
