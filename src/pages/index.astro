@@ -1,4 +1,5 @@
 ---
+import { withLinks } from '../lib/withLinks';
 // Home — hero (us) → podcast (dark) → story preview (light) → Our books (dark) → blog (light) → sign-up.
 // Events removed until needed (Kevin 2026-10-15).
 // Hero keeps the 100 Club pattern: srcset with a ≤640w entry, head preload with fetchpriority,
@@ -154,7 +155,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
         <div class="stack">
           <p class="eyebrow">Our story</p>
           <h2 id="story-heading" class="type-h2">{home.storyHeading}</h2>
-          <p class="type-lead">{home.storyText}</p>
+          <p class="type-lead" set:html={withLinks(home.storyText ?? '')} />
           <div class="btn-row"><a class="btn btn-ghost" href="/story">Read our story</a></div>
         </div>
         {home.storyImage && (
