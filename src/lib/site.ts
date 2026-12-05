@@ -23,7 +23,7 @@ export async function getSettings() {
 // ─── Podcast episodes ───
 // Episodes appear on the site once they have a title (Kevin 2026-10-15).
 export const EPISODE_FILTER = `_type == "podcastEpisode" && defined(title) && defined(slug.current)`;
-export const EPISODE_FIELDS = `title, "slug": slug.current, episodeNumber, season, releaseDate, youtubeUrl, thumbnail, description, seoDescription, scriptureRef, scriptureText, scriptureUrl, audioUrl`;
+export const EPISODE_FIELDS = `title, "slug": slug.current, episodeNumber, season, releaseDate, youtubeUrl, thumbnail, description, seoDescription, scriptureRef, scriptureText, scriptureUrl, audioUrl, relatedLink`;
 
 /** YouTube video id from any common link shape (watch?v=, youtu.be/, /shorts/, /embed/, /live/). */
 export function youtubeId(url?: string): string | null {

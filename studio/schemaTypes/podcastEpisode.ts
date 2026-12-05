@@ -19,6 +19,10 @@ export default {
     { name: 'scriptureText', title: 'Scripture text (Father\'s Heart Bible)', type: 'text', rows: 3 },
     { name: 'scriptureUrl', title: 'Scripture link (Father\'s Heart Bible reader)', type: 'url' },
     { name: 'audioUrl', title: 'Audio URL', type: 'url' },
+    { name: 'relatedLink', title: 'Related link (optional, shown under the summary)', type: 'object', fields: [
+      { name: 'label', title: 'Link text', type: 'string' },
+      { name: 'href', title: 'Link address (e.g. /sonship/)', type: 'string' },
+    ] },
     { name: 'word', title: 'Theme (internal, not shown)', type: 'string', description: 'e.g. New Voice' },
     { name: 'subtitle', title: 'Theme subtitle (internal, not shown)', type: 'string' },
   ],
