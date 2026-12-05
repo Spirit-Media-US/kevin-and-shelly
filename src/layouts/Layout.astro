@@ -52,7 +52,7 @@ const logo = (img: any, h: number) => (img ? { src: urlFor(img).height(h * 3).fo
 // The separate logoOnDark asset is different artwork with ~half the stroke weight and extra padding, so it never matched
 // (Kevin 2026-12-06: "same weight on all pages"). Footer keeps logoOnDark.
 const headerLogo = logo(settings?.logo, 45);
-const footerLogo = logo(settings?.logoOnDark, 40);
+const footerLogo = logo(settings?.logoOnDark, 56); // Kevin 2026-12-05: "make this little bigger in the footer" (40 -> 56px, +40%)
 // Footer "Published by" logos from Sanity siteSettings (Kevin 2026-12-05: every image loads from Sanity). Missing = build fails.
 const need = (k: string) => {
   const img = settings?.[k];
@@ -246,7 +246,7 @@ const ICONS: Record<string, string> = {
 
       .site-footer { padding-block: 36px 22px; }
       .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
-      .logo-footer { height: 40px; }
+      .logo-footer { height: 56px; }
       .footer-nav, .footer-contact { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
       .footer-nav a, .footer-socials a, .footer-mail { color: var(--color-on-dark); text-decoration: none; }
       .footer-nav a:hover, .footer-socials a:hover, .footer-mail:hover { color: var(--color-gold); }

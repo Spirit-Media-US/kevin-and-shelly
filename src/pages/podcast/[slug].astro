@@ -4,7 +4,7 @@
 // script until asked for). Title, summary and the episode's Scripture from the Father's Heart Bible.
 import Layout from '../../layouts/Layout.astro';
 import { sanityClient, urlFor } from '../../lib/sanity';
-import { breadcrumbs, EPISODE_FIELDS, EPISODE_FILTER, episodeThumb, trimDescription, youtubeId } from '../../lib/site';
+import { breadcrumbs, EPISODE_FIELDS, EPISODE_FILTER, episodeThumb, podcastListenLinks, trimDescription, youtubeId } from '../../lib/site';
 
 export async function getStaticPaths() {
   const eps = await sanityClient.fetch(`*[${EPISODE_FILTER}] | order(episodeNumber asc){${EPISODE_FIELDS}}`);
@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 
 const { ep, prev, next } = Astro.props;
 const show = await sanityClient.fetch(`*[_type == "podcastShow"][0]{title, listenLinks}`);
+const listenLinks = podcastListenLinks(show.listenLinks);
 const thumb = episodeThumb(ep);
 const yt = youtubeId(ep.youtubeUrl);
 const site = Astro.site ?? Astro.url;
@@ -61,10 +62,10 @@ const og = yt || !ep.thumbnail
           <p class="eyebrow"><a href="/podcast/">{show.title}</a> · Season {ep.season ?? 1} · Episode {ep.episodeNumber} · Coming in 2027</p>
           <h1 class="type-h2">{ep.title}</h1>
           {ep.description && <p class="type-lead">{ep.description}</p>}
-          {(yt || show.listenLinks?.length > 0) && (
+          {(yt || listenLinks.length > 0) && (
             <div class="btn-row">
               {yt && <a class="btn btn-primary" href={`https://www.youtube.com/watch?v=${yt}`} rel="noopener" target="_blank">Watch on YouTube</a>}
-              {show.listenLinks?.map((l: any) => <a class="btn btn-ghost" href={l.url} rel="noopener" target="_blank">{l.label}</a>)}
+              {listenLinks.map((l: any) => <a class="btn btn-ghost" href={l.url} rel="noopener" target="_blank">{l.label}</a>)}
             </div>
           )}
         </div>
