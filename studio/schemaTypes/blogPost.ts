@@ -82,6 +82,11 @@ export default {
             decorators: [
               { title: 'Bold', value: 'strong' },
               { title: 'Italic', value: 'em' },
+              // Divine Voice™ Color (Kevin 2026-12-05): same screen inks as the FATHER / SON / SPIRIT chips
+              // (src/components/VoiceChips.astro, --color-voice-* in global.css).
+              { title: 'Father blue', value: 'dvcFather' },
+              { title: 'Son red', value: 'dvcSon' },
+              { title: 'Spirit purple', value: 'dvcSpirit' },
             ],
             annotations: [
               {
@@ -98,6 +103,22 @@ export default {
               },
             ],
           },
+        },
+        {
+          // FATHER · SON · SPIRIT chips, exactly as on /books/ (rendered by src/components/VoiceChips.astro).
+          name: 'dvcChips',
+          title: 'Father · Son · Spirit chips',
+          type: 'object',
+          fields: [
+            {
+              name: 'label',
+              title: 'Label (Studio only)',
+              type: 'string',
+              initialValue: 'FATHER · SON · SPIRIT',
+              readOnly: true,
+            },
+          ],
+          preview: { prepare: () => ({ title: 'FATHER · SON · SPIRIT chips' }) },
         },
       ],
     },
