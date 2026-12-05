@@ -55,6 +55,8 @@ const chapterImg = (img: any) => responsive(img, { ratio: 640 / 900, srcWidth: 9
           <div class="stack">
             <h2 class="type-h2">{c.heading}</h2>
             <div class="prose-story type-lead">{(c.body ?? '').split('\n\n').map((para: string) => <p set:html={withLinks(para)} />)}</div>
+            {/* Sonship pillar link under the "Beloved son and daughter" chapter (2026-12-05). */}
+            {/beloved son/i.test(c.heading ?? '') && <p class="type-lead"><a class="link" href="/sonship/">Read more about sonship →</a></p>}
           </div>
           {i % 2 === 1 && c.image && (
             <img class="rounded-photo" src={chapterImg(c.image).src} srcset={chapterImg(c.image).srcset} sizes={CHAPTER_SIZES}
