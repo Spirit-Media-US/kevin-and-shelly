@@ -120,14 +120,14 @@ const ICONS: Record<string, string> = {
         </a>
         <nav class="nav-desktop" aria-label="Main">
           {NAV.map((item) => (
-            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={path === item.href.replace(/(.)\/$/, '$1') ? 'page' : undefined}>{item.label}</a>
           ))}
         </nav>
         <details class="nav-mobile">
           <summary aria-label="Menu"><span></span><span></span><span></span></summary>
           <nav aria-label="Main mobile">
             {NAV.map((item) => (
-              <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+              <a href={item.href} aria-current={path === item.href.replace(/(.)\/$/, '$1') ? 'page' : undefined}>{item.label}</a>
             ))}
           </nav>
         </details>

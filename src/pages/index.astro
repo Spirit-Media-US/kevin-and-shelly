@@ -156,7 +156,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
           <p class="eyebrow">Our story</p>
           <h2 id="story-heading" class="type-h2">{home.storyHeading}</h2>
           <p class="type-lead" set:html={withLinks(home.storyText ?? '')} />
-          <div class="btn-row"><a class="btn btn-ghost" href="/story">Read our story</a></div>
+          <div class="btn-row"><a class="btn btn-ghost" href="/story/">Read our story</a></div>
         </div>
         {home.storyImage && (
           <img
@@ -215,7 +215,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
           <ul class="post-grid">
             {posts.map((p: any) => (
               <li>
-                <a href={`/blog/${p.slug}`} class="post-card">
+                <a href={`/blog/${p.slug}/`} class="post-card">
                   {p.heroImage && (isWide(p.heroImage)
                     ? <img src={urlFor(p.heroImage).width(640).height(400).format('webp').quality(78).url()} width="640" height="400" loading="lazy" decoding="async" alt={p.heroImage.alt ?? ''} />
                     : <span class="post-thumb-contain"><img src={urlFor(p.heroImage).height(400).format('webp').quality(78).url()} width={assetDims(p.heroImage)?.w} height={assetDims(p.heroImage)?.h} loading="lazy" decoding="async" alt={p.heroImage.alt ?? ''} /></span>)}

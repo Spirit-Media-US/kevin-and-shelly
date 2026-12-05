@@ -5,7 +5,7 @@ import { withLinks, stripLinks } from '../lib/withLinks';
 // Person schema (worksFor Spirit Media Publishing) and the footer links; storyPage.ministries stays in Sanity, unrendered.
 import Layout from '../layouts/Layout.astro';
 import { sanityClient, urlFor } from '../lib/sanity';
-import { breadcrumbs, KEVIN, SHELLY, trimDescription } from '../lib/site';
+import { breadcrumbs, KEVIN, SHELLY, SMP_ORG_FULL, trimDescription } from '../lib/site';
 
 const page = await sanityClient.fetch(`*[_type == "storyPage"][0]{
   heading, intro, seoDescription, heroImage,
@@ -27,6 +27,7 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
       url: 'https://kevinandshelly.com/story/',
       about: [KEVIN, SHELLY],
     })}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(SMP_ORG_FULL)}></script>
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(['Our Story', '/story/']))}></script>
   </Fragment>
 

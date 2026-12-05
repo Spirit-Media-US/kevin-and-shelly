@@ -4,10 +4,10 @@ export const SITE_NAME = 'Kevin and Shelly';
 
 export const NAV = [
   { label: 'Home', href: '/' },
-  { label: 'Story', href: '/story' },
-  { label: 'Podcast', href: '/podcast' },
-  { label: 'Books', href: '/books' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Story', href: '/story/' },
+  { label: 'Podcast', href: '/podcast/' },
+  { label: 'Books', href: '/books/' },
+  { label: 'Blog', href: '/blog/' },
 ];
 
 export async function getSettings() {
@@ -58,6 +58,16 @@ export const STORY_URL = `${ORIGIN}/story/`;
 // Kevin and Shelly together (no solo portraits in Sanity yet): the "Beloved on wall" home hero photo.
 const PEOPLE_PHOTO = 'https://cdn.sanity.io/images/a53g9qeq/production/3644ceb6552aa8063c00f8219a5909fb82123ef3-1527x1020.jpg';
 export const SMP_ORG = { '@type': 'Organization', name: 'Spirit Media Publishing', url: 'https://spiritmediapublishing.com' };
+// Full Organization node for /story/ (pmseoaeo K&S audit 2026-12-05, findings 3 + 8): logo = the footer's SMP square logo.
+export const SMP_ORG_FULL = {
+  '@context': 'https://schema.org',
+  ...SMP_ORG,
+  logo: 'https://assets.spiritmediapublishing.com/spirit-media-publishing/smp-logo-square-512.png',
+  sameAs: ['https://fathersheartbible.com', 'https://thebelieverslibrary.com'],
+  founder: [{ '@type': 'Person', name: 'Kevin White' }, { '@type': 'Person', name: 'Shelly White' }],
+};
+// Entity disambiguation (same audit, finding 3): the SMP-family sites on each Person's sameAs.
+const SMP_FAMILY = ['https://spiritmediapublishing.com', 'https://fathersheartbible.com', 'https://thebelieverslibrary.com'];
 
 export const KEVIN = {
   '@type': 'Person',
@@ -74,6 +84,8 @@ export const KEVIN = {
     'https://www.instagram.com/kevinwhiteus/',
     'https://www.linkedin.com/in/kevinwhiteus/',
     'https://www.youtube.com/@KevinWhiteTV',
+    ...SMP_FAMILY,
+    'https://kevinwhite.us',
   ],
 };
 
@@ -86,7 +98,7 @@ export const SHELLY = {
   description: "Shelly White is a beloved daughter of our Father. She writes funny Bible story books for children and co-hosts the Revived by Our Father's Love podcast with her husband Kevin. Together they lead Spirit Media Publishing.",
   url: STORY_URL,
   worksFor: SMP_ORG,
-  sameAs: ['https://www.facebook.com/shelly.m.white.98', 'https://www.instagram.com/shellyluvskevin/'],
+  sameAs: ['https://www.facebook.com/shelly.m.white.98', 'https://www.instagram.com/shellyluvskevin/', ...SMP_FAMILY],
 };
 
 /** BreadcrumbList JSON-LD: Home first, then each [name, root-relative path or absolute URL]. */

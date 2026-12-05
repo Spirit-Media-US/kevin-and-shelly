@@ -120,7 +120,7 @@ const ALL_TAGS: string[] = [...new Set<string>(sanityPostsFormatted.flatMap((p: 
         <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {sanityPostsFormatted.map((post: any, i: number) => (
             <a
-              href={post.slug}
+              href={`${post.slug}/`}
               class="post-card group bg-stone rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
               data-tags={JSON.stringify(post.tags ?? [])}
               data-search={[post.title, post.excerpt, post.author, ...(post.tags ?? [])].join(' ').toLowerCase()}
