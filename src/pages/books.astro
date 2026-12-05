@@ -76,7 +76,8 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
               <p class="book-author">{feature.author}</p>
               <div class="book-text">{(feature.description ?? '').split('\n\n').map((p: string) => <p>{p}</p>)}</div>
               {tblOf(feature)
-                ? <><a class="link book-cta" href={tblOf(feature)} rel="noopener">Buy</a>
+                ? <><a class="link book-cta" href={tblOf(feature)} rel="noopener">Buy now</a>
+                  <p class="checkout-note">Secure checkout at The Believer&rsquo;s Library · Sold by Spirit Media Publishing</p>
                   <a class="review-link" href={`${tblOf(feature)}#reviews`} rel="noopener">Read or write a review on The Believer&rsquo;s Library</a></>
                 : feature.buyUrl
                 ? <a class="link book-cta" href={feature.buyUrl} rel="noopener" target="_blank">{feature.buyLabel ?? 'Get the book'}</a>
@@ -94,7 +95,8 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
                     <p class="book-author">{b.author}</p>
                     {b.description && <p class="book-text">{b.description}</p>}
                     {tblOf(b)
-                      ? <><a class="link book-cta" href={tblOf(b)} rel="noopener">Buy</a>
+                      ? <><a class="link book-cta" href={tblOf(b)} rel="noopener">Buy now</a>
+                  <p class="checkout-note">Secure checkout at The Believer&rsquo;s Library · Sold by Spirit Media Publishing</p>
                         <a class="review-link" href={`${tblOf(b)}#reviews`} rel="noopener">Read or write a review on The Believer&rsquo;s Library</a></>
                       : b.buyUrl && <a class="link book-cta" href={b.buyUrl} rel="noopener" target="_blank">{b.buyLabel ?? 'Get the book'}</a>}
                   </div>
@@ -120,7 +122,8 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
                   <p class="book-author">{b.author}</p>
                   <p class="book-text">{b.description}</p>
                   {tblOf(b)
-                    ? <><a class="link book-cta" href={tblOf(b)} rel="noopener">Buy</a>
+                    ? <><a class="link book-cta" href={tblOf(b)} rel="noopener">Buy now</a>
+                  <p class="checkout-note">Secure checkout at The Believer&rsquo;s Library · Sold by Spirit Media Publishing</p>
                       <a class="review-link" href={`${tblOf(b)}#reviews`} rel="noopener">Read or write a review on The Believer&rsquo;s Library</a></>
                     : b.buyUrl && <a class="link book-cta" href={b.buyUrl} rel="noopener" target="_blank">{b.buyLabel ?? 'Get the book'}</a>}
                 </div>
@@ -190,6 +193,8 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
   .band-dark .book-text { color: var(--color-on-dark-soft); }
   .book-cta { font-size: 17px; }
   .cover-link { display: block; min-width: 0; }
+  .checkout-note { margin: -8px 0 0; font-size: 13px; line-height: 1.4; color: var(--color-soft); }
+  .band-dark .checkout-note { color: var(--color-on-dark-soft); }
   .review-link { font-size: 14px; color: inherit; opacity: 0.85; text-decoration: underline; text-underline-offset: 3px; }
   .band-dark .review-link { color: var(--color-on-dark-soft); }
   .book-avail { font-weight: 700; color: var(--color-gold); margin: 0; }
