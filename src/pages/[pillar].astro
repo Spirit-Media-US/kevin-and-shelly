@@ -1,0 +1,159 @@
+---
+// Pillar pages (topic hubs) at /<slug>/ — one per Sanity `pillarPage` document (studio/schemaTypes/pillarPage.ts).
+// First: /sonship/ (Kevin 2026-12-05). Static pages in src/pages win over this route; the schema also refuses their
+// slugs, and RESERVED below skips them so a stray document can never shadow an existing page.
+// Article styling matches blog posts: 680px reading column, mobile-first. JSON-LD: Article + FAQPage + BreadcrumbList.
+import Layout from '../layouts/Layout.astro';
+import { sanityClient, urlFor } from '../lib/sanity';
+import { breadcrumbs, getSettings, KEVIN, SHELLY, SMP_ORG_FULL, ORIGIN, trimDescription } from '../lib/site';
+import { esc } from '../lib/withLinks';
+
+const RESERVED = new Set(['blog', 'books', 'faq', 'podcast', 'story', 'studio', 'static', '404']);
+
+export async function getStaticPaths() {
+  const pages = await sanityClient.fetch(`*[_type == "pillarPage" && defined(slug.current) && !(_id in path("drafts.**"))]{
+    _id, _createdAt, _updatedAt, title, "slug": slug.current, seoTitle, seoDescription, intro, body, faqHeading, faq[]{_key, question, answer}
+  }`);
+  return pages
+    .filter((p: any) => !['blog', 'books', 'faq', 'podcast', 'story', 'studio', 'static', '404'].includes(p.slug))
+    .map((p: any) => ({ params: { pillar: p.slug }, props: { page: p } }));
+}
+
+const { page } = Astro.props as { page: any };
+if (RESERVED.has(page.slug)) throw new Error(`[pillar].astro: slug "${page.slug}" is reserved`);
+
+// Portable text → HTML: h2/h3, paragraphs, bullet lists, "verse" (Scripture quote), strong/em, links.
+function inline(block: any): string {
+  const defs = Array.isArray(block.markDefs) ? block.markDefs : [];
+  return (block.children ?? []).map((c: any) => {
+    let h = esc(c?.text ?? '');
+    const marks: string[] = Array.isArray(c?.marks) ? c.marks : [];
+    if (marks.includes('strong')) h = `<strong>${h}</strong>`;
+    if (marks.includes('em')) h = `<em>${h}</em>`;
+    const d = marks.map((m) => defs.find((x: any) => x?._key === m)).find((x: any) => x?._type === 'link');
+    if (d?.href) {
+      const ext = /^https?:/.test(d.href);
+      h = `<a class="link" href="${esc(d.href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${h}</a>`;
+    }
+    return h;
+  }).join('');
+}
+function renderBody(blocks: any[]): string {
+  let out = '';
+  let inList = false;
+  for (const b of Array.isArray(blocks) ? blocks : []) {
+    if (b?._type !== 'block') continue;
+    if (b.listItem === 'bullet') {
+      if (!inList) { out += '<ul class="pillar-list">'; inList = true; }
+      out += `<li>${inline(b)}</li>`;
+      continue;
+    }
+    if (inList) { out += '</ul>'; inList = false; }
+    const h = inline(b);
+    if (b.style === 'h2') out += `<h2 class="font-serif text-2xl font-bold text-ink mt-12 mb-4">${h}</h2>`;
+    else if (b.style === 'h3') out += `<h3 class="font-serif text-xl font-bold text-ink mt-8 mb-3">${h}</h3>`;
+    else if (b.style === 'verse') out += `<blockquote class="pillar-verse">${h}</blockquote>`;
+    else out += `<p class="type-body-lg text-stone-700 leading-relaxed mb-4">${h}</p>`;
+  }
+  if (inList) out += '</ul>';
+  return out;
+}
+
+const bodyHtml = renderBody(page.body);
+const faq: { _key: string; question: string; answer: string }[] = (page.faq ?? []).filter((f: any) => f?.question && f?.answer);
+const url = `${ORIGIN}/${page.slug}/`;
+const description = page.seoDescription || trimDescription(page.intro);
+const settings = await getSettings();
+const shareImage = settings?.ogImage ? urlFor(settings.ogImage).width(1200).height(630).fit('crop').format('jpg').quality(80).url() : undefined;
+// Schema text: ™ stripped (same as /faq/).
+const plain = (t: string) => (t ?? '').replace(/™/g, '');
+const bodyText = (page.body ?? []).filter((b: any) => b?._type === 'block')
+  .map((b: any) => (b.children ?? []).map((c: any) => c?.text ?? '').join('')).join(' ');
+const wordCount = `${page.title} ${page.intro ?? ''} ${bodyText}`.split(/\s+/).filter(Boolean).length;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: plain(page.title),
+  description: plain(description),
+  ...(shareImage ? { image: shareImage } : {}),
+  author: [KEVIN, SHELLY],
+  publisher: { ...SMP_ORG_FULL, '@context': undefined, logo: { '@type': 'ImageObject', url: SMP_ORG_FULL.logo } },
+  url,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  datePublished: page._createdAt,
+  dateModified: page._updatedAt,
+  wordCount,
+  inLanguage: 'en-US',
+};
+const faqLd = faq.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url,
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: plain(f.question), acceptedAnswer: { '@type': 'Answer', text: plain(f.answer) } })),
+} : null;
+---
+
+<Layout title={page.seoTitle || `${page.title} | Kevin and Shelly White`} description={description} ogImage={shareImage} ogType="article">
+  <Fragment slot="head">
+    <meta property="article:author" content="Kevin and Shelly White" />
+    <meta property="article:published_time" content={page._createdAt} />
+    <meta property="article:modified_time" content={page._updatedAt} />
+    <script type="application/ld+json" set:html={JSON.stringify(articleLd)}></script>
+    {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)}></script>}
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs([page.title, `/${page.slug}/`]))}></script>
+  </Fragment>
+
+  <main id="main-content">
+    <section class="bg-stone px-6 pt-10 pb-2 lg:px-8 lg:pt-16">
+      <div class="mx-auto max-w-[680px]">
+        <h1 class="type-hero text-ink pillar-title">{page.title}</h1>
+        {page.intro && <p class="mt-5 type-body-lg text-stone-700 leading-relaxed pillar-intro">{page.intro}</p>}
+        <p class="mt-4 pb-8 text-sm text-stone-500 border-b border-stone-200">By <a class="font-semibold text-ink" href="/story/">Kevin and Shelly White</a></p>
+      </div>
+    </section>
+
+    <section class="bg-stone px-6 pt-2 pb-10 lg:px-8 lg:pb-16">
+      <div class="pillar-body mx-auto max-w-[680px]" set:html={bodyHtml} />
+    </section>
+
+    {faq.length > 0 && (
+      <section class="band band-light-deep px-6 py-10 lg:px-8 lg:py-16">
+        <div class="mx-auto max-w-[680px]">
+          <h2 class="font-serif text-2xl font-bold text-ink mb-6">{page.faqHeading || 'Frequently asked questions'}</h2>
+          <div class="pillar-faq">
+            {faq.map((f) => (
+              <details class="pillar-faq-item" id={`q-${f._key}`}>
+                <summary><h3>{f.question}</h3></summary>
+                <p>{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+</Layout>
+
+<style>
+  .pillar-title { font-size: clamp(34px, 5vw, 56px); line-height: 1.1; overflow-wrap: break-word; }
+  .pillar-body :global(.pillar-list) { list-style: disc; padding-left: 1.25em; margin: 0 0 1rem; }
+  .pillar-body :global(.pillar-list li) { font-size: 18px; line-height: 1.7; color: var(--color-stone-700, #44403c); margin-bottom: .75rem; }
+  /* Scripture quote: tinted card with a gold top rule (no left bar). */
+  .pillar-body :global(.pillar-verse) {
+    margin: 28px 0 32px; padding: 20px 22px; background: var(--color-stone-deep); border-top: 3px solid var(--color-gold);
+    border-radius: 6px; font-family: var(--font-serif, 'DM Serif Display', serif); font-size: 20px; line-height: 1.55; color: var(--color-ink);
+  }
+  .pillar-body :global(.pillar-verse a) { font-family: var(--font-sans, 'Karla', sans-serif); font-size: 16px; }
+  .pillar-faq { display: grid; gap: 12px; }
+  .pillar-faq-item { background: var(--color-stone); border: 1px solid var(--color-line); border-radius: var(--radius, 8px); }
+  .pillar-faq-item summary { list-style: none; cursor: pointer; padding: 16px 18px; }
+  .pillar-faq-item summary::-webkit-details-marker { display: none; }
+  .pillar-faq-item summary h3 { font-family: var(--font-serif, 'DM Serif Display', serif); font-size: 19px; line-height: 1.3; color: var(--color-ink); }
+  .pillar-faq-item summary h3::after { content: ' +'; color: var(--color-denim); }
+  .pillar-faq-item[open] summary h3::after { content: ' −'; }
+  .pillar-faq-item p { padding: 0 18px 18px; font-size: 17px; line-height: 1.7; color: var(--color-soft); }
+  @media (min-width: 1024px) {
+    .pillar-body :global(p.type-body-lg), .pillar-body :global(.pillar-list li), .pillar-intro { font-size: 20px; line-height: 1.7; }
+  }
+</style>

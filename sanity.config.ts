@@ -17,6 +17,7 @@ const LISTS = [
 	{ type: 'podcastEpisode', title: 'Podcast Episodes' },
 	{ type: 'book', title: 'Books' },
 	{ type: 'blogPost', title: 'Blog Posts' },
+	{ type: 'pillarPage', title: 'Pillar Pages' },
 	{ type: 'ministry', title: 'Ministries & Companies' },
 ];
 
