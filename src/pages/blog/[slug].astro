@@ -42,11 +42,18 @@ function renderPortableText(blocks: any[]): string {
           if (marks.length > 0) {
             if (marks.includes('strong')) text = `<strong>${text}</strong>`;
             if (marks.includes('em')) text = `<em>${text}</em>`;
-            const linkMark = marks.find(
-              (m: any) => m && typeof m === 'object' && m._type === 'link',
-            );
+            // Marks are markDef _key strings (standard Portable Text); resolve them
+            // against block.markDefs. Inline link objects are still accepted.
+            const markDefs = Array.isArray(block.markDefs) ? block.markDefs : [];
+            const linkMark = marks
+              .map((m: any) => (typeof m === 'string' ? markDefs.find((d: any) => d?._key === m) : m))
+              .find((m: any) => m && typeof m === 'object' && m._type === 'link');
             if (linkMark?.href) {
-              text = `<a href="${linkMark.href}" class="text-denim hover:underline" target="_blank" rel="noopener noreferrer">${text}</a>`;
+              const href = String(linkMark.href).replace(/"/g, '&quot;');
+              const internal = href.startsWith('/');
+              text = internal
+                ? `<a href="${href}" class="text-denim hover:underline">${text}</a>`
+                : `<a href="${href}" class="text-denim hover:underline" target="_blank" rel="noopener">${text}</a>`;
             }
           }
           return text;
