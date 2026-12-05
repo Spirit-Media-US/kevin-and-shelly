@@ -56,7 +56,7 @@ const ICONS: Record<string, string> = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {noindex && <meta name="robots" content="noindex" />}
 
@@ -182,6 +182,8 @@ const ICONS: Record<string, string> = {
       .site-header .wordmark { position: relative; z-index: 2; align-self: flex-start; margin-top: 14px; }
       .site-header .logo-img { height: 90px; margin-bottom: -60px; }
       .is-overlay .logo-img { filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35)); }
+      /* Kevin 2026-12-05 23:5xZ: light halo (nav bar's own stone colour) so the black script stays legible where it spills onto dark first sections. */
+      .site-header:not(.is-overlay) .logo-img { filter: drop-shadow(0 0 1px var(--color-stone)) drop-shadow(0 0 1px var(--color-stone)) drop-shadow(0 0 3px rgba(244, 243, 241, 0.85)); }
       @media (max-width: 560px) { .site-header .wordmark { margin-top: 12px; } .site-header .logo-img { height: 66px; margin-bottom: -40px; } }
       .nav-desktop { display: flex; gap: 26px; font-size: 15.5px; font-weight: 500; }
       .nav-desktop a { text-decoration: none; color: var(--color-soft); padding-block: 6px; border-bottom: 2px solid transparent; }
