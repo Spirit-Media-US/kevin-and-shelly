@@ -22,9 +22,15 @@ function walk(dir) {
 	return out;
 }
 
+// Pages whose CSS stays render-blocking (performance-gate spec, "Deferred-CSS CLS"):
+// photo-hero pages reflow when the deferred bundle lands. Home measured CLS 0.163
+// on Lighthouse mobile 2026-12-05 (body margin + hero text reflow) — sync costs ~30ms.
+const SYNC_CSS_PAGES = new Set(['index.html']);
+
 const re = /<link rel="stylesheet" href="\/_astro\/[^"]+\.css">/g;
 let converted = 0;
 for (const file of walk(DIST)) {
+	if (SYNC_CSS_PAGES.has(path.relative(DIST, file))) continue;
 	const before = fs.readFileSync(file, 'utf8');
 	const after = before.replace(re, (m) => {
 		converted++;
