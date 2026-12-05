@@ -131,3 +131,11 @@ export function trimDescription(text: string | undefined, max = 160): string {
  * cover title even with fit('fill').
  */
 export const ogFill = (img: any) => `${urlFor(img).url()}?w=1200&h=630&fit=fill&bg=1b1a19&fm=jpg&q=80`;
+
+/**
+ * Show listen links for the podcast pages, minus YouTube (Kevin 2026-12-05: "on podcast pages remove the youtube link
+ * as it doesn't show anything of these podcast"). The Sanity data is kept; only the podcast templates hide it.
+ */
+export function podcastListenLinks(links?: { label?: string; url?: string }[]) {
+  return (links ?? []).filter((l) => l?.url && !/(^|\.)(youtube\.com|youtu\.be)$/i.test(new URL(l.url).hostname));
+}

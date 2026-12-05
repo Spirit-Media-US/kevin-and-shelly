@@ -3,13 +3,14 @@
 // listen links, then every episode as a card (thumbnail, title, summary) linking to its own page.
 import Layout from '../layouts/Layout.astro';
 import { sanityClient, urlFor } from '../lib/sanity';
-import { breadcrumbs, ogFill, EPISODE_FIELDS, EPISODE_FILTER, episodeThumb, trimDescription } from '../lib/site';
+import { breadcrumbs, ogFill, EPISODE_FIELDS, EPISODE_FILTER, episodeThumb, podcastListenLinks, trimDescription } from '../lib/site';
 
 const data = await sanityClient.fetch(`{
   "show": *[_type == "podcastShow"][0],
   "episodes": *[${EPISODE_FILTER}] | order(episodeNumber asc){${EPISODE_FIELDS}}
 }`);
 const { show, episodes } = data;
+const listenLinks = podcastListenLinks(show.listenLinks);
 const art = (w: number) => urlFor(show.artwork).width(w).format('webp').quality(80).url();
 const artSrcset = `${art(640)} 640w, ${art(1000)} 1000w`;
 const paras = (show.description ?? '').split('\n\n');
@@ -46,9 +47,9 @@ const ogImage = show.artwork ? ogFill(show.artwork) : undefined;
           <p class="eyebrow">The podcast{show.schedule && ` · ${show.schedule}`}</p>
           <h1 class="type-hero">{show.title}</h1>
           <p class="type-lead">{show.tagline}</p>
-          {show.listenLinks?.length > 0 && (
+          {listenLinks.length > 0 && (
             <div class="btn-row">
-              {show.listenLinks.map((l: any, i: number) => (
+              {listenLinks.map((l: any, i: number) => (
                 <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}`} href={l.url} rel="noopener" target="_blank">{l.label}</a>
               ))}
             </div>
