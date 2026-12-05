@@ -11,6 +11,7 @@ const SINGLETONS = [
 	{ id: 'storyPage', title: 'Story Page' },
 	{ id: 'podcastShow', title: 'Podcast Show' },
 	{ id: 'booksPage', title: 'Books Page' },
+	{ id: 'faqPage', title: 'FAQ Page' },
 ];
 const LISTS = [
 	{ type: 'podcastEpisode', title: 'Podcast Episodes' },

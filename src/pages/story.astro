@@ -64,11 +64,16 @@ const chapterImg = (img: any) => responsive(img, { ratio: 640 / 900, srcWidth: 9
       </section>
     ))}
 
+    <!-- FAQ link (Kevin 2026-12-05) -->
+    <section class="band band-light story-faq">
+      <div class="container-site"><p class="type-lead"><a class="link" href="/faq/">Questions? Read our FAQ →</a></p></div>
+    </section>
   </main>
 </Layout>
 
 <style>
   .page-hero { background: var(--color-stone); }
   .page-hero-img { width: 100%; height: auto; aspect-ratio: 1600 / 672; object-fit: cover; }
+  .story-faq { padding-block: clamp(28px, 4vw, 48px); }
   .page-hero-text { display: grid; gap: 16px; padding-block: clamp(28px, 4vw, 48px) clamp(40px, 5vw, 64px); }
 </style>
