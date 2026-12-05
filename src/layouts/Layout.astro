@@ -38,7 +38,10 @@ const ratio = (img: any) => {
   return m ? Number(m[1]) / Number(m[2]) : 3.5;
 };
 const logo = (img: any, h: number) => (img ? { src: urlFor(img).height(h * 3).format('png').url(), w: Math.round(h * ratio(img)), h } : null);
-const headerLogo = overlayHeader ? logo(settings?.logoOnDark, 45) : logo(settings?.logo, 45);
+// Header uses the SAME (black) asset on every page; the home overlay renders it white via CSS (brightness(0) invert(1)).
+// The separate logoOnDark asset is different artwork with ~half the stroke weight and extra padding, so it never matched
+// (Kevin 2026-12-06: "same weight on all pages"). Footer keeps logoOnDark.
+const headerLogo = logo(settings?.logo, 45);
 const footerLogo = logo(settings?.logoOnDark, 40);
 // Social icon paths (same set as spiritmediapublishing.com footer), keyed by the Sanity social label.
 const ICONS: Record<string, string> = {
@@ -54,6 +57,8 @@ const ICONS: Record<string, string> = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Fixed light design: stop Android Chrome / Samsung "force dark" auto-inverting it. -->
+    <meta name="color-scheme" content="light" />
     <meta name="description" content={description} />
     <title>{title}</title>
     {!noindex && <link rel="canonical" href={canonicalURL} />}
@@ -181,9 +186,13 @@ const ICONS: Record<string, string> = {
          Negative bottom margin keeps its layout box at the old height, so the bar stays 68px and links stay centred. */
       .site-header .wordmark { position: relative; z-index: 2; align-self: flex-start; margin-top: 14px; }
       .site-header .logo-img { height: 90px; margin-bottom: -60px; }
-      .is-overlay .logo-img { filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35)); }
-      /* Kevin 2026-12-05 23:5xZ: light halo (nav bar's own stone colour) so the black script stays legible where it spills onto dark first sections. */
-      .site-header:not(.is-overlay) .logo-img { filter: drop-shadow(0 0 1px var(--color-stone)) drop-shadow(0 0 1px var(--color-stone)) drop-shadow(0 0 3px rgba(244, 243, 241, 0.85)); }
+      /* Kevin 2026-12-06 "same weight on all pages": ONE crisp 1px outline (zero blur) in the bar's own colour, same on every page.
+         Invisible on the bar itself, so strokes keep their natural weight; only shows where the script spills onto a contrasting section.
+         Replaces the soft multi-blur halo (6df0eab) and the home's 6px blur shadow, which both thickened the letters. */
+      .site-header .logo-img { filter: drop-shadow(1px 0 0 var(--logo-edge)) drop-shadow(-1px 0 0 var(--logo-edge)) drop-shadow(0 1px 0 var(--logo-edge)) drop-shadow(0 -1px 0 var(--logo-edge)); }
+      .site-header { --logo-edge: var(--color-stone); }
+      .site-header.is-overlay { --logo-edge: rgb(27 26 25 / 0.55); }
+      .site-header.is-overlay .logo-img { filter: brightness(0) invert(1) drop-shadow(1px 0 0 var(--logo-edge)) drop-shadow(-1px 0 0 var(--logo-edge)) drop-shadow(0 1px 0 var(--logo-edge)) drop-shadow(0 -1px 0 var(--logo-edge)); }
       @media (max-width: 560px) { .site-header .wordmark { margin-top: 12px; } .site-header .logo-img { height: 66px; margin-bottom: -40px; } }
       .nav-desktop { display: flex; gap: 26px; font-size: 15.5px; font-weight: 500; }
       .nav-desktop a { text-decoration: none; color: var(--color-soft); padding-block: 6px; border-bottom: 2px solid transparent; }

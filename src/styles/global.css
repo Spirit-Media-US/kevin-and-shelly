@@ -43,6 +43,7 @@
 }
 
 :root {
+  color-scheme: light; /* fixed light design; no force-dark */
   --color-charcoal-glass: rgb(27 26 25 / 0.45);
   --color-charcoal-solid: rgb(27 26 25 / 0.95);
   --radius: 4px;
