@@ -1,6 +1,6 @@
 import { sanityClient, urlFor } from './sanity';
 
-export const SITE_NAME = 'Kevin and Shelly';
+export const SITE_NAME = 'Kevin and Shelly White';
 
 export const NAV = [
   { label: 'Home', href: '/' },
