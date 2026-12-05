@@ -1,19 +1,30 @@
 ---
-// Story (About) — hero photo, intro, story sections alternating light bands, then
-// the Father's Heart Bible + Spirit Media Publishing on a dark band with links to both.
+// Story (About) — hero photo, intro, story sections alternating light bands.
+// The "What we lead" FHB + SMP cards were removed (Kevin 2026-12-05: it repeats the footer). SEO/AEO is carried by the
+// Person schema (worksFor Spirit Media Publishing) and the footer links; storyPage.ministries stays in Sanity, unrendered.
 import Layout from '../layouts/Layout.astro';
 import { sanityClient, urlFor } from '../lib/sanity';
+import { breadcrumbs, KEVIN, SHELLY, trimDescription } from '../lib/site';
 
 const page = await sanityClient.fetch(`*[_type == "storyPage"][0]{
-  heading, intro, heroImage,
-  chapters[]{heading, body, image},
-  ministries[]->{name, summary, url, linkLabel, image}
+  heading, intro, seoDescription, heroImage,
+  chapters[]{heading, body, image}
 }`);
+// Story bodies are plain text; [words](https://url) becomes a link. Everything else is escaped.
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const withLinks = (t: string) => {
+  let out = '', last = 0;
+  for (const m of t.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
+    out += esc(t.slice(last, m.index)) + `<a class="link" href="${esc(m[2])}">${esc(m[1])}</a>`;
+    last = (m.index ?? 0) + m[0].length;
+  }
+  return out + esc(t.slice(last));
+};
 const heroSrc = (w: number) => urlFor(page.heroImage).width(w).height(Math.round(w * 0.42)).format('webp').quality(80).url();
 const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000)} 2000w`;
 ---
 
-<Layout title="Our Story | Kevin and Shelly White" description={page.intro}>
+<Layout title="Our Testimony of Revival | Kevin and Shelly White" description={page.seoDescription || trimDescription(page.intro)}>
   <Fragment slot="head">
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <link rel="preload" as="image" href={heroSrc(1200)} imagesrcset={heroSrcset} imagesizes="100vw" fetchpriority="high" />
@@ -21,8 +32,10 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
       name: 'Our Story',
-      about: [{ '@type': 'Person', name: 'Kevin White' }, { '@type': 'Person', name: 'Shelly White' }],
+      url: 'https://kevinandshelly.com/story/',
+      about: [KEVIN, SHELLY],
     })}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(['Our Story', '/story/']))}></script>
   </Fragment>
 
   <main id="main-content">
@@ -44,7 +57,7 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
           )}
           <div class="stack">
             <h2 class="type-h2">{c.heading}</h2>
-            <div class="prose-story type-lead">{(c.body ?? '').split('\n\n').map((para: string) => <p>{para}</p>)}</div>
+            <div class="prose-story type-lead">{(c.body ?? '').split('\n\n').map((para: string) => <p set:html={withLinks(para)} />)}</div>
           </div>
           {i % 2 === 1 && c.image && (
             <img class="rounded-photo" src={urlFor(c.image).width(900).height(640).format('webp').quality(80).url()}
@@ -54,26 +67,6 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
       </section>
     ))}
 
-    {page.ministries?.length > 0 && (
-      <section class="band band-dark" aria-labelledby="lead-heading">
-        <div class="container-site stack">
-          <p class="eyebrow">What we lead</p>
-          <h2 id="lead-heading" class="type-h2">Father's Heart Bible & Spirit Media Publishing</h2>
-          <ul class="ministry-grid">
-            {page.ministries.map((m: any) => (
-              <li class="ministry-card">
-                {m.image && <img class="book-cover ministry-img" src={urlFor(m.image).width(320).format('webp').quality(80).url()} width="320" height="480" loading="lazy" decoding="async" alt={m.image.alt ?? m.name} />}
-                <div class="stack">
-                  <h3 class="type-h3">{m.name}</h3>
-                  <p class="text-soft">{m.summary}</p>
-                  {m.url && <a class="link" href={m.url} rel="noopener">{m.linkLabel ?? 'Visit'}</a>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
   </main>
 </Layout>
 
@@ -81,7 +74,4 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
   .page-hero { background: var(--color-stone); }
   .page-hero-img { width: 100%; height: auto; aspect-ratio: 1600 / 672; object-fit: cover; }
   .page-hero-text { display: grid; gap: 16px; padding-block: clamp(28px, 4vw, 48px) clamp(40px, 5vw, 64px); }
-  .ministry-grid { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
-  .ministry-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: start; border-top: 1px solid var(--color-line-dark); padding-top: 24px; }
-  .ministry-img { width: 120px; }
 </style>

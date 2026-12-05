@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { sanityClient } from '../lib/sanity';
+import { breadcrumbs } from '../lib/site';
 
 const rawSanityPosts = await sanityClient.fetch(`
   *[_type == "blogPost"] | order(publishDate desc) {
@@ -9,6 +10,7 @@ const rawSanityPosts = await sanityClient.fetch(`
     excerpt,
     "image": coalesce(heroImage.asset->url + "?w=800&auto=format", "https://cdn.sanity.io/images/a53g9qeq/production/4ae68e80c4f86290e7592129b146e7c662fde56b-1600x2400.jpg"),
     "imagePosition": "center center",
+    "imageRef": heroImage.asset._ref,
     "author": coalesce(author, "Kevin and Shelly White"),
     "date": publishDate,
     tags
@@ -21,15 +23,22 @@ const MONTHS = [
 ];
 const sanityPostsFormatted = rawSanityPosts.map((p: any) => {
   const d = new Date(p.date);
-  return { ...p, date: `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}` };
+  return { ...p, isoDate: p.date, date: `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}` };
 });
-const SANITY_POSTS_JSON = JSON.stringify(sanityPostsFormatted);
+// Posts are SERVER-RENDERED below (crawlable without JS). The client script only
+// filters / paginates the cards already in the HTML — progressive enhancement.
+const POSTS_PER_PAGE = 6;
+// Card image shape from the Sanity asset id (image-<hash>-<W>x<H>-<ext>), same rule as the post hero (6df0eab):
+// wide images keep the cover crop; square/portrait (book covers) are shown whole on the light band.
+const isWideRef = (ref?: string) => { const m = /-(\d+)x(\d+)-/.exec(ref ?? ''); return !m || Number(m[1]) / Number(m[2]) >= 1.3; };
+const ALL_TAGS: string[] = [...new Set<string>(sanityPostsFormatted.flatMap((p: any) => p.tags ?? []))];
 ---
 
 <Layout
-  title="Blog | Kevin and Shelly"
-  description="Articles, insights, and updates from Kevin and Shelly."
-  ogImage="https://cdn.sanity.io/images/a53g9qeq/production/4ae68e80c4f86290e7592129b146e7c662fde56b-1600x2400.jpg?w=1200&h=630&fit=crop"
+  title="Blog | Stories from Kevin and Shelly White"
+  description="Christian testimony and Bible stories from Kevin and Shelly White: surrender, knowing our Father's love, and the giggles behind Shelly's funny children's books."
+  ogImage="https://cdn.sanity.io/images/a53g9qeq/production/4ae68e80c4f86290e7592129b146e7c662fde56b-1600x2400.jpg?w=1200&h=630&fit=crop&fm=jpg&q=80"
+  ogImageAlt="Kevin and Shelly White on a bridge"
 >
   <Fragment slot="head">
     <meta name="keywords" content="Kevin and Shelly blog" />
@@ -38,21 +47,22 @@ const SANITY_POSTS_JSON = JSON.stringify(sanityPostsFormatted);
       "@context": "https://schema.org",
       "@type": "Blog",
       "name": "Kevin and Shelly Blog",
-      "url": "https://kevinandshelly.com/blog",
-      "description": "Articles, insights, and updates from Kevin and Shelly.",
+      "url": "https://kevinandshelly.com/blog/",
+      "description": "Christian testimony and Bible stories from Kevin and Shelly White: surrender, knowing our Father's love, and the giggles behind Shelly's funny children's books.",
       "publisher": { "@type": "Organization", "name": "Kevin and Shelly", "url": "https://kevinandshelly.com" }
     })}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(['Blog', '/blog/']))}></script>
   </Fragment>
   <main id="main-content">
 
     <!-- HERO -->
-    <section class="bg-stone px-6 py-12 lg:py-20 lg:px-8 overflow-hidden">
-      <div class="mx-auto max-w-7xl">
+    <section class="bg-stone py-12 lg:py-20 overflow-hidden">
+      <div class="container-site">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div class="hero-stagger">
             <p class="eyebrow mb-4">Blog</p>
             <h1 class="type-hero text-ink">Welcome to<br />Our Blog</h1>
-            <p class="mt-6 type-body-lg text-stone-600 max-w-xl">Insights, updates, and resources.</p>
+            <p class="mt-6 type-body-lg text-stone-600 max-w-xl">Stories and reflections from Kevin and Shelly.</p>
           </div>
           <div class="hidden lg:grid grid-cols-3 gap-3" aria-hidden="true" data-animate="zoom-in">
             {rawSanityPosts.slice(0, 9).map((post: any, i: number) => {
@@ -74,8 +84,8 @@ const SANITY_POSTS_JSON = JSON.stringify(sanityPostsFormatted);
 
 
     <!-- SEARCH + FILTER (sticky) -->
-    <section class="bg-stone border-b border-stone-200 px-6 py-4 lg:px-8 sticky top-0 z-10 shadow-sm">
-      <div class="mx-auto max-w-7xl flex flex-col gap-3">
+    <section class="bg-stone border-b border-stone-200 py-4 sticky top-0 z-10 shadow-sm">
+      <div class="container-site flex flex-col gap-3">
         <!-- Search row -->
         <div class="flex items-center gap-3">
           <div class="relative flex-1">
@@ -91,27 +101,57 @@ const SANITY_POSTS_JSON = JSON.stringify(sanityPostsFormatted);
           </div>
           <p id="results-count" class="text-sm text-stone-500 whitespace-nowrap shrink-0"></p>
         </div>
-        <!-- Filter chips — CHANGE THESE to match the site's tag list -->
+        <!-- Filter chips — built from the posts' real Sanity tags -->
+        {ALL_TAGS.length > 0 && (
         <div class="flex items-center gap-2 flex-wrap">
           <span class="text-xs font-semibold text-stone-400 uppercase tracking-wider shrink-0">Filter:</span>
-          <button data-tag="all" class="tag-chip active px-3 py-1 rounded-full text-xs font-semibold border transition-colors bg-denim text-white border-denim">All</button>
-          <!-- ADD ONE BUTTON PER TAG from the Sanity schema list -->
-          <button data-tag="Category 1" class="tag-chip px-3 py-1 rounded-full text-xs font-semibold border border-stone-300 text-stone-600 hover:border-denim hover:text-denim transition-colors">Category 1</button>
-          <button data-tag="Category 2" class="tag-chip px-3 py-1 rounded-full text-xs font-semibold border border-stone-300 text-stone-600 hover:border-denim hover:text-denim transition-colors">Category 2</button>
-          <button data-tag="Category 3" class="tag-chip px-3 py-1 rounded-full text-xs font-semibold border border-stone-300 text-stone-600 hover:border-denim hover:text-denim transition-colors">Category 3</button>
+          <button type="button" data-tag="all" class="tag-chip active px-3 py-1 rounded-full text-xs font-semibold border transition-colors bg-denim text-white border-denim">All</button>
+          {ALL_TAGS.map((t) => (
+            <button type="button" data-tag={t} class="tag-chip px-3 py-1 rounded-full text-xs font-semibold border border-stone-300 text-stone-600 hover:border-denim hover:text-denim transition-colors">{t}</button>
+          ))}
         </div>
+        )}
       </div>
     </section>
 
     <!-- POSTS GRID -->
-    <section class="bg-stone-deep py-12 lg:py-20 px-6 lg:px-8">
-      <div class="max-w-7xl mx-auto">
-        <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    <section class="bg-stone-deep py-12 lg:py-20">
+      <div class="container-site">
+        <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {sanityPostsFormatted.map((post: any, i: number) => (
+            <a
+              href={post.slug}
+              class="post-card group bg-stone rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+              data-tags={JSON.stringify(post.tags ?? [])}
+              data-search={[post.title, post.excerpt, post.author, ...(post.tags ?? [])].join(' ').toLowerCase()}
+              hidden={i >= POSTS_PER_PAGE}
+            >
+              <div class:list={['h-48 overflow-hidden', !isWideRef(post.imageRef) && 'bg-stone-deep p-3']}>
+                <img src={post.image} alt={post.title} width="800" height="384" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" class:list={['w-full h-full transition-transform duration-300 group-hover:scale-105', isWideRef(post.imageRef) ? 'object-cover' : 'object-contain']} style={`object-position: ${post.imagePosition};${isWideRef(post.imageRef) ? '' : ' height: 100%;'}`} />
+              </div>
+              <div class="p-6">
+                {post.tags?.length > 0 && (
+                  <div class="flex flex-wrap gap-1.5 mb-3">
+                    {post.tags.slice(0, 2).map((t: string) => (
+                      <span class="text-xs font-semibold text-stone-500 bg-stone-200 rounded-full px-2.5 py-0.5">{t}</span>
+                    ))}
+                  </div>
+                )}
+                <h2 class="font-serif text-xl font-bold text-denim mb-2 leading-snug">{post.title}</h2>
+                {post.excerpt && <p class="text-sm text-stone-600 mb-4 leading-relaxed">{post.excerpt}</p>}
+                <div class="flex items-center justify-between gap-3 text-sm text-stone-400">
+                  <span>{post.author} · <time datetime={post.isoDate}>{post.date}</time></span>
+                  <span class="text-denim font-semibold group-hover:underline shrink-0">Read →</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
 
         <!-- Empty state -->
         <div id="no-results" class="hidden text-center py-20">
           <p class="font-serif text-2xl text-ink mb-2">No posts found</p>
-          <p class="text-stone-500 text-sm">Try a different keyword or <button onclick="clearSearch()" class="text-denim font-semibold hover:underline">clear the search</button>.</p>
+          <p class="text-stone-500 text-sm">Try a different keyword or <button type="button" id="clear-search" class="text-denim font-semibold hover:underline">clear the search</button>.</p>
         </div>
 
         <!-- PAGINATION -->
@@ -119,139 +159,98 @@ const SANITY_POSTS_JSON = JSON.stringify(sanityPostsFormatted);
       </div>
     </section>
 
-    <script id="sanity-posts-data" type="application/json" set:html={SANITY_POSTS_JSON}></script>
   </main>
 </Layout>
 
 <script>
-const SANITY_POSTS = JSON.parse(document.getElementById('sanity-posts-data')?.textContent || '[]');
+// Progressive enhancement over the server-rendered cards: search, tag filter, pagination.
+// Runs on plain page load (no ClientRouter on this site, so astro:page-load never fires).
+const PER_PAGE = 6;
+const grid = document.getElementById('posts-grid');
+const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('.post-card')) : [];
+const noResults = document.getElementById('no-results');
+const count = document.getElementById('results-count');
+const pagination = document.getElementById('pagination');
+const search = document.getElementById('blog-search') as HTMLInputElement | null;
+const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.tag-chip'));
 
-const POSTS_PER_PAGE = 6;
-
-const POSTS = [...SANITY_POSTS];
-
-let currentPage = 1;
-let filteredPosts = [...POSTS];
 let activeTag = 'all';
 let activeSearch = '';
+let currentPage = 1;
 
-function applyFilters() {
-  filteredPosts = POSTS.filter(p => {
-    const matchesTag = activeTag === 'all' || p.tags.includes(activeTag);
-    const q = activeSearch.toLowerCase();
-    const matchesSearch = !q || p.title.toLowerCase().includes(q) ||
-      p.excerpt.toLowerCase().includes(q) ||
-      p.tags.some(t => t.toLowerCase().includes(q)) ||
-      p.author.toLowerCase().includes(q);
-    return matchesTag && matchesSearch;
+function matching() {
+  const q = activeSearch.toLowerCase();
+  return cards.filter((c) => {
+    const tags: string[] = JSON.parse(c.dataset.tags || '[]');
+    return (activeTag === 'all' || tags.includes(activeTag)) && (!q || (c.dataset.search || '').includes(q));
   });
-  currentPage = 1;
-  renderPosts();
 }
 
-function renderPosts() {
-  const grid = document.getElementById('posts-grid');
-  const noResults = document.getElementById('no-results');
-  const count = document.getElementById('results-count');
-  const start = (currentPage - 1) * POSTS_PER_PAGE;
-  const pagePosts = filteredPosts.slice(start, start + POSTS_PER_PAGE);
-
-  if (filteredPosts.length === 0) {
-    grid.innerHTML = '';
-    noResults.classList.remove('hidden');
-    count.textContent = '0 posts';
-  } else {
-    noResults.classList.add('hidden');
-    count.textContent = filteredPosts.length === POSTS.length
-      ? `${POSTS.length} posts`
-      : `${filteredPosts.length} of ${POSTS.length} posts`;
-    grid.innerHTML = pagePosts.map(post => `
-      <a href="${post.slug}" class="group bg-stone rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
-        <div class="h-48 overflow-hidden">
-          <img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" style="object-position: ${post.imagePosition};" />
-        </div>
-        <div class="p-6">
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            ${post.tags.slice(0, 2).map(t => `<span class="text-xs font-semibold text-stone-500 bg-stone-200 rounded-full px-2.5 py-0.5">${t}</span>`).join('')}
-          </div>
-          <h3 class="font-serif text-xl font-bold text-denim mb-2 leading-snug">${post.title}</h3>
-          <p class="text-sm text-stone-600 mb-4 leading-relaxed">${post.excerpt}</p>
-          <div class="flex items-center justify-between text-sm text-stone-400">
-            <span>${post.author} · ${post.date}</span>
-            <span class="text-denim font-semibold group-hover:underline">Read →</span>
-          </div>
-        </div>
-      </a>
-    `).join('');
+function render() {
+  const list = matching();
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  if (currentPage > pages) currentPage = pages;
+  const start = (currentPage - 1) * PER_PAGE;
+  const visible = new Set(list.slice(start, start + PER_PAGE));
+  cards.forEach((c) => { c.hidden = !visible.has(c); });
+  noResults?.classList.toggle('hidden', list.length > 0);
+  if (count) {
+    const n = cards.length;
+    count.textContent = list.length === n ? `${n} post${n === 1 ? '' : 's'}` : `${list.length} of ${n} posts`;
   }
-
-  renderPagination();
+  renderPagination(pages);
 }
 
-function renderPagination() {
-  const pagination = document.getElementById('pagination');
-  const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
-
-  if (totalPages <= 1) {
-    pagination.innerHTML = '';
-    return;
-  }
-
-  let html = '';
-  // Prev
-  html += `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-4 py-2 rounded-lg border text-sm font-semibold transition-colors ${currentPage === 1 ? 'border-stone-200 text-stone-300 cursor-not-allowed' : 'border-stone-300 text-stone-600 hover:bg-stone-200'}">← Prev</button>`;
-  // Page numbers
-  for (let i = 1; i <= totalPages; i++) {
-    html += `<button onclick="goToPage(${i})" class="w-9 h-9 rounded-lg text-sm font-semibold transition-colors ${i === currentPage ? 'bg-denim text-white' : 'border border-stone-300 text-stone-600 hover:bg-stone-200'}">${i}</button>`;
-  }
-  // Next
-  html += `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-4 py-2 rounded-lg border text-sm font-semibold transition-colors ${currentPage === totalPages ? 'border-stone-200 text-stone-300 cursor-not-allowed' : 'border-stone-300 text-stone-600 hover:bg-stone-200'}">Next →</button>`;
-
-  pagination.innerHTML = html;
-}
-
-window.goToPage = function goToPage(page) {
-  const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
-  if (page < 1 || page > totalPages) return;
-  currentPage = page;
-  renderPosts();
-  document.getElementById('posts-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-window.clearSearch = function clearSearch() {
-  document.getElementById('blog-search').value = '';
-  activeSearch = '';
-  activeTag = 'all';
-  document.querySelectorAll('.tag-chip').forEach(b => {
-    b.classList.remove('active', 'bg-denim', 'text-white', 'border-denim');
-    b.classList.add('border-stone-300', 'text-stone-600');
-  });
-  const allBtn = document.querySelector('[data-tag="all"]');
-  allBtn.classList.add('bg-denim', 'text-white', 'border-denim');
-  allBtn.classList.remove('border-stone-300', 'text-stone-600');
-  applyFilters();
-}
-
-// Search
-document.getElementById('blog-search').addEventListener('input', (e) => {
-  activeSearch = e.target.value.trim();
-  applyFilters();
-});
-
-// Tag chips
-document.querySelectorAll('.tag-chip').forEach(btn => {
-  btn.addEventListener('click', () => {
-    activeTag = btn.getAttribute('data-tag');
-    document.querySelectorAll('.tag-chip').forEach(b => {
-      b.classList.remove('active', 'bg-denim', 'text-white', 'border-denim');
-      b.classList.add('border-stone-300', 'text-stone-600');
+function renderPagination(pages: number) {
+  if (!pagination) return;
+  pagination.replaceChildren();
+  if (pages <= 1) return;
+  const btn = (label: string, page: number, opts: { current?: boolean; disabled?: boolean } = {}) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.disabled = !!opts.disabled;
+    if (opts.current) b.setAttribute('aria-current', 'page');
+    b.className = opts.current
+      ? 'w-9 h-9 rounded-lg text-sm font-semibold bg-denim text-white'
+      : opts.disabled
+        ? 'px-4 py-2 rounded-lg border text-sm font-semibold border-stone-200 text-stone-300 cursor-not-allowed'
+        : `${label.length > 2 ? 'px-4 py-2' : 'w-9 h-9'} rounded-lg border text-sm font-semibold border-stone-300 text-stone-600 hover:bg-stone-200 transition-colors`;
+    b.addEventListener('click', () => {
+      currentPage = page;
+      render();
+      grid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    btn.classList.add('active', 'bg-denim', 'text-white', 'border-denim');
-    btn.classList.remove('border-stone-300', 'text-stone-600');
-    applyFilters();
+    pagination.appendChild(b);
+  };
+  btn('← Prev', currentPage - 1, { disabled: currentPage === 1 });
+  for (let i = 1; i <= pages; i++) btn(String(i), i, { current: i === currentPage });
+  btn('Next →', currentPage + 1, { disabled: currentPage === pages });
+}
+
+function setTag(tag: string) {
+  activeTag = tag;
+  chips.forEach((b) => {
+    const on = b.dataset.tag === tag;
+    b.classList.toggle('active', on);
+    b.classList.toggle('bg-denim', on);
+    b.classList.toggle('text-white', on);
+    b.classList.toggle('border-denim', on);
+    b.classList.toggle('border-stone-300', !on);
+    b.classList.toggle('text-stone-600', !on);
+    b.setAttribute('aria-pressed', String(on));
   });
+}
+
+search?.addEventListener('input', () => { activeSearch = search.value.trim(); currentPage = 1; render(); });
+chips.forEach((b) => b.addEventListener('click', () => { setTag(b.dataset.tag || 'all'); currentPage = 1; render(); }));
+document.getElementById('clear-search')?.addEventListener('click', () => {
+  if (search) search.value = '';
+  activeSearch = '';
+  setTag('all');
+  currentPage = 1;
+  render();
 });
 
-// Initial render + re-render on Astro client-side navigation (including back button)
-document.addEventListener('astro:page-load', () => renderPosts());
+render();
 </script>

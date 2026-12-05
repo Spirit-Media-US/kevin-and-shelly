@@ -1,0 +1,65 @@
+{
+ "_note": "Books whose /books/ card links cover, title and Buy to their page on The Believer's Library (Kevin 2026-12-05 master plan: every book has ONE page and ONE checkout, on TBL; no copied book page on this site). Add a book = add a row here (slug = TBL slug = Sanity doc id minus 'book-'), build. Cover fallback + ISBN come from the TBL page's own JSON-LD at build (scripts/fetch-store-books.mjs). metaDescription is unused since the per-book pages were removed.",
+ "books": [
+  {
+   "slug": "zacchaeus-has-to-pee",
+   "author": "Shelly White",
+   "section": "shelly",
+   "metaDescription": "Zacchaeus Has to Pee! by Shelly White: a funny Bible story for kids 3 to 7 that retells Luke 19, with a little man, a big tree and Jesus who knows his name."
+  },
+  {
+   "slug": "hold-it-daniel",
+   "author": "Shelly White",
+   "section": "shelly",
+   "metaDescription": "Hold It, Daniel! by Shelly White: a funny Bible story for kids 3 to 7 that retells Daniel 6, a night with hungry lions and a Father who stayed with him."
+  },
+  {
+   "slug": "noah-whats-that-smell",
+   "author": "Shelly White",
+   "section": "shelly",
+   "metaDescription": "Noah, What's That Smell? by Shelly White: a funny Bible story for kids 3 to 7 that retells Noah's ark from Genesis 6-9, with one very stinky surprise."
+  },
+  {
+   "slug": "give-me-a-minute-goliath",
+   "author": "Shelly White",
+   "section": "shelly",
+   "metaDescription": "Give Me a Minute, Goliath! by Shelly White: a funny Bible story for kids 3 to 7 that retells David and Goliath from 1 Samuel 17, with a bathroom break."
+  },
+  {
+   "slug": "audacious-generosity",
+   "author": "Kevin White",
+   "section": "kevin",
+   "authorPhoto": "https://assets.spiritmediapublishing.com/spirit-media-publishing/authors/kevin-white-600.webp",
+   "metaDescription": "Audacious Generosity by Kevin White: how a prayer for food, prayed on less than $500 a month, grew into a ministry feeding 500 families a month, in three steps.",
+   "keywords": "Audacious Generosity, generosity, Christian giving, tithing, John 3:16, for God so loved the world"
+  },
+  {
+   "slug": "get-to-the-point",
+   "author": "Kevin White",
+   "section": "kevin",
+   "authorPhoto": "https://assets.spiritmediapublishing.com/spirit-media-publishing/authors/kevin-white-600.webp",
+   "metaDescription": "Get to the Point by Kevin White: a pastor dismissed from the church he planted learns on a trip to India that life's point is living moment by moment with God."
+  },
+  {
+   "slug": "gifts",
+   "author": "Kevin White",
+   "section": "kevin",
+   "authorPhoto": "https://assets.spiritmediapublishing.com/spirit-media-publishing/authors/kevin-white-600.webp",
+   "metaDescription": "GIFTS by Kevin White collects every verse where God promises to give, in six categories, drawn from years of praying over human need in India and Nepal."
+  },
+  {
+   "slug": "whats-your-word",
+   "author": "Kevin White",
+   "section": "kevin",
+   "authorPhoto": "https://assets.spiritmediapublishing.com/spirit-media-publishing/authors/kevin-white-600.webp",
+   "metaDescription": "What's Your Word? by Kevin White: ten one-word chapters, from ONE to WORD, on how one word from God can redirect your life, beginning at Deuteronomy 30."
+  },
+  {
+   "slug": "only-god-works",
+   "author": "Kevin White",
+   "section": "kevin",
+   "authorPhoto": "https://assets.spiritmediapublishing.com/spirit-media-publishing/authors/kevin-white-600.webp",
+   "metaDescription": "Only God Works by Kevin White: a minister of nearly forty years shows from Scripture that God calls you to Himself, and to rest while He works through you."
+  }
+ ]
+}
