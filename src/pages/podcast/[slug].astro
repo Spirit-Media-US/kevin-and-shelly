@@ -3,7 +3,7 @@
 // Thumbnail → YouTube's once a YouTube link is set, and a click swaps it for the video (no player
 // script until asked for). Title, summary and the episode's Scripture from the Father's Heart Bible.
 import Layout from '../../layouts/Layout.astro';
-import { sanityClient } from '../../lib/sanity';
+import { sanityClient, urlFor } from '../../lib/sanity';
 import { breadcrumbs, EPISODE_FIELDS, EPISODE_FILTER, episodeThumb, trimDescription, youtubeId } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -21,9 +21,13 @@ const seriesUrl = new URL('/podcast/', site).href;
 // SEO title ≤65 (audit 2026-12-05): " | Revived Podcast" suffix only when it fits; seoDescription else the summary trimmed at a word.
 const seoTitle = `${ep.title} | Revived Podcast`.length <= 65 ? `${ep.title} | Revived Podcast` : ep.title;
 const seoDescription = ep.seoDescription || trimDescription(ep.description);
+// Share image: YouTube's own thumbnail once linked; otherwise the Sanity 16:9 thumbnail as a 1200x630 JPG.
+const og = yt || !ep.thumbnail
+  ? { src: thumb?.src, w: 1280, h: 720 }
+  : { src: urlFor(ep.thumbnail).width(1200).height(630).fit('crop').format('jpg').quality(80).url(), w: 1200, h: 630 };
 ---
 
-<Layout title={seoTitle} description={seoDescription} ogImage={thumb?.src} ogImageWidth={1280} ogImageHeight={720} ogImageAlt={ep.thumbnail?.alt ?? ep.title}>
+<Layout title={seoTitle} description={seoDescription} ogImage={og.src} ogImageWidth={og.w} ogImageHeight={og.h} ogImageAlt={ep.thumbnail?.alt ?? ep.title}>
   <Fragment slot="head">
     {thumb && <link rel="preload" as="image" href={thumb.src} imagesrcset={thumb.srcset} imagesizes="(max-width: 1040px) 100vw, 980px" fetchpriority="high" />}
     <script type="application/ld+json" set:html={JSON.stringify({
