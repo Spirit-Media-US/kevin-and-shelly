@@ -6,7 +6,7 @@
 		"language": "Father's Heart Bible™ — Language Editions"
 	},
 	"audience": 23,
-	"language": 34,
+	"language": 76,
 	"editions": [
 		{
 			"group": "audience",
@@ -19,7 +19,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/athletes-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-369-0",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -32,7 +38,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/chosen-bible/",
 			"date": null,
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-327-0",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -45,7 +57,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/couples-bible/",
 			"date": null,
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-330-0",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -58,7 +76,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/dads-bible/",
 			"date": null,
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-318-8",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -71,7 +95,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/first-responders-bible/",
 			"date": null,
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-319-5",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -84,7 +114,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/graduates-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-371-3",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -97,7 +133,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/grandparents-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-373-7",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -110,7 +152,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/intercessors-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-375-1",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -123,7 +171,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/mens-bible/",
 			"date": null,
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-320-1",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -136,7 +190,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/moms-bible/",
 			"date": "2026-09-01",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-321-8",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -149,7 +209,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/nurses-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-377-5",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -162,7 +228,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/pastors-bible/",
 			"date": "2026-09-01",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-322-5",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -175,7 +247,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/peace-bible/",
 			"date": "2026-09-01",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-328-7",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -188,7 +266,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/presidents-bible/",
 			"date": "2026-09-01",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-323-2",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -201,7 +285,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/recovery-bible/",
 			"date": "2026-09-01",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-329-4",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -214,7 +304,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/seekers-bible/",
 			"date": null,
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-331-7",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -227,7 +323,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/seventeen-bible/",
 			"date": null,
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-324-9",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -240,7 +342,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/soldiers-bible/",
 			"date": null,
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-325-6",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -253,7 +361,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/teachers-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-379-9",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -266,7 +380,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/teen-bible/",
 			"date": "2026-09-01",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-326-3",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -279,7 +399,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/womens-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-382-9",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -292,7 +418,13 @@
 			"h": 764,
 			"href": "https://fathersheartbible.com/bibles/worship-leaders-bible/",
 			"date": null,
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-317-1",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "audience",
@@ -305,7 +437,13 @@
 			"h": 725,
 			"href": "https://fathersheartbible.com/bibles/journaling-bible/",
 			"date": null,
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Audience Editions"]
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Audience Editions"
+			],
+			"isbn": "979-8-89307-316-4",
+			"binding": "hb",
+			"price": 124.99
 		},
 		{
 			"group": "language",
@@ -317,11 +455,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/amharic-bible/",
 			"date": "2026-10-29",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HMJZNMJ7",
 				"paperback": "https://www.amazon.com/dp/B0HMJTVLKD"
-			}
+			},
+			"isbn": "979-8-89307-388-1",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -333,11 +477,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/arabic-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM5ND4V3",
 				"paperback": "https://www.amazon.com/dp/B0HM5GZDW7"
-			}
+			},
+			"isbn": "979-8-89307-390-4",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -349,11 +499,39 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/bengali-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM54D5N9",
 				"paperback": "https://www.amazon.com/dp/B0HM53PFTY"
-			}
+			},
+			"isbn": "979-8-89307-394-2",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — မြန်မာ သမ္မာကျမ်းစာ (Burmese) — Burmese Edition",
+			"display_title": "မြန်မာ သမ္မာကျမ်းစာ — Burmese Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-my-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/burmese-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HPQTXCJW",
+				"paperback": "https://www.amazon.com/dp/B0HPQZY2G7"
+			},
+			"isbn": "979-8-89307-453-6",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -365,11 +543,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/cantonese-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM57DD2C",
 				"paperback": "https://www.amazon.com/dp/B0HM53Q6ZG"
-			}
+			},
+			"isbn": "979-8-89307-527-4",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -381,11 +565,61 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/cebuano-bible/",
 			"date": "2026-10-29",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HMFGBP9K",
 				"paperback": "https://www.amazon.com/dp/B0HMFWRW1Z"
-			}
+			},
+			"isbn": "979-8-89307-396-6",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Baibulo la Chicheŵa (Chichewa) — Chichewa Edition",
+			"display_title": "Baibulo la Chicheŵa — Chichewa Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ny-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/chichewa-bible/",
+			"date": "2026-10-30",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HSXHYN4Z",
+				"paperback": "https://www.amazon.com/dp/B0HSX57NVL"
+			},
+			"isbn": "979-8-89307-468-0",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Nederlandse Bijbel (Dutch) — Dutch Edition",
+			"display_title": "Nederlandse Bijbel — Dutch Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-nl-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/dutch-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HN982NMV",
+				"paperback": true
+			},
+			"isbn": "979-8-89307-464-2",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -397,11 +631,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/filipino-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
-				"paperback": "https://www.amazon.com/dp/B0HM1Z4Q4Q",
-				"hardback": "https://www.amazon.com/dp/B0HM2G38KM"
-			}
+				"hardback": "https://www.amazon.com/dp/B0HM2G38KM",
+				"paperback": "https://www.amazon.com/dp/B0HM1Z4Q4Q"
+			},
+			"isbn": "979-8-89307-406-2",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -413,11 +653,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/french-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM239RY6",
 				"paperback": "https://www.amazon.com/dp/B0HM1XBLJT"
-			}
+			},
+			"isbn": "979-8-89307-408-6",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -429,11 +675,39 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/german-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM1YZLJB",
 				"paperback": "https://www.amazon.com/dp/B0HM2FS25B"
-			}
+			},
+			"isbn": "979-8-89307-398-0",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Littafi Mai Tsarki na Hausa (Hausa) — Hausa Edition",
+			"display_title": "Littafi Mai Tsarki na Hausa — Hausa Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ha-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/hausa-bible/",
+			"date": "2026-10-30",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HSXFJ34L",
+				"paperback": "https://www.amazon.com/dp/B0HSXCR3K3"
+			},
+			"isbn": "979-8-89307-412-3",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -445,11 +719,39 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/hindi-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM69LYLQ",
 				"paperback": "https://www.amazon.com/dp/B0HM6GLGNS"
-			}
+			},
+			"isbn": "979-8-89307-414-7",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Magyar Biblia (Hungarian) — Hungarian Edition",
+			"display_title": "Magyar Biblia — Hungarian Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-hu-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/hungarian-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HN9BNCK5",
+				"paperback": true
+			},
+			"isbn": "979-8-89307-420-8",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -461,11 +763,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/indonesian-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM1QR5NW",
 				"paperback": "https://www.amazon.com/dp/B0HM1P12LK"
-			}
+			},
+			"isbn": "979-8-89307-422-2",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -477,11 +785,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/italian-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM387933",
 				"paperback": "https://www.amazon.com/dp/B0HM33JN8Y"
-			}
+			},
+			"isbn": "979-8-89307-429-1",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -493,11 +807,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/japanese-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM4X3JM2",
 				"paperback": "https://www.amazon.com/dp/B0HM56F116"
-			}
+			},
+			"isbn": "979-8-89307-431-4",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -509,11 +829,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/korean-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM6VPTFX",
 				"paperback": "https://www.amazon.com/dp/B0HM5YJQPG"
-			}
+			},
+			"isbn": "979-8-89307-441-3",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -525,11 +851,61 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/marathi-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM6FDWVW",
 				"paperback": "https://www.amazon.com/dp/B0HM6HLXV6"
-			}
+			},
+			"isbn": "979-8-89307-449-9",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Ελληνική Βίβλος (Modern Greek) — Modern Greek Edition",
+			"display_title": "Ελληνική Βίβλος — Modern Greek Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-el-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/modern-greek-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HN97S9TV",
+				"paperback": true
+			},
+			"isbn": "979-8-89307-400-0",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — नेपाली बाइबल (Nepali) — Nepali Edition",
+			"display_title": "नेपाली बाइबल — Nepali Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ne-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/nepali-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HP14P1QF",
+				"paperback": true
+			},
+			"isbn": "979-8-89307-460-4",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -541,11 +917,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/nigerian-pidgin-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM38RN6M",
 				"paperback": "https://www.amazon.com/dp/B0HM2MS4GS"
-			}
+			},
+			"isbn": "979-8-89307-476-5",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -557,11 +939,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/persian-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM4WRFQT",
 				"paperback": "https://www.amazon.com/dp/B0HM5DNX39"
-			}
+			},
+			"isbn": "979-8-89307-404-8",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -573,11 +961,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/polish-bible/",
 			"date": "2026-10-29",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HMFRWM9J",
 				"paperback": "https://www.amazon.com/dp/B0HMFL322D"
-			}
+			},
+			"isbn": "979-8-89307-478-9",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -589,11 +983,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/portuguese-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM24TLT9",
 				"paperback": "https://www.amazon.com/dp/B0HM21ZRF3"
-			}
+			},
+			"isbn": "979-8-89307-482-6",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -605,11 +1005,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/punjabi-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM6HKNQ3",
 				"paperback": "https://www.amazon.com/dp/B0HM72KLJL"
-			}
+			},
+			"isbn": "979-8-89307-474-1",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -621,11 +1027,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/romanian-bible/",
 			"date": "2026-10-29",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HMP7MN3B",
 				"paperback": "https://www.amazon.com/dp/B0HMP274N3"
-			}
+			},
+			"isbn": "979-8-89307-486-4",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -637,11 +1049,61 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/russian-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM21ZRDD",
 				"paperback": "https://www.amazon.com/dp/B0HM259JBV"
-			}
+			},
+			"isbn": "979-8-89307-488-8",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Bukhu ya Mulungu ya Chisena (Sena) — Sena Edition",
+			"display_title": "Bukhu ya Mulungu ya Chisena — Sena Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-seh-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/sena-bible/",
+			"date": "2026-10-30",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HSX9FPK1",
+				"paperback": "https://www.amazon.com/dp/B0HSX9MRHH"
+			},
+			"isbn": "979-8-89307-494-9",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Bhaibheri rechiShona (Shona) — Shona Edition",
+			"display_title": "Bhaibheri rechiShona — Shona Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-sn-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/shona-bible/",
+			"date": "2026-10-30",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HSX32RDZ",
+				"paperback": "https://www.amazon.com/dp/B0HSX9M52B"
+			},
+			"isbn": "979-8-89307-496-3",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -653,11 +1115,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/simplified-chinese-bible/",
 			"date": "2026-10-29",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HMG63M8M",
 				"paperback": "https://www.amazon.com/dp/B0HMFW8GMC"
-			}
+			},
+			"isbn": "979-8-89307-529-8",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -669,11 +1137,39 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/spanish-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM1PD5LK",
 				"paperback": "https://www.amazon.com/dp/B0HM276R43"
-			}
+			},
+			"isbn": "979-8-89307-402-4",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Kitab Suci Sunda (Sundanese) — Sundanese Edition",
+			"display_title": "Kitab Suci Sunda — Sundanese Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-su-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/sundanese-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HP3VNY12",
+				"paperback": "https://www.amazon.com/dp/B0HP3N8YWB"
+			},
+			"isbn": "979-8-89307-500-7",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -685,11 +1181,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/swahili-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM25FNDG",
 				"paperback": "https://www.amazon.com/dp/B0HM268P5W"
-			}
+			},
+			"isbn": "979-8-89307-502-1",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -701,11 +1203,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/tamil-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM78HLDF",
 				"paperback": "https://www.amazon.com/dp/B0HM692BHJ"
-			}
+			},
+			"isbn": "979-8-89307-504-5",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -717,11 +1225,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/tangkhul-bible/",
 			"date": "2026-10-29",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM6VYQPD",
 				"paperback": "https://www.amazon.com/dp/B0HM63G3QJ"
-			}
+			},
+			"isbn": "979-8-89307-466-6",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -733,11 +1247,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/telugu-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM2PGT5F",
 				"paperback": "https://www.amazon.com/dp/B0HM3236K9"
-			}
+			},
+			"isbn": "979-8-89307-384-3",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -749,11 +1269,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/traditional-chinese-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM636LBP",
 				"paperback": "https://www.amazon.com/dp/B0HM6CHG3Y"
-			}
+			},
+			"isbn": "979-8-89307-531-1",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -765,11 +1291,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/turkish-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM25FNDH",
 				"paperback": "https://www.amazon.com/dp/B0HM1HDN87"
-			}
+			},
+			"isbn": "979-8-89307-511-3",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -781,11 +1313,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/ukrainian-bible/",
 			"date": "2026-10-29",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HMFHK1D6",
 				"paperback": "https://www.amazon.com/dp/B0HMFTX7J9"
-			}
+			},
+			"isbn": "979-8-89307-515-1",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -797,11 +1335,39 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/urdu-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HMC9T1HF",
 				"paperback": "https://www.amazon.com/dp/B0HMCH74DN"
-			}
+			},
+			"isbn": "979-8-89307-517-5",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Oʻzbekcha Muqaddas Kitob (Uzbek) — Uzbek Edition",
+			"display_title": "Oʻzbekcha Muqaddas Kitob — Uzbek Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-uz-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/uzbek-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {
+				"hardback": "https://www.amazon.com/dp/B0HPCW7J39",
+				"paperback": "https://www.amazon.com/dp/B0HPGX57VC"
+			},
+			"isbn": "979-8-89307-519-9",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -813,11 +1379,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/vietnamese-bible/",
 			"date": "2026-10-08",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HM33L8BD",
 				"paperback": "https://www.amazon.com/dp/B0HM3895RT"
-			}
+			},
+			"isbn": "979-8-89307-521-2",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -829,11 +1401,17 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/yoruba-bible/",
 			"date": "2026-10-29",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HMJQCJ4B",
 				"paperback": "https://www.amazon.com/dp/B0HMK1RKTM"
-			}
+			},
+			"isbn": "979-8-89307-525-0",
+			"binding": "hb",
+			"price": 99.99
 		},
 		{
 			"group": "language",
@@ -845,11 +1423,591 @@
 			"h": 458,
 			"href": "https://fathersheartbible.com/bibles/zulu-bible/",
 			"date": "2026-10-29",
-			"collections": ["Father's Heart Bible™ (FHB)", "Father's Heart Bible™ — Language Editions"],
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
 			"formats": {
 				"hardback": "https://www.amazon.com/dp/B0HMJWWNSF",
 				"paperback": "https://www.amazon.com/dp/B0HMJVCQ7W"
-			}
+			},
+			"isbn": "979-8-89307-533-5",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Afrikaanse Bybel (Afrikaans) — Afrikaans Edition",
+			"display_title": "Afrikaanse Bybel — Afrikaans Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-af-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/afrikaans-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-385-0",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — تۆرکجه موقدس کتاب (South Azerbaijani) — South Azerbaijani Edition",
+			"display_title": "تۆرکجه موقدس کتاب — South Azerbaijani Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-azb-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/south-azerbaijani-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-392-8",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — ગુજરાતી બાઇબલ (Gujarati) — Gujarati Edition",
+			"display_title": "ગુજરાતી બાઇબલ — Gujarati Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-gu-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/gujarati-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-410-9",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Hiligaynon nga Biblia (Hiligaynon) — Hiligaynon Edition",
+			"display_title": "Hiligaynon nga Biblia — Hiligaynon Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-hil-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/hiligaynon-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-416-1",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Bib Kreyòl Ayisyen (Haitian Creole) — Haitian Creole Edition",
+			"display_title": "Bib Kreyòl Ayisyen — Haitian Creole Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ht-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/haitian-creole-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-418-5",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Baịbụl Igbo (Igbo) — Igbo Edition",
+			"display_title": "Baịbụl Igbo — Igbo Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ig-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/igbo-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-424-6",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Biblia nga Ilokano (Ilocano) — Ilocano Edition",
+			"display_title": "Biblia nga Ilokano — Ilocano Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ilo-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/ilocano-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-426-0",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Kitab Suci Jawa (Javanese) — Javanese Edition",
+			"display_title": "Kitab Suci Jawa — Javanese Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-jv-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/javanese-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-433-8",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Bibilia ya Gĩkũyũ (Kikuyu) — Kikuyu Edition",
+			"display_title": "Bibilia ya Gĩkũyũ — Kikuyu Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ki-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/kikuyu-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-435-2",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Kitêba Pîroz a Kurmancî (Kurmanji Kurdish) — Kurmanji Kurdish Edition",
+			"display_title": "Kitêba Pîroz a Kurmancî — Kurmanji Kurdish Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-kmr-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/kurmanji-kurdish-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-437-6",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — ಕನ್ನಡ ಬೈಬಲ್ (Kannada) — Kannada Edition",
+			"display_title": "ಕನ್ನಡ ಬೈಬಲ್ — Kannada Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-kn-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/kannada-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-439-0",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Biblia ya Kituba (Kituba) — Kituba Edition",
+			"display_title": "Biblia ya Kituba — Kituba Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-mkw-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/kituba-bible/",
+			"date": null,
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {}
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Baiboly Malagasy (Malagasy) — Malagasy Edition",
+			"display_title": "Baiboly Malagasy — Malagasy Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-mg-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/malagasy-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-445-1",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — മലയാളം ബൈബിൾ (Malayalam) — Malayalam Edition",
+			"display_title": "മലയാളം ബൈബിൾ — Malayalam Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ml-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/malayalam-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-447-5",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Alkitab Melayu (Malay) — Malay Edition",
+			"display_title": "Alkitab Melayu — Malay Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ms-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/malay-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-451-2",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Nagamese Pobitro Kitab (Nagamese) — Nagamese Edition",
+			"display_title": "Nagamese Pobitro Kitab — Nagamese Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-nag-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/nagamese-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-456-7",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Inpui Bathiangnu Chongdip (Inpui Naga) — Inpui Naga Edition",
+			"display_title": "Inpui Bathiangnu Chongdip — Inpui Naga Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-nkf-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/inpui-naga-bible/",
+			"date": null,
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {}
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Chokri Ketholesi (Chokri Naga) — Chokri Naga Edition",
+			"display_title": "Chokri Ketholesi — Chokri Naga Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-nri-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/chokri-naga-bible/",
+			"date": null,
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {}
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Macaafa Qulqulluu Oromoo (Oromo) — Oromo Edition",
+			"display_title": "Macaafa Qulqulluu Oromoo — Oromo Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-om-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/oromo-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-470-3",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — ଓଡ଼ିଆ ବାଇବଲ (Odia) — Odia Edition",
+			"display_title": "ଓଡ଼ିଆ ବାଇବଲ — Odia Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-or-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/odia-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-472-7",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — د پښتو سپیڅلی کتاب (Pashto) — Pashto Edition",
+			"display_title": "د پښتو سپیڅلی کتاب — Pashto Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ps-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/pashto-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-480-2",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Bibiliya y'Ikirundi (Kirundi) — Kirundi Edition",
+			"display_title": "Bibiliya y'Ikirundi — Kirundi Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-rn-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/kirundi-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-484-0",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Bibiliya y'Ikinyarwanda (Kinyarwanda) — Kinyarwanda Edition",
+			"display_title": "Bibiliya y'Ikinyarwanda — Kinyarwanda Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-rw-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/kinyarwanda-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-490-1",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — سنڌي بائيبل (Sindhi) — Sindhi Edition",
+			"display_title": "سنڌي بائيبل — Sindhi Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-sd-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/sindhi-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-492-5",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Bukuit ne Tilil ab Kipsigis (Kipsigis) — Kipsigis Edition",
+			"display_title": "Bukuit ne Tilil ab Kipsigis — Kipsigis Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-sgc-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/kipsigis-bible/",
+			"date": null,
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {}
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Kitaabka Quduuska ah ee Soomaaliga (Somali) — Somali Edition",
+			"display_title": "Kitaabka Quduuska ah ee Soomaaliga — Somali Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-so-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/somali-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-498-7",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — พระคัมภีร์​ไทย (Thai) — Thai Edition",
+			"display_title": "พระคัมภีร์​ไทย — Thai Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-th-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/thai-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-507-6",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — ናይ ትግርኛ መጽሓፍ ቅዱስ (Tigrinya) — Tigrinya Edition",
+			"display_title": "ናይ ትግርኛ መጽሓፍ ቅዱስ — Tigrinya Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-ti-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/tigrinya-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-509-0",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Twi Twerɛ Kronkron (Twi) — Twi Edition",
+			"display_title": "Twi Twerɛ Kronkron — Twi Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-tw-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/twi-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-513-7",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — IBhayibhile yesiXhosa (Xhosa) — Xhosa Edition",
+			"display_title": "IBhayibhile yesiXhosa — Xhosa Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-xh-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/xhosa-bible/",
+			"date": "2026-10-29",
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {},
+			"isbn": "979-8-89307-523-6",
+			"binding": "hb",
+			"price": 99.99
+		},
+		{
+			"group": "language",
+			"title": "Father’s Heart Bible — Masonuku Matoma ma Kiyaka (Yaka) — Yaka Edition",
+			"display_title": "Masonuku Matoma ma Kiyaka — Yaka Edition",
+			"author": "Kevin White and Spirit Media Publishing",
+			"img": "https://assets.spiritmediapublishing.com/FHB/print/lang/v2/lang-yaf-360.webp",
+			"w": 360,
+			"h": 458,
+			"href": "https://fathersheartbible.com/bibles/yaka-bible/",
+			"date": null,
+			"collections": [
+				"Father's Heart Bible™ (FHB)",
+				"Father's Heart Bible™ — Language Editions"
+			],
+			"formats": {}
 		}
 	]
 }

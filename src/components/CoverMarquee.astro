@@ -93,11 +93,11 @@ const covers = [
 	...LARGE_PRINT.map(([key, name]) => ({ key, name, href: PRINT })),
 ].map((c) => ({ ...c, src: cardUrl(c.key), h: H(c.key) }));
 
-// LANGUAGE ROW: the language editions from src/data/fhb-editions.json — the snapshot the
-// bookstore build writes from the FHB repo's own edition data (BookstoreBody.astro), so the
+// LANGUAGE ROW (label counted from the data, Kevin 2026-12-05): the language editions from
+// src/data/fhb-editions.json — refreshed by scripts/sync-fhb-editions.mts with the generator the
+// bookstore build uses from the FHB repo's own edition data (BookstoreBody.astro), so the
 // languages, their built-cover cards (360px, as on FHB) and their pages are never retyped here.
 // Reverse order because the row travels left-to-right: covers then ARRIVE A→Z (as on FHB).
-const LANGUAGE_TOTAL = 34; // fathersheartbible.com label, 2026-10-14
 const langCovers = fhbEditions.editions
 	.filter((e) => e.group === 'language')
 	.reverse()
@@ -121,7 +121,7 @@ interface Props { showTitle?: boolean; }
 const { showTitle = true } = Astro.props;
 const rows = [
 	{ covers, reverse: false, label: '25 Audience Editions — For Every Son and Daughter' },
-	{ covers: langCovers, reverse: true, label: `${LANGUAGE_TOTAL} Language Editions` },
+	{ covers: langCovers, reverse: true, label: `${langCovers.length} Language Editions` },
 ].filter((r) => r.covers.length > 0);
 ---
 
