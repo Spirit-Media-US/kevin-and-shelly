@@ -124,7 +124,7 @@ const ALL_TAGS: string[] = [...new Set<string>(sanityPostsFormatted.flatMap((p: 
               hidden={i >= POSTS_PER_PAGE}
             >
               <div class:list={['h-48 overflow-hidden', !isWideRef(post.imageRef) && 'bg-stone-deep p-3']}>
-                <img src={post.image} alt={post.title} width="800" height="384" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" class:list={['w-full h-full transition-transform duration-300 group-hover:scale-105', isWideRef(post.imageRef) ? 'object-cover' : 'object-contain']} style={`object-position: ${post.imagePosition};`} />
+                <img src={post.image} alt={post.title} width="800" height="384" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" class:list={['w-full h-full transition-transform duration-300 group-hover:scale-105', isWideRef(post.imageRef) ? 'object-cover' : 'object-contain']} style={`object-position: ${post.imagePosition};${isWideRef(post.imageRef) ? '' : ' height: 100%;'}`} />
               </div>
               <div class="p-6">
                 {post.tags?.length > 0 && (
