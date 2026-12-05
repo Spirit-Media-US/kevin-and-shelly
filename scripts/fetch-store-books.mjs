@@ -3,10 +3,10 @@
  * Build step (same pattern as daniel-evans scripts/fetch-store-editions.mjs): for every book in
  * src/data/author-books.json, read its store page on The Believer's Library and take the canonical
  * URL, cover, description and each edition's format / ISBN / price / availability from that page's
- * own Book JSON-LD. Prices are NEVER typed into this repo (Kevin 2026-12-05 ~17:10Z: 1a Buy -> the
- * TBL book page, 2a the store page is canonical).
- * Fails the build (exit 1) when a page is not 200 or has no priced edition, so a buy button or
- * canonical can never point at a dead or priceless page.
+ * own Book JSON-LD. Used by /books/ for the cover fallback and the ItemList ISBN/image (Kevin
+ * 2026-12-05 master plan: one page + one checkout per book, on TBL; no copied book page here).
+ * Fails the build (exit 1) when a page is not 200 or has no priced edition, so a /books/ card can
+ * never link a dead or priceless page.
  * Output: src/data/store-books.json (generated, gitignored).
  */
 import fs from 'node:fs';

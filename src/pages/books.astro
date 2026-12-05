@@ -17,11 +17,15 @@ const data = await sanityClient.fetch(`{
 }`);
 const { page, shelly, kevin, ministries } = data;
 const feature = shelly?.[0];
-// Book pages (Kevin 2026-12-05 ~17:10Z): a book with a row in author-books.json has /books/<slug>/;
-// its card links there (Buy on that page goes to the TBL store). Sanity doc _id = "book-" + slug.
+// One page, one checkout per book (Kevin 2026-12-05 master plan): every book with a row in
+// author-books.json links cover + title + Buy to its page on The Believer's Library (TBL); this site
+// carries no copied book page. Sanity doc _id = "book-" + slug.
 const slugOf = (b: any) => String(b?._id ?? '').replace(/^drafts\./, '').replace(/^book-/, '');
-const pageOf = (b: any) => (authorBooks.books.some((r: any) => r.slug === slugOf(b)) ? `/books/${slugOf(b)}/` : null);
+const TBL = 'https://thebelieverslibrary.com/books/';
+const UTM = '?utm_source=kevinandshelly&utm_medium=referral&utm_campaign=author-site';
+const tblOf = (b: any) => (authorBooks.books.some((r: any) => r.slug === slugOf(b)) ? `${TBL}${slugOf(b)}${UTM}` : null);
 const store = (b: any) => (storeData as any).books?.[slugOf(b)];
+const isbnOf = (b: any) => store(b)?.editions?.find((e: any) => e.isbn)?.isbn;
 // Sanity cover when the doc has one; otherwise the store's pre-sized cover (-300/-600.webp).
 const cover = (b: any, w: number) => {
   if (b.cover) return urlFor(b.cover).width(w).format('webp').quality(82).url();
@@ -44,7 +48,12 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      itemListElement: [...(shelly ?? []), ...(kevin ?? [])].map((b: any, i: number) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Book', name: b.title, author: { '@type': 'Person', name: b.author }, url: pageOf(b) ? new URL(pageOf(b)!, Astro.site).toString() : b.buyUrl } })),
+      itemListElement: [...(shelly ?? []), ...(kevin ?? [])].filter((b: any) => tblOf(b)).map((b: any, i: number) => ({ '@type': 'ListItem', position: i + 1, item: {
+        '@type': 'Book', name: b.title,
+        author: { '@type': 'Person', name: b.author, url: 'https://kevinandshelly.com/story/' },
+        url: `${TBL}${slugOf(b)}`, image: store(b)?.cover ?? cover(b, 600),
+        ...(isbnOf(b) ? { isbn: isbnOf(b) } : {}),
+      } })),
     })}></script>
   </Fragment>
 
@@ -56,15 +65,19 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
         <div class="container-site section">
           <h1 id="new-heading" class="type-h2 section-title">{page?.newLabel ?? 'New from Shelly'}</h1>
           <article class="book-row book-row--feature">
-            <img class="book-cover" src={cover(feature, 640)} srcset={`${cover(feature, 420)} 420w, ${cover(feature, 640)} 640w`}
+            {tblOf(feature) ? <a class="cover-link" href={tblOf(feature)} rel="noopener"><img class="book-cover" src={cover(feature, 640)} srcset={`${cover(feature, 420)} 420w, ${cover(feature, 640)} 640w`}
               sizes="(max-width: 820px) 80vw, 420px" width="640" height={Math.round(640 * ratio(feature))}
-              alt={feature.cover?.alt ?? `${feature.title} cover`} fetchpriority="high" loading="eager" decoding="async" />
+              alt={feature.cover?.alt ?? `${feature.title} cover`} fetchpriority="high" loading="eager" decoding="async" /></a>
+              : <img class="book-cover" src={cover(feature, 640)} srcset={`${cover(feature, 420)} 420w, ${cover(feature, 640)} 640w`}
+              sizes="(max-width: 820px) 80vw, 420px" width="640" height={Math.round(640 * ratio(feature))}
+              alt={feature.cover?.alt ?? `${feature.title} cover`} fetchpriority="high" loading="eager" decoding="async" />}
             <div class="stack">
-              <h2 class="book-title">{pageOf(feature) ? <a href={pageOf(feature)}>{feature.title}</a> : feature.title}</h2>
+              <h2 class="book-title">{tblOf(feature) ? <a href={tblOf(feature)} rel="noopener">{feature.title}</a> : feature.title}</h2>
               <p class="book-author">{feature.author}</p>
               <div class="book-text">{(feature.description ?? '').split('\n\n').map((p: string) => <p>{p}</p>)}</div>
-              {pageOf(feature)
-                ? <a class="link book-cta" href={pageOf(feature)}>Get the book</a>
+              {tblOf(feature)
+                ? <><a class="link book-cta" href={tblOf(feature)} rel="noopener">Buy</a>
+                  <a class="review-link" href={`${tblOf(feature)}#reviews`} rel="noopener">Read or write a review on The Believer&rsquo;s Library</a></>
                 : feature.buyUrl
                 ? <a class="link book-cta" href={feature.buyUrl} rel="noopener" target="_blank">{feature.buyLabel ?? 'Get the book'}</a>
                 : <p class="book-cta book-avail">{feature.buyLabel ?? 'Available worldwide everywhere books are sold'}</p>}
@@ -74,13 +87,15 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
             <ul class="books-grid">
               {more.map((b: any) => (
                 <li class="book-row">
-                  <img class="book-cover" src={cover(b, 360)} width="360" height={Math.round(360 * ratio(b))} loading="lazy" decoding="async" alt={b.cover?.alt ?? `${b.title} cover`} />
+                  {(() => { const img = <img class="book-cover" src={cover(b, 360)} width="360" height={Math.round(360 * ratio(b))} loading="lazy" decoding="async" alt={b.cover?.alt ?? `${b.title} cover`} />;
+                    return tblOf(b) ? <a class="cover-link" href={tblOf(b)} rel="noopener">{img}</a> : img; })()}
                   <div class="stack">
-                    <h3 class="book-title">{pageOf(b) ? <a href={pageOf(b)}>{b.title}</a> : b.title}</h3>
+                    <h3 class="book-title">{tblOf(b) ? <a href={tblOf(b)} rel="noopener">{b.title}</a> : b.title}</h3>
                     <p class="book-author">{b.author}</p>
                     {b.description && <p class="book-text">{b.description}</p>}
-                    {pageOf(b)
-                      ? <a class="link book-cta" href={pageOf(b)}>Get the book</a>
+                    {tblOf(b)
+                      ? <><a class="link book-cta" href={tblOf(b)} rel="noopener">Buy</a>
+                        <a class="review-link" href={`${tblOf(b)}#reviews`} rel="noopener">Read or write a review on The Believer&rsquo;s Library</a></>
                       : b.buyUrl && <a class="link book-cta" href={b.buyUrl} rel="noopener" target="_blank">{b.buyLabel ?? 'Get the book'}</a>}
                   </div>
                 </li>
@@ -98,13 +113,15 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
           <ul class="books-grid">
             {kevin.map((b: any) => (
               <li class="book-row">
-                <img class="book-cover" src={cover(b, 360)} width="360" height={Math.round(360 * ratio(b))} loading="lazy" decoding="async" alt={b.cover?.alt ?? `${b.title} cover`} />
+                {(() => { const img = <img class="book-cover" src={cover(b, 360)} width="360" height={Math.round(360 * ratio(b))} loading="lazy" decoding="async" alt={b.cover?.alt ?? `${b.title} cover`} />;
+                  return tblOf(b) ? <a class="cover-link" href={tblOf(b)} rel="noopener">{img}</a> : img; })()}
                 <div class="stack">
-                  <h3 class="book-title">{pageOf(b) ? <a href={pageOf(b)}>{b.title}</a> : b.title}</h3>
+                  <h3 class="book-title">{tblOf(b) ? <a href={tblOf(b)} rel="noopener">{b.title}</a> : b.title}</h3>
                   <p class="book-author">{b.author}</p>
                   <p class="book-text">{b.description}</p>
-                  {pageOf(b)
-                    ? <a class="link book-cta" href={pageOf(b)}>Get the book</a>
+                  {tblOf(b)
+                    ? <><a class="link book-cta" href={tblOf(b)} rel="noopener">Buy</a>
+                      <a class="review-link" href={`${tblOf(b)}#reviews`} rel="noopener">Read or write a review on The Believer&rsquo;s Library</a></>
                     : b.buyUrl && <a class="link book-cta" href={b.buyUrl} rel="noopener" target="_blank">{b.buyLabel ?? 'Get the book'}</a>}
                 </div>
               </li>
@@ -170,6 +187,9 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
   .book-text p + p { margin-top: 0.9em; }
   .band-dark .book-text { color: var(--color-on-dark-soft); }
   .book-cta { font-size: 17px; }
+  .cover-link { display: block; min-width: 0; }
+  .review-link { font-size: 14px; color: inherit; opacity: 0.85; text-decoration: underline; text-underline-offset: 3px; }
+  .band-dark .review-link { color: var(--color-on-dark-soft); }
   .book-avail { font-weight: 700; color: var(--color-gold); margin: 0; }
   .fhb-copy { gap: 18px; padding-top: 28px; }
   .fhb-copy > * { max-width: 820px; }

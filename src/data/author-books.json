@@ -1,5 +1,5 @@
 {
- "_note": "Books that get a full page at /books/<slug>/ (Kevin 2026-12-05 ~17:10Z: 1a Buy -> TBL book page, 2a store page is canonical). Add a book = add a row here, run `node scripts/sync-book-copy.mjs`, build. Copy comes from the SMP repo (src/data/books/book-pages.json); price/ISBN/formats/cover come from the TBL page's own JSON-LD at build (scripts/fetch-store-books.mjs) and are never typed here. metaDescription is the only hand-written field (140-165 chars).",
+ "_note": "Books whose /books/ card links cover, title and Buy to their page on The Believer's Library (Kevin 2026-12-05 master plan: every book has ONE page and ONE checkout, on TBL; no copied book page on this site). Add a book = add a row here (slug = TBL slug = Sanity doc id minus 'book-'), build. Cover fallback + ISBN come from the TBL page's own JSON-LD at build (scripts/fetch-store-books.mjs). metaDescription is unused since the per-book pages were removed.",
  "books": [
   {
    "slug": "zacchaeus-has-to-pee",

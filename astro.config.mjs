@@ -17,8 +17,7 @@ export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || fileEnv.PUBLIC_SITE_URL || 'https://example.com',
   integrations: [smpAmazonAssociates(), 
     sitemap({
-      // /books/<slug>/ pages are canonicalised to their TBL store page (Kevin 2026-12-05 2a) -> not ours to list.
-      filter: (page) => !page.includes('/studio') && !/\/books\/[^/]+\/$/.test(page),
+      filter: (page) => !page.includes('/studio'),
       serialize(item) {
         // Blog posts — highest priority, weekly refresh (SMP blog protocol step 8)
         if (item.url.includes('/blog/') && !item.url.endsWith('/blog/')) {
