@@ -49,7 +49,15 @@ const bookCols = [
   { key: 'kevin', author: 'Kevin White', heading: "Kevin's books", books: data.kevin ?? [] },
 ].filter((c) => c.books.length > 0)
   // Every cell in a 2x2 shares the column's tallest cover shape, so cells are equal and no cover is cropped.
-  .map((c) => ({ ...c, cellRatio: Math.max(...c.books.map(bookRatio)) }));
+  .map((c) => ({ ...c, cellRatio: Math.max(...c.books.map(bookRatio)) }))
+  // Matched squares (Kevin 2026-12-05 "4 and 4 in 4 sq view"): the first column (Shelly's, square covers) sets the
+  // cover height; every other column uses its SHORTEST cover shape as a uniform box (each cover contained, so all
+  // render at the same height, none cropped) and narrows that box so its height equals the first column's.
+  .map((c, i, all) => {
+    if (i === 0) return { ...c, boxRatio: c.cellRatio, boxScale: 1 };
+    const boxRatio = Math.min(...c.books.map(bookRatio));
+    return { ...c, boxRatio, boxScale: Math.min(1, all[0].cellRatio / boxRatio) };
+  });
 
 const heroSrc = (w: number) => urlFor(home.heroImage).width(w).format('webp').quality(80).url();
 // Hero is shown uncropped (Kevin 2026-10-14: the word BELOVED must show). Native width 1527px,
@@ -167,7 +175,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
             {bookCols.map((col) => (
               <section class="ourbooks-col" aria-label={`Books by ${col.author}`}>
                 <h3 class="ourbooks-author">{col.heading}</h3>
-                <ul class="ourbooks-list" style={`--cell-ratio: ${1 / col.cellRatio}`}>
+                <ul class="ourbooks-list" style={`--cell-ratio: ${1 / col.boxRatio}; --box-w: ${(col.boxScale * 100).toFixed(3)}%`}>
                   {col.books.map((b: any) => {
                     const href = tblOf(b) ?? '/books/';
                     return (
@@ -254,7 +262,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
   .ourbooks-author { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--color-line-dark); font-weight: 700; font-size: 15px; letter-spacing: 0.02em; color: var(--color-on-dark-soft); }
   .ourbooks-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); align-items: start; }
   .ourbooks-card { display: grid; gap: 10px; text-decoration: none; color: inherit; }
-  .ourbooks-card img { display: block; width: 100%; height: auto; aspect-ratio: var(--cell-ratio, 2 / 3); object-fit: contain; object-position: center bottom; }
+  .ourbooks-card img { display: block; width: var(--box-w, 100%); height: auto; aspect-ratio: var(--cell-ratio, 2 / 3); object-fit: contain; object-position: left bottom; }
   .ourbooks-title { font-family: var(--font-display); font-size: clamp(15px, 1.4vw, 19px); line-height: 1.2; overflow-wrap: break-word; }
   .ourbooks-card:hover .ourbooks-title { color: var(--color-gold); }
   .home-eps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
