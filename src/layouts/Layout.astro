@@ -7,7 +7,7 @@
 import HundredClubBadge from '../components/HundredClubBadge.astro';
 import MailtoLink from '../components/MailtoLink.astro';
 import { urlFor } from '../lib/sanity';
-import { getSettings, NAV, SITE_NAME } from '../lib/site';
+import { FOOTER_NAV, getSettings, NAV, SITE_NAME } from '../lib/site';
 import '../styles/global.css';
 
 interface Props {
@@ -155,7 +155,7 @@ const ICONS: Record<string, string> = {
           {footerLogo ? <img class="logo-img logo-footer" src={footerLogo.src} alt="Kevin and Shelly" width={footerLogo.w} height={footerLogo.h} loading="lazy" /> : SITE_NAME}
         </a>
         <nav class="footer-nav" aria-label="Footer">
-          {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+          {FOOTER_NAV.map((item) => <a href={item.href}>{item.label}</a>)}
         </nav>
         <div class="footer-contact">
           {settings?.kevinEmail && <MailtoLink email={settings.kevinEmail} class="footer-mail author-kevin">Email Kevin</MailtoLink>}

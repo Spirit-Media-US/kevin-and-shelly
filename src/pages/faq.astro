@@ -1,0 +1,107 @@
+---
+// FAQ (Kevin 2026-12-05) — every question, answer and link is editable in Sanity (faqPage, studio/schemaTypes/faqPage.ts).
+// Answers are portable text with links; all answers sit in the HTML inside <details> (crawlers read them closed),
+// and the FAQPage JSON-LD carries the same text (™ stripped in schema). Email buttons use MailtoLink — no printed address.
+import Layout from '../layouts/Layout.astro';
+import MailtoLink from '../components/MailtoLink.astro';
+import { sanityClient } from '../lib/sanity';
+import { esc } from '../lib/withLinks';
+import { breadcrumbs, getSettings, ORIGIN, trimDescription } from '../lib/site';
+
+const page = await sanityClient.fetch(`*[_type == "faqPage" && _id == "faqPage"][0]{
+  title, intro, seoTitle, seoDescription,
+  items[]{_key, question, answer, link, showEmailButtons}
+}`);
+if (!page?.items?.length) throw new Error('faq.astro: Sanity faqPage has no items — publish the FAQ Page document before building.');
+const settings = await getSettings();
+
+// Portable text → HTML (normal paragraphs, strong/em, link annotations). Internal links stay root-relative.
+const spanHtml = (s: any, defs: any[]) => {
+  let h = esc(s.text ?? '');
+  for (const m of s.marks ?? []) {
+    if (m === 'strong') h = `<strong>${h}</strong>`;
+    else if (m === 'em') h = `<em>${h}</em>`;
+    else {
+      const d = defs.find((x: any) => x._key === m);
+      if (d?.href) h = `<a class="link" href="${esc(d.href)}"${/^https?:/.test(d.href) ? ' rel="noopener"' : ''}>${h}</a>`;
+    }
+  }
+  return h;
+};
+const blocksHtml = (blocks: any[]) =>
+  (blocks ?? []).filter((b: any) => b._type === 'block').map((b: any) => `<p>${(b.children ?? []).map((c: any) => spanHtml(c, b.markDefs ?? [])).join('')}</p>`).join('');
+const blocksText = (blocks: any[]) =>
+  (blocks ?? []).filter((b: any) => b._type === 'block').map((b: any) => (b.children ?? []).map((c: any) => c.text ?? '').join('')).join('\n\n');
+const plain = (t: string) => t.replace(/™/g, '');
+
+const title = page.seoTitle || "Kevin and Shelly White FAQ: Father's Heart Bible, Books, Podcast";
+const description = page.seoDescription || trimDescription(page.intro ?? '');
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${ORIGIN}/faq/`,
+  mainEntity: page.items.map((it: any) => ({
+    '@type': 'Question',
+    name: plain(it.question),
+    acceptedAnswer: { '@type': 'Answer', text: plain(blocksText(it.answer)) },
+  })),
+};
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(['FAQ', '/faq/']))}></script>
+  </Fragment>
+
+  <main id="main-content">
+    <section class="band band-light faq-head">
+      <div class="container-site faq-wrap stack">
+        <h1 class="type-hero">{page.title || 'Frequently Asked Questions'}</h1>
+        {page.intro && <p class="type-lead">{page.intro}</p>}
+      </div>
+    </section>
+
+    <section class="band band-light-deep faq-body">
+      <div class="container-site faq-wrap">
+        <div class="faq-list">
+          {page.items.map((it: any) => (
+            <details class="faq-item" id={`q-${it._key}`}>
+              <summary class="faq-q"><h2>{it.question}</h2></summary>
+              <div class="faq-a">
+                <Fragment set:html={blocksHtml(it.answer)} />
+                {it.showEmailButtons && (settings?.kevinEmail || settings?.shellyEmail) && (
+                  <div class="btn-row">
+                    {settings?.kevinEmail && <MailtoLink email={settings.kevinEmail} class="btn btn-primary">Email Kevin</MailtoLink>}
+                    {settings?.shellyEmail && <MailtoLink email={settings.shellyEmail} class="btn btn-ghost">Email Shelly</MailtoLink>}
+                  </div>
+                )}
+                {it.link?.href && it.link?.label && (
+                  <p class="faq-more"><a class="link" href={it.link.href} rel={/^https?:/.test(it.link.href) ? 'noopener' : undefined}>{it.link.label} →</a></p>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .faq-wrap { max-width: 860px; }
+  .faq-head { padding-block: clamp(40px, 6vw, 72px) clamp(24px, 3vw, 36px); }
+  .faq-body { padding-block: clamp(28px, 4vw, 48px) var(--band-y); }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item { background: var(--color-stone); border: 1px solid var(--color-line); border-radius: var(--radius); }
+  .faq-q { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-q h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.3; color: var(--color-ink); }
+  .faq-q::after { content: '+'; flex: 0 0 auto; font-size: 26px; line-height: 1; color: var(--color-denim); transition: transform 0.2s ease; }
+  .faq-item[open] > .faq-q::after { transform: rotate(45deg); }
+  .faq-q:focus-visible { outline: 2px solid var(--color-denim); outline-offset: 2px; border-radius: var(--radius); }
+  .faq-a { padding: 0 20px 20px; font-size: 17px; line-height: 1.65; color: var(--color-ink); display: grid; gap: 12px; }
+  .faq-a :global(p) { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
+  .faq-more { margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .faq-q::after { transition: none; } }
+</style>

@@ -4,6 +4,7 @@ import booksPage from './booksPage';
 import contactPage from './contactPage';
 import event from './event';
 import eventsPage from './eventsPage';
+import faqPage from './faqPage';
 import homePage from './homePage';
 import ministry from './ministry';
 import podcastEpisode from './podcastEpisode';
@@ -19,6 +20,7 @@ export const schemaTypes: any[] = [
   podcastEpisode,
   book,
   booksPage,
+  faqPage,
   ministry,
   blogPost,
   eventsPage,

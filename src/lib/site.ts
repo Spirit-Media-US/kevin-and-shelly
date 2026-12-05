@@ -9,6 +9,8 @@ export const NAV = [
   { label: 'Books', href: '/books/' },
   { label: 'Blog', href: '/blog/' },
 ];
+// Footer-only links (FAQ added Kevin 2026-12-05; the header nav stays Home · Story · Podcast · Books · Blog).
+export const FOOTER_NAV = [...NAV, { label: 'FAQ', href: '/faq/' }];
 
 export async function getSettings() {
   return sanityClient.fetch(`*[_type == "siteSettings"][0]{
