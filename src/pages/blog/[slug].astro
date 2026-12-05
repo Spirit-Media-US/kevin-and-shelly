@@ -53,8 +53,8 @@ function renderPortableText(blocks: any[]): string {
               const href = String(linkMark.href).replace(/"/g, '&quot;');
               const internal = href.startsWith('/');
               text = internal
-                ? `<a href="${href}" class="text-denim hover:underline">${text}</a>`
-                : `<a href="${href}" class="text-denim hover:underline" target="_blank" rel="noopener">${text}</a>`;
+                ? `<a href="${href}" class="link">${text}</a>`
+                : `<a href="${href}" class="link" target="_blank" rel="noopener">${text}</a>`;
             }
           }
           return text;

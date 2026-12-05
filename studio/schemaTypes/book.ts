@@ -9,7 +9,7 @@ export default {
     { name: 'author', title: 'Author', type: 'string', options: { list: ['Kevin White', 'Shelly White', 'Kevin and Shelly White', 'Spirit Media Publishing'] } },
     { name: 'cover', title: 'Cover', type: 'image', fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }] },
     { name: 'description', title: 'Description', type: 'text', rows: 4 },
-    { name: 'story', title: 'Story Behind the Book (New from Shelly feature)', type: 'object', options: { collapsible: true, collapsed: true }, fields: [
+    { name: 'story', title: 'Author Story (shown under the author column on /books/)', type: 'object', options: { collapsible: true, collapsed: true }, fields: [
       { name: 'heading', title: 'Heading', type: 'string' },
       { name: 'quote', title: 'Quote (shown in italic display type)', type: 'text', rows: 2 },
       { name: 'body', title: 'Story', type: 'text', rows: 4 },

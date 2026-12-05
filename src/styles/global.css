@@ -30,6 +30,7 @@
   --color-on-dark: #f1eee9;
   --color-on-dark-soft: #b4afa7;
   --color-line-dark: #34322f;
+  --color-frame: #6b6862; /* thumbnail frame on charcoal */
 
   --color-denim: #2f4a63;
   --color-denim-deep: #233a4f;
@@ -121,17 +122,21 @@
   border: 1px solid transparent;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
-.btn-primary { background: var(--color-denim); color: var(--color-on-dark); }
-.btn-primary:hover { background: var(--color-denim-deep); }
-.btn-ghost { background: transparent; color: var(--color-ink); border-color: var(--color-line-strong); }
-.btn-ghost:hover { border-color: var(--color-ink); }
-.band-dark .btn-primary { background: var(--color-gold); color: var(--color-charcoal); }
-.band-dark .btn-primary:hover { background: var(--color-gold-deep); }
-.band-dark .btn-ghost { color: var(--color-on-dark); border-color: var(--color-line-dark); }
-.band-dark .btn-ghost:hover { border-color: var(--color-on-dark); }
+/* ONE primary (gold, every band), ONE secondary (outline), ONE inline-link colour per band
+   (denim on light, gold on dark) — Kevin 2026-12-05 "links and buttons show variety of colors. Is this best?" */
+.btn-primary { background: var(--color-gold); color: var(--color-charcoal); }
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--color-gold-deep); }
+.btn-ghost { background: transparent; color: var(--color-ink); border-color: var(--color-soft); }
+.btn-ghost:hover, .btn-ghost:focus-visible { border-color: var(--color-ink); background: rgb(34 33 31 / 0.05); }
+.band-dark .btn-ghost { color: var(--color-on-dark); border-color: var(--color-on-dark-soft); }
+.band-dark .btn-ghost:hover, .band-dark .btn-ghost:focus-visible { border-color: var(--color-on-dark); background: rgb(241 238 233 / 0.06); }
 
-.link { color: var(--color-denim); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.link { color: var(--color-denim); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.link:hover, .link:focus-visible { text-decoration-thickness: 2px; }
 .band-dark .link { color: var(--color-gold); }
+
+/* Thin gray frame that defines a thumbnail on charcoal (Kevin 2026-12-05 podcast thumbnails). */
+.thumb-frame { border: 1px solid var(--color-frame); border-radius: var(--radius); }
 
 /* Book covers */
 .book-cover {
