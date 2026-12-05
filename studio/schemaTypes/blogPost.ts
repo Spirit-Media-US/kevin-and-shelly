@@ -113,6 +113,12 @@ export default {
       type: 'string',
       description: 'For search engine results (optimal length: 150-160 characters)',
     },
+    {
+      name: 'keywords',
+      title: 'SEO Keywords',
+      type: 'string',
+      description: 'Comma-separated, lead terms first (measured volumes only). Rendered as meta keywords + BlogPosting keywords.',
+    },
   ],
   preview: {
     select: { title: 'title', subtitle: 'author', date: 'publishDate' },

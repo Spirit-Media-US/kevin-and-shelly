@@ -21,6 +21,8 @@ const ogImage = show.artwork ? ogFill(show.artwork) : undefined;
 <Layout title="Daily Affirmations & Prayer | Revived by Our Father's Love" description={seoDescription} ogImage={ogImage} ogImageAlt={show.artwork?.alt ?? show.title}>
   <Fragment slot="head">
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
+    <!-- Lead terms first; marriage/couple terms trail as secondary (Kevin 2026-12-05: "marriage yes but indirect not primary"). DataForSEO 2026-12-05. -->
+    <meta name="keywords" content="daily affirmations, prayer, Revived by Our Father's Love, Christian podcast, Kevin and Shelly White, couples devotional, Christian marriage" />
     <link rel="preload" as="image" href={art(1000)} imagesrcset={artSrcset} imagesizes="(max-width: 820px) 100vw, 600px" fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',

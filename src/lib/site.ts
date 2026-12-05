@@ -64,7 +64,7 @@ export const KEVIN = {
   name: 'Kevin White',
   jobTitle: 'Christian author, podcast host and publisher',
   image: PEOPLE_PHOTO,
-  description: "Kevin White is a Christian author and co-host of the Revived by Our Father's Love podcast. With his wife Shelly he leads Spirit Media Publishing, publisher of the Father's Heart Bible.",
+  description: "Kevin White is a beloved son of our Father, a Christian author and co-host of the Revived by Our Father's Love podcast. With his wife Shelly he leads Spirit Media Publishing, publisher of the Father's Heart Bible.",
   url: STORY_URL,
   worksFor: SMP_ORG,
   // Exactly the footer's social links (siteSettings.socials).
@@ -77,13 +77,13 @@ export const KEVIN = {
   ],
 };
 
-// Shelly: no sameAs yet (pending Kevin).
+// Shelly: no sameAs yet — no Facebook/Instagram URL for her found in our records (2026-12-05); add when Kevin supplies them.
 export const SHELLY = {
   '@type': 'Person',
   name: 'Shelly White',
   jobTitle: "Children's book author and podcast host",
   image: PEOPLE_PHOTO,
-  description: "Shelly White writes funny Bible story books for children and co-hosts the Revived by Our Father's Love podcast with her husband Kevin. Together they lead Spirit Media Publishing.",
+  description: "Shelly White is a beloved daughter of our Father. She writes funny Bible story books for children and co-hosts the Revived by Our Father's Love podcast with her husband Kevin. Together they lead Spirit Media Publishing.",
   url: STORY_URL,
   worksFor: SMP_ORG,
 };

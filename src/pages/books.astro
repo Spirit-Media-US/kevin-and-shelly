@@ -25,6 +25,9 @@ const firstShelly = shelly?.[0];
 const slugOf = (b: any) => String(b?._id ?? '').replace(/^drafts\./, '').replace(/^book-/, '');
 const TBL = 'https://thebelieverslibrary.com/books/';
 const UTM = '?utm_source=kevinandshelly&utm_medium=referral&utm_campaign=author-site';
+// Book schema keywords from our own author-books.json row (Kevin 2026-12-05: tithing + John 3:16 as SECONDARY
+// mentions for Audacious Generosity — AG is built on John 3:16; the book's retail copy is never rewritten).
+const kwOf = (b: any) => (authorBooks.books as any[]).find((r: any) => r.slug === slugOf(b))?.keywords;
 const tblOf = (b: any) => (authorBooks.books.some((r: any) => r.slug === slugOf(b)) ? `${TBL}${slugOf(b)}${UTM}` : null);
 const store = (b: any) => (storeData as any).books?.[slugOf(b)];
 const isbnOf = (b: any) => store(b)?.editions?.find((e: any) => e.isbn)?.isbn;
@@ -63,6 +66,7 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
         author: { '@type': 'Person', name: b.author, url: 'https://kevinandshelly.com/story/' },
         url: `${TBL}${slugOf(b)}`, image: store(b)?.cover ?? cover(b, 600),
         ...(isbnOf(b) ? { isbn: isbnOf(b) } : {}),
+        ...(kwOf(b) ? { keywords: kwOf(b) } : {}),
         offers: {
           '@type': 'Offer', url: `${TBL}${slugOf(b)}`, availability: 'https://schema.org/InStock',
           ...(pricedOf(b) ? { price: pricedOf(b).price, priceCurrency: pricedOf(b).currency } : {}),

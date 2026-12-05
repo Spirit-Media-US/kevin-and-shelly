@@ -101,6 +101,9 @@ const publisherLogo = settings?.logo ? urlFor(settings.logo).height(60).format('
 // CHANGE THIS: Match the schema's initialValue for author
 const author = post.author || 'Kevin and Shelly White';
 const tags = post.tags || [];
+// Sign-off after the body from the author's first name (Kevin 2026-12-05): "— Kevin" / "— Shelly".
+// Co-written posts ("Kevin and Shelly White") sign "— Kevin and Shelly". Never typed into the Sanity body.
+const signOff = /\band\b/i.test(author) ? author.replace(/\s+White$/i, '') : author.split(/\s+/)[0];
 
 const bodyHtml = renderPortableText(post.body);
 ---
@@ -118,6 +121,7 @@ const bodyHtml = renderPortableText(post.body);
     <meta property="article:published_time" content={post.publishDate} />
     {post._updatedAt && <meta property="article:modified_time" content={post._updatedAt} />}
     {tags.length > 0 && <meta property="article:section" content={tags[0]} />}
+    {post.keywords && <meta name="keywords" content={post.keywords} />}
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -131,6 +135,7 @@ const bodyHtml = renderPortableText(post.body);
       },
       "url": postUrl,
       "mainEntityOfPage": { "@type": "WebPage", "@id": postUrl },
+      ...(post.keywords ? { "keywords": post.keywords } : {}),
       "datePublished": post.publishDate,
       "dateModified": post._updatedAt || post.publishDate
     })}></script>
@@ -178,6 +183,7 @@ const bodyHtml = renderPortableText(post.body);
     <section class="bg-stone px-6 py-10 lg:px-8 lg:py-16">
       <div class="post-body mx-auto max-w-[680px]">
         <div set:html={bodyHtml} class="space-y-4" />
+        {signOff && <p class="post-signoff type-body-lg text-stone-700 leading-relaxed mt-4 mb-4">&mdash; {signOff}</p>}
       </div>
     </section>
 
@@ -195,6 +201,6 @@ const bodyHtml = renderPortableText(post.body);
   @media (min-width: 1024px) { .hero-contain { height: 600px; padding-block: 32px; } }
   /* Reading column: 18px/1.7 on phones; 20px on desktop keeps the 680px column near 70 characters per line. */
   @media (min-width: 1024px) {
-    .post-body :global(p.type-body-lg) { font-size: 20px; line-height: 1.7; }
+    .post-body :global(p.type-body-lg), .post-body .post-signoff { font-size: 20px; line-height: 1.7; }
   }
 </style>

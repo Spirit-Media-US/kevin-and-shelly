@@ -60,6 +60,8 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
 <Layout title="Revival and Our Father's Love | Kevin and Shelly White" description="Revival begins when you know God as Father. Kevin and Shelly White, husband and wife Christian authors, share inner healing, books and podcasts on our Father's love." overlayHeader>
   <Fragment slot="head">
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
+    <!-- Lead terms first; marriage terms trail as secondary (Kevin 2026-12-05: "marriage yes but indirect not primary"). DataForSEO 2026-12-05. -->
+    <meta name="keywords" content="Kevin and Shelly White, revival, our Father's love, Christian authors, Christian speakers, Christian couple, Christian marriage" />
     <link rel="preload" as="image" href={heroSrc(1200)} imagesrcset={heroSrcset} imagesizes={heroSizes} fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [KEVIN, SHELLY] })}></script>
   </Fragment>
