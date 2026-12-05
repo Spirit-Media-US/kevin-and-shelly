@@ -147,11 +147,12 @@ const faqLd = faq.length ? {
   .pillar-body :global(.pillar-verse a) { font-family: var(--font-sans, 'Karla', sans-serif); font-size: 16px; }
   .pillar-faq { display: grid; gap: 12px; }
   .pillar-faq-item { background: var(--color-stone); border: 1px solid var(--color-line); border-radius: var(--radius, 8px); }
-  .pillar-faq-item summary { list-style: none; cursor: pointer; padding: 16px 18px; }
+  .pillar-faq-item summary { list-style: none; cursor: pointer; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .pillar-faq-item summary::-webkit-details-marker { display: none; }
   .pillar-faq-item summary h3 { font-family: var(--font-serif, 'DM Serif Display', serif); font-size: 19px; line-height: 1.3; color: var(--color-ink); }
-  .pillar-faq-item summary h3::after { content: ' +'; color: var(--color-denim); }
-  .pillar-faq-item[open] summary h3::after { content: ' −'; }
+  /* Open/close sign sits on the summary (aria-hidden content), not inside the heading text. */
+  .pillar-faq-item summary::after { content: '+' / ''; flex: none; font-size: 22px; line-height: 1; color: var(--color-denim); }
+  .pillar-faq-item[open] summary::after { content: '−' / ''; }
   .pillar-faq-item p { padding: 0 18px 18px; font-size: 17px; line-height: 1.7; color: var(--color-soft); }
   @media (min-width: 1024px) {
     .pillar-body :global(p.type-body-lg), .pillar-body :global(.pillar-list li), .pillar-intro { font-size: 20px; line-height: 1.7; }
