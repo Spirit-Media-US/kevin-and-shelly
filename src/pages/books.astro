@@ -96,7 +96,7 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
             const c = ci + 1;
             const base = ci * (bookRows + 2);
             return (<>
-              <header class="col-head" style={`--c: ${c}; --r: 1; --o: ${base}`}>
+              <header class={`col-head author-${col.key}`} style={`--c: ${c}; --r: 1; --o: ${base}`}>
                 <h2 id={`${col.key}-heading`} class="type-h2 section-title">{col.heading}</h2>
                 <p class="book-author">{col.author}</p>
               </header>
@@ -120,7 +120,7 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
                   </article>
                 );
               })}
-              <aside class="series-story" aria-labelledby={`${col.key}-story-heading`} style={`--c: ${c}; --r: ${bookRows + 2}; --o: ${base + bookRows + 1}`}>
+              <aside class={`series-story author-${col.key}`} aria-labelledby={`${col.key}-story-heading`} style={`--c: ${c}; --r: ${bookRows + 2}; --o: ${base + bookRows + 1}`}>
                 <h3 id={`${col.key}-story-heading`} class="eyebrow">{col.story?.heading ?? `About ${col.author}`}</h3>
                 {col.story?.quote && <p class="series-story-quote">{col.story.quote}</p>}
                 {col.story?.body && <p class="book-text">{col.story.body}</p>}
@@ -193,6 +193,11 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
   .band-dark .checkout-note { color: var(--color-on-dark-soft); }
   .series-story { display: flex; flex-direction: column; gap: 16px; overflow-wrap: break-word; }
   .series-story .eyebrow { margin: 0; }
+  /* Author colours (Kevin 2026-12-05): column heading + rule, the story block's eyebrow and its author links. Buy now stays standard. */
+  .col-head.author-kevin, .col-head.author-shelly { border-bottom-color: var(--author-on-dark); }
+  .col-head.author-kevin .section-title, .col-head.author-shelly .section-title { color: var(--author-on-dark); }
+  .series-story.author-kevin .eyebrow, .series-story.author-shelly .eyebrow,
+  .series-story.author-kevin .link, .series-story.author-shelly .link { color: var(--author-on-dark); }
   .series-story-quote { font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; margin: 0; }
   .series-story-by { font-family: var(--font-display); font-style: italic; font-size: 18px; margin: 0; }
   .series-story .book-cta { align-self: flex-start; }

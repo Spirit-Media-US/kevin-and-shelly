@@ -180,7 +180,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
           </div>
           <div class="ourbooks-cols">
             {bookCols.map((col) => (
-              <section class="ourbooks-col" aria-label={`Books by ${col.author}`}>
+              <section class={`ourbooks-col author-${col.key}`} aria-label={`Books by ${col.author}`}>
                 <h3 class="type-h3 ourbooks-author">{col.heading}</h3>
                 <ul class="ourbooks-list" style={`--cell-ratio: ${1 / col.boxRatio}; --box-w: ${(col.boxScale * 100).toFixed(3)}%`}>
                   {col.books.map((b: any) => {
@@ -276,6 +276,8 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
   .ourbooks-col { display: grid; gap: 18px; min-width: 0; align-content: start; }
   /* Sub-headings at the site's h3 size in the heading font (Kevin 2026-12-05 "make Shelly's Books and Kevin's Books bigger"). */
   .ourbooks-author { margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--color-line-dark); color: var(--color-on-dark); }
+  /* Author colours (Kevin 2026-12-05): heading + its rule in the author's colour. */
+  .author-kevin .ourbooks-author, .author-shelly .ourbooks-author { color: var(--author-on-dark); border-bottom-color: var(--author-on-dark); }
   .ourbooks-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); align-items: start; }
   .ourbooks-card { display: grid; gap: 10px; text-decoration: none; color: inherit; }
   .ourbooks-card img { display: block; width: var(--box-w, 100%); height: auto; aspect-ratio: var(--cell-ratio, 2 / 3); object-fit: contain; object-position: left bottom; }

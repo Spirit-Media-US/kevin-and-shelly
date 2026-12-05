@@ -37,6 +37,13 @@
   --color-gold: #e3ad3a;
   --color-gold-deep: #c99428;
 
+  /* Author colours (Kevin 2026-12-05, pair A): Kevin = denim, Shelly = rose. Accents only (names, headings,
+     their rules, author links) — never buttons or general links. All pass WCAG AA on their band. */
+  --color-kevin: #2f4a63;          /* = denim; 8.3:1 on stone, 7.5:1 on stone-deep */
+  --color-kevin-on-dark: #8fb0cf;  /* 7.7:1 on charcoal, 6.9:1 on charcoal-raised */
+  --color-shelly: #a83f63;         /* 5.3:1 on stone, 4.8:1 on stone-deep */
+  --color-shelly-on-dark: #e48aa6; /* 7.0:1 on charcoal, 6.3:1 on charcoal-raised */
+
   /* Divine Voice Color screen palette — same values as fathersheartbible.com /read and VoiceChips */
   --color-voice-father: #2563eb;
   --color-voice-son: #c8102e;
@@ -176,3 +183,7 @@
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Author scope: put .author-kevin / .author-shelly on an element; children read --author (light band) or --author-on-dark. */
+.author-kevin { --author: var(--color-kevin); --author-on-dark: var(--color-kevin-on-dark); }
+.author-shelly { --author: var(--color-shelly); --author-on-dark: var(--color-shelly-on-dark); }
