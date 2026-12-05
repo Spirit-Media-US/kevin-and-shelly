@@ -4,7 +4,7 @@
 // script until asked for). Title, summary and the episode's Scripture from the Father's Heart Bible.
 import Layout from '../../layouts/Layout.astro';
 import { sanityClient } from '../../lib/sanity';
-import { EPISODE_FIELDS, EPISODE_FILTER, episodeDate, episodeThumb, youtubeId } from '../../lib/site';
+import { EPISODE_FIELDS, EPISODE_FILTER, episodeThumb, youtubeId } from '../../lib/site';
 
 export async function getStaticPaths() {
   const eps = await sanityClient.fetch(`*[${EPISODE_FILTER}] | order(episodeNumber asc){${EPISODE_FIELDS}}`);
@@ -30,12 +30,11 @@ const seriesUrl = new URL('/podcast/', site).href;
       url: pageUrl,
       description: ep.description,
       episodeNumber: ep.episodeNumber,
-      ...(ep.releaseDate ? { datePublished: ep.releaseDate } : {}),
       ...(thumb ? { image: thumb.src } : {}),
       partOfSeries: { '@type': 'PodcastSeries', name: show.title, url: seriesUrl },
       partOfSeason: { '@type': 'PodcastSeason', seasonNumber: ep.season ?? 1 },
       author: [{ '@type': 'Person', name: 'Kevin White' }, { '@type': 'Person', name: 'Shelly White' }],
-      ...(yt ? { associatedMedia: { '@type': 'VideoObject', name: ep.title, description: ep.description, thumbnailUrl: thumb?.src, embedUrl: `https://www.youtube.com/embed/${yt}`, contentUrl: `https://www.youtube.com/watch?v=${yt}`, ...(ep.releaseDate ? { uploadDate: ep.releaseDate } : {}) } } : {}),
+      ...(yt ? { associatedMedia: { '@type': 'VideoObject', name: ep.title, description: ep.description, thumbnailUrl: thumb?.src, embedUrl: `https://www.youtube.com/embed/${yt}`, contentUrl: `https://www.youtube.com/watch?v=${yt}` } } : {}),
     })}></script>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
@@ -59,7 +58,7 @@ const seriesUrl = new URL('/podcast/', site).href;
             : <img class="ep-media" src={thumb.src} srcset={thumb.srcset} sizes="(max-width: 1040px) 100vw, 980px" width="1280" height="720" alt={ep.thumbnail?.alt ?? ep.title} fetchpriority="high" loading="eager" decoding="async" />
         )}
         <div class="stack">
-          <p class="eyebrow"><a href="/podcast/">{show.title}</a> · Season {ep.season ?? 1} · Episode {ep.episodeNumber}{ep.releaseDate && ` · ${episodeDate(ep.releaseDate)}`}</p>
+          <p class="eyebrow"><a href="/podcast/">{show.title}</a> · Season {ep.season ?? 1} · Episode {ep.episodeNumber} · Coming in 2027</p>
           <h1 class="type-h2">{ep.title}</h1>
           {ep.description && <p class="type-lead">{ep.description}</p>}
           {(yt || show.listenLinks?.length > 0) && (
