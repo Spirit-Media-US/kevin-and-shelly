@@ -77,7 +77,7 @@ export const KEVIN = {
   ],
 };
 
-// Shelly: no sameAs yet — no Facebook/Instagram URL for her found in our records (2026-12-05); add when Kevin supplies them.
+// Shelly sameAs: Facebook + Instagram supplied by Kevin 2026-12-05.
 export const SHELLY = {
   '@type': 'Person',
   name: 'Shelly White',
@@ -86,6 +86,7 @@ export const SHELLY = {
   description: "Shelly White is a beloved daughter of our Father. She writes funny Bible story books for children and co-hosts the Revived by Our Father's Love podcast with her husband Kevin. Together they lead Spirit Media Publishing.",
   url: STORY_URL,
   worksFor: SMP_ORG,
+  sameAs: ['https://www.facebook.com/shelly.m.white.98', 'https://www.instagram.com/shellyluvskevin/'],
 };
 
 /** BreadcrumbList JSON-LD: Home first, then each [name, root-relative path or absolute URL]. */
