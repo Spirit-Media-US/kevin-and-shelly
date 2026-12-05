@@ -10,7 +10,7 @@ export default {
       name: 'chapters', title: 'Story Sections', type: 'array',
       of: [{ type: 'object', name: 'storySection', fields: [
         { name: 'heading', title: 'Heading', type: 'string' },
-        { name: 'body', title: 'Body', type: 'text', rows: 6 },
+        { name: 'body', title: 'Body', type: 'text', rows: 6, description: 'Blank line between paragraphs. Links: [words](https://address)' },
         { name: 'image', title: 'Image', type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }] },
       ] }],
     },

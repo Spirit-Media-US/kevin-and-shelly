@@ -9,6 +9,16 @@ const page = await sanityClient.fetch(`*[_type == "storyPage"][0]{
   chapters[]{heading, body, image},
   ministries[]->{name, summary, url, linkLabel, image}
 }`);
+// Story bodies are plain text; [words](https://url) becomes a link. Everything else is escaped.
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const withLinks = (t: string) => {
+  let out = '', last = 0;
+  for (const m of t.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
+    out += esc(t.slice(last, m.index)) + `<a class="link" href="${esc(m[2])}">${esc(m[1])}</a>`;
+    last = (m.index ?? 0) + m[0].length;
+  }
+  return out + esc(t.slice(last));
+};
 const heroSrc = (w: number) => urlFor(page.heroImage).width(w).height(Math.round(w * 0.42)).format('webp').quality(80).url();
 const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000)} 2000w`;
 ---
@@ -44,7 +54,7 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
           )}
           <div class="stack">
             <h2 class="type-h2">{c.heading}</h2>
-            <div class="prose-story type-lead">{(c.body ?? '').split('\n\n').map((para: string) => <p>{para}</p>)}</div>
+            <div class="prose-story type-lead">{(c.body ?? '').split('\n\n').map((para: string) => <p set:html={withLinks(para)} />)}</div>
           </div>
           {i % 2 === 1 && c.image && (
             <img class="rounded-photo" src={urlFor(c.image).width(900).height(640).format('webp').quality(80).url()}
