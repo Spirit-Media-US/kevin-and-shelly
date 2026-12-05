@@ -13,8 +13,8 @@ const data = await sanityClient.fetch(`{
   "home": *[_type == "homePage"][0],
   "show": *[_type == "podcastShow"][0]{title, tagline, schedule, description, artwork},
   "episodes": *[${EPISODE_FILTER}] | order(episodeNumber desc)[0...4]{${EPISODE_FIELDS}},
-  "shelly": *[_type == "book" && section == "shelly"] | order(order asc)[0...3]{_id, title, cover},
-  "kevin": *[_type == "book" && section == "kevin"] | order(order asc)[0...3]{_id, title, cover},
+  "shelly": *[_type == "book" && section == "shelly"] | order(order asc)[0...4]{_id, title, cover},
+  "kevin": *[_type == "book" && section == "kevin"] | order(order asc)[0...4]{_id, title, cover},
   "posts": *[_type == "blogPost"] | order(publishDate desc)[0...3]{title, excerpt, heroImage, publishDate, "slug": slug.current}
 }`);
 const { home, show, posts } = data;
@@ -27,7 +27,8 @@ const assetDims = (img: any) => {
 const isWide = (img: any) => { const d = assetDims(img); return !d || d.w / d.h >= 1.3; };
 // The latest four episodes, shown in episode order.
 const episodes = [...(data.episodes ?? [])].reverse();
-// OUR BOOKS (Kevin 2026-12-05 "1 a our books"): the first 3 of Shelly's + first 3 of Kevin's, in the
+// OUR BOOKS (Kevin 2026-12-05 "1 a our books"; then "Shelly's books and Kevin's books show 4 and 4 in 4 sq view"):
+// the first 4 of Shelly's + first 4 of Kevin's as a 2x2 grid each, in the
 // /books/ order, each cover + title linking to its The Believer's Library page — same data and link rule
 // as src/pages/books.astro (author-books.json row = TBL page; Sanity cover, else the store's -300/-600.webp).
 const slugOf = (b: any) => String(b?._id ?? '').replace(/^drafts\./, '').replace(/^book-/, '');
@@ -44,9 +45,11 @@ const bookRatio = (b: any) => {
   return m ? Number(m[2]) / Number(m[1]) : b?.cover ? 1.5 : 1;
 };
 const bookCols = [
-  { key: 'shelly', author: 'Shelly White', books: data.shelly ?? [] },
-  { key: 'kevin', author: 'Kevin White', books: data.kevin ?? [] },
-].filter((c) => c.books.length > 0);
+  { key: 'shelly', author: 'Shelly White', heading: "Shelly's books", books: data.shelly ?? [] },
+  { key: 'kevin', author: 'Kevin White', heading: "Kevin's books", books: data.kevin ?? [] },
+].filter((c) => c.books.length > 0)
+  // Every cell in a 2x2 shares the column's tallest cover shape, so cells are equal and no cover is cropped.
+  .map((c) => ({ ...c, cellRatio: Math.max(...c.books.map(bookRatio)) }));
 
 const heroSrc = (w: number) => urlFor(home.heroImage).width(w).format('webp').quality(80).url();
 // Hero is shown uncropped (Kevin 2026-10-14: the word BELOVED must show). Native width 1527px,
@@ -152,7 +155,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
       </div>
     </section>
 
-    <!-- OUR BOOKS (Kevin 2026-12-05) — Shelly's 3 (left) | Kevin's 3 (right); stacked Shelly-then-Kevin on mobile -->
+    <!-- OUR BOOKS (Kevin 2026-12-05) — Shelly's books 2x2 (left) | Kevin's books 2x2 (right); stacked Shelly-then-Kevin on mobile -->
     {bookCols.length > 0 && (
       <section class="band band-dark" aria-labelledby="books-heading">
         <div class="container-site ourbooks">
@@ -163,8 +166,8 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
           <div class="ourbooks-cols">
             {bookCols.map((col) => (
               <section class="ourbooks-col" aria-label={`Books by ${col.author}`}>
-                <h3 class="ourbooks-author">{col.author}</h3>
-                <ul class="ourbooks-list">
+                <h3 class="ourbooks-author">{col.heading}</h3>
+                <ul class="ourbooks-list" style={`--cell-ratio: ${1 / col.cellRatio}`}>
                   {col.books.map((b: any) => {
                     const href = tblOf(b) ?? '/books/';
                     return (
@@ -249,9 +252,9 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
   @media (min-width: 900px) { .ourbooks-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px); } }
   .ourbooks-col { display: grid; gap: 18px; min-width: 0; align-content: start; }
   .ourbooks-author { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--color-line-dark); font-weight: 700; font-size: 15px; letter-spacing: 0.02em; color: var(--color-on-dark-soft); }
-  .ourbooks-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); align-items: start; }
+  .ourbooks-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); align-items: start; }
   .ourbooks-card { display: grid; gap: 10px; text-decoration: none; color: inherit; }
-  .ourbooks-card img { display: block; width: 100%; height: auto; }
+  .ourbooks-card img { display: block; width: 100%; height: auto; aspect-ratio: var(--cell-ratio, 2 / 3); object-fit: contain; object-position: center bottom; }
   .ourbooks-title { font-family: var(--font-display); font-size: clamp(15px, 1.4vw, 19px); line-height: 1.2; overflow-wrap: break-word; }
   .ourbooks-card:hover .ourbooks-title { color: var(--color-gold); }
   .home-eps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
