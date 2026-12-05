@@ -13,6 +13,7 @@ export const NAV = [
 export async function getSettings() {
   return sanityClient.fetch(`*[_type == "siteSettings"][0]{
     siteName, tagline, seoDescription, logo, logoOnDark, ogImage, kevinEmail, shellyEmail, location,
+    smpWordmark, smpIcon, fhbIcon, tblIcon,
     socials[]{label, url}
   }`);
 }

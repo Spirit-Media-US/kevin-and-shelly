@@ -4,7 +4,7 @@ import { withLinks, stripLinks } from '../lib/withLinks';
 // The "What we lead" FHB + SMP cards were removed (Kevin 2026-12-05: it repeats the footer). SEO/AEO is carried by the
 // Person schema (worksFor Spirit Media Publishing) and the footer links; storyPage.ministries stays in Sanity, unrendered.
 import Layout from '../layouts/Layout.astro';
-import { sanityClient, urlFor } from '../lib/sanity';
+import { sanityClient, responsive } from '../lib/sanity';
 import { breadcrumbs, KEVIN, SHELLY, SMP_ORG_FULL, trimDescription } from '../lib/site';
 
 const page = await sanityClient.fetch(`*[_type == "storyPage"][0]{
@@ -12,14 +12,18 @@ const page = await sanityClient.fetch(`*[_type == "storyPage"][0]{
   chapters[]{heading, body, image}
 }`);
 // Story intro + bodies are plain text; [words](https://url) becomes a link (src/lib/withLinks.ts).
-const heroSrc = (w: number) => urlFor(page.heroImage).width(w).height(Math.round(w * 0.42)).format('webp').quality(80).url();
-const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000)} 2000w`;
+// Full-bleed hero (Kevin 2026-12-05 "no images can be broken" pass): srcset 640..2400w, capped at the original's
+// width, sizes 100vw so a 1440 screen gets >=1440w (2x screens up to the 2400w cap).
+const hero = responsive(page.heroImage, { ratio: 0.42 });
+// Chapter photos sit in one split column: 100vw stacked (<=820px), ~half the 1200px container beside the text.
+const CHAPTER_SIZES = '(max-width: 820px) 100vw, (max-width: 1200px) 50vw, 570px';
+const chapterImg = (img: any) => responsive(img, { ratio: 640 / 900, srcWidth: 960 });
 ---
 
 <Layout title="Our Testimony of Revival | Kevin and Shelly White" description={page.seoDescription || trimDescription(stripLinks(page.intro ?? ''))}>
   <Fragment slot="head">
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
-    <link rel="preload" as="image" href={heroSrc(1200)} imagesrcset={heroSrcset} imagesizes="100vw" fetchpriority="high" />
+    <link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes="100vw" fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
@@ -33,7 +37,7 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
 
   <main id="main-content">
     <section class="page-hero">
-      <img class="page-hero-img" src={heroSrc(1200)} srcset={heroSrcset} sizes="100vw" width="1600" height="672"
+      <img class="page-hero-img" src={hero.src} srcset={hero.srcset} sizes="100vw" width="1600" height="672"
         alt={page.heroImage?.alt ?? 'Kevin and Shelly White'} fetchpriority="high" loading="eager" decoding="async" />
       <div class="container-site page-hero-text">
         <h1 class="type-hero">{page.heading}</h1>
@@ -45,7 +49,7 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
       <section class={`band ${i % 2 === 0 ? 'band-light-deep' : 'band-light'}`}>
         <div class={`container-site split ${i % 2 === 1 ? 'split-reverse' : ''}`}>
           {i % 2 === 0 && c.image && (
-            <img class="rounded-photo" src={urlFor(c.image).width(900).height(640).format('webp').quality(80).url()}
+            <img class="rounded-photo" src={chapterImg(c.image).src} srcset={chapterImg(c.image).srcset} sizes={CHAPTER_SIZES}
               width="900" height="640" loading="lazy" decoding="async" alt={c.image.alt ?? ''} />
           )}
           <div class="stack">
@@ -53,7 +57,7 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
             <div class="prose-story type-lead">{(c.body ?? '').split('\n\n').map((para: string) => <p set:html={withLinks(para)} />)}</div>
           </div>
           {i % 2 === 1 && c.image && (
-            <img class="rounded-photo" src={urlFor(c.image).width(900).height(640).format('webp').quality(80).url()}
+            <img class="rounded-photo" src={chapterImg(c.image).src} srcset={chapterImg(c.image).srcset} sizes={CHAPTER_SIZES}
               width="900" height="640" loading="lazy" decoding="async" alt={c.image.alt ?? ''} />
           )}
         </div>

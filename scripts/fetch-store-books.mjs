@@ -2,8 +2,9 @@
 /**
  * Build step (same pattern as daniel-evans scripts/fetch-store-editions.mjs): for every book in
  * src/data/author-books.json, read its store page on The Believer's Library and take the canonical
- * URL, cover, description and each edition's format / ISBN / price / availability from that page's
- * own Book JSON-LD. Used by /books/ for the cover fallback and the ItemList ISBN/image (Kevin
+ * URL, description and each edition's format / ISBN / price / availability from that page's
+ * own Book JSON-LD. Used by /books/ for the ItemList ISBN + price ONLY — covers come from Sanity, never from
+ * here (Kevin 2026-12-05 "ALL photos, bookcovers, etc load from Sanity"; Kevin
  * 2026-12-05 master plan: one page + one checkout per book, on TBL; no copied book page here).
  * Fails the build (exit 1) when a page is not 200 or has no priced edition, so a /books/ card can
  * never link a dead or priceless page.
@@ -42,10 +43,8 @@ for (const b of books) {
 		const order = { Paperback: 0, Hardback: 1, eBook: 2, Audiobook: 3 };
 		editions.sort((x, y) => (order[x.format] ?? 9) - (order[y.format] ?? 9));
 		if (!editions.some((e) => e.price)) throw new Error(`${b.slug}: no priced edition on ${url}`);
-		const cover = book.image || null;
-		if (!cover) throw new Error(`${b.slug}: no cover image on ${url}`);
 		out.books[b.slug] = { slug: b.slug, storeUrl: url, canonical, name: book.name, description: book.description || '',
-			datePublished: book.datePublished || null, genre: book.genre || [], cover, editions };
+			datePublished: book.datePublished || null, genre: book.genre || [], editions };
 	} catch (err) { errors.push(String(err.message || err)); }
 }
 if (errors.length) { console.error('fetch-store-books: FAILED\n  ' + errors.join('\n  ')); process.exit(1); }

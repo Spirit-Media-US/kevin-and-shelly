@@ -5,10 +5,9 @@ import { withLinks } from '../lib/withLinks';
 // Hero keeps the 100 Club pattern: srcset with a ≤640w entry, head preload with fetchpriority,
 // explicit width/height, no animation on the first section (Traits 1, 2, 7, 8).
 import Layout from '../layouts/Layout.astro';
-import { sanityClient, urlFor } from '../lib/sanity';
+import { sanityClient, urlFor, responsive } from '../lib/sanity';
 import { EPISODE_FIELDS, EPISODE_FILTER, episodeThumb, KEVIN, SHELLY } from '../lib/site';
 import authorBooks from '../data/author-books.json';
-import storeData from '../data/store-books.json';
 
 const data = await sanityClient.fetch(`{
   "home": *[_type == "homePage"][0],
@@ -31,15 +30,15 @@ const episodes = [...(data.episodes ?? [])].reverse();
 // OUR BOOKS (Kevin 2026-12-05 "1 a our books"; then "Shelly's books and Kevin's books show 4 and 4 in 4 sq view"):
 // the first 4 of Shelly's + first 4 of Kevin's as a 2x2 grid each, in the
 // /books/ order, each cover + title linking to its The Believer's Library page — same data and link rule
-// as src/pages/books.astro (author-books.json row = TBL page; Sanity cover, else the store's -300/-600.webp).
+// as src/pages/books.astro (author-books.json row = TBL page; Sanity cover only).
 const slugOf = (b: any) => String(b?._id ?? '').replace(/^drafts\./, '').replace(/^book-/, '');
 const TBL = 'https://thebelieverslibrary.com/books/';
 const UTM = '?utm_source=kevinandshelly&utm_medium=referral&utm_campaign=author-site';
 const tblOf = (b: any) => (authorBooks.books.some((r: any) => r.slug === slugOf(b)) ? `${TBL}${slugOf(b)}${UTM}` : null);
+// Sanity covers only (Kevin 2026-12-05 image pass): a book with no Sanity cover fails the build, never a broken image.
 const bookCover = (b: any, w: number) => {
-  if (b.cover) return urlFor(b.cover).width(w).format('webp').quality(82).url();
-  const base = String((storeData as any).books?.[slugOf(b)]?.cover ?? '').replace(/-1200\.jpg$/, '');
-  return `${base}-${w <= 360 ? 300 : 600}.webp`;
+  if (!b?.cover?.asset) throw new Error(`index.astro: book "${b?.title ?? b?._id}" (${b?._id}) has no Sanity cover — upload one in Studio (book.cover) before building.`);
+  return urlFor(b.cover).width(w).format('webp').quality(82).url();
 };
 const bookRatio = (b: any) => {
   const m = /-(\d+)x(\d+)-/.exec(b?.cover?.asset?._ref ?? '');
@@ -64,10 +63,10 @@ const bookCols = [
     return { ...c, boxRatio, boxScale: Math.min(1, (all[0].cellRatio * KEVIN_H) / boxRatio) };
   });
 
-const heroSrc = (w: number) => urlFor(home.heroImage).width(w).format('webp').quality(80).url();
-// Hero is shown uncropped (Kevin 2026-10-14: the word BELOVED must show). Native width 1527px,
-// so the largest srcset entry stops there and the image centers on wider screens.
-const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(1527)} 1527w`;
+// Hero is shown uncropped (Kevin 2026-10-14: the word BELOVED must show). srcset 640..2400w, capped at the
+// original's width (1527px native), so the largest entry stops there and the image centers on wider screens.
+const hero = responsive(home.heroImage, { srcWidth: 1280 });
+const heroSrcset = hero.srcset;
 const heroSizes = '(max-width: 1527px) 100vw, 1527px';
 const showIntro = (show?.description ?? '').split('\n\n')[0];
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -78,7 +77,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <!-- Lead terms first; marriage terms trail as secondary (Kevin 2026-12-05: "marriage yes but indirect not primary"). DataForSEO 2026-12-05. -->
     <meta name="keywords" content="Kevin and Shelly White, revival, our Father's love, Christian authors, Christian speakers, Christian couple, Christian marriage" />
-    <link rel="preload" as="image" href={heroSrc(1200)} imagesrcset={heroSrcset} imagesizes={heroSizes} fetchpriority="high" />
+    <link rel="preload" as="image" href={hero.src} imagesrcset={heroSrcset} imagesizes={heroSizes} fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [KEVIN, SHELLY] })}></script>
   </Fragment>
 
@@ -88,7 +87,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
       <img
         class="hero-img"
         data-hero
-        src={heroSrc(1200)}
+        src={hero.src}
         srcset={heroSrcset}
         sizes={heroSizes}
         width="1527"

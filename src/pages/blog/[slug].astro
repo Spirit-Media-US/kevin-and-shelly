@@ -3,7 +3,7 @@ import RelatedPosts from '../../components/RelatedPosts.astro';
 import ShareBar from '../../components/ShareBar.astro';
 import VoiceChips from '../../components/VoiceChips.astro';
 import Layout from '../../layouts/Layout.astro';
-import { sanityClient, urlFor } from '../../lib/sanity';
+import { sanityClient, urlFor, responsive } from '../../lib/sanity';
 import { breadcrumbs, ogFill, getSettings, ORIGIN, STORY_URL, trimDescription } from '../../lib/site';
 
 // Static site — pre-render all blog posts from Sanity at build time
@@ -93,6 +93,12 @@ const heroDims = (() => {
   return m ? { w: Number(m[1]), h: Number(m[2]) } : null;
 })();
 const heroIsWide = !heroDims || heroDims.w / heroDims.h >= 1.3;
+// Hero srcset 640..2400w capped at the original's width (Kevin 2026-12-05 image pass): wide = full-bleed 100vw cover;
+// square/portrait = contained at the band's inner height (328px phone / 536px desktop), so its width follows that.
+const heroResp = post.heroImage?.asset ? responsive(post.heroImage, { quality: 82 }) : null;
+const heroSizes = heroIsWide || !heroDims
+  ? '100vw'
+  : `(min-width: 1024px) min(100vw, ${Math.ceil(536 * heroDims.w / heroDims.h)}px), min(100vw, ${Math.ceil(328 * heroDims.w / heroDims.h)}px)`;
 // Share image only (SEO/OG audit 2026-12-05): exactly 1200x630 JPG. Wide photos crop (hotspot-aware);
 // square/portrait images (book covers) are FILLED on charcoal so the cover title is never cut off.
 const ogImage = post.heroImage
@@ -163,8 +169,8 @@ for (const b of Array.isArray(post.body) ? post.body : []) {
     <!-- HERO IMAGE -->
     <div class="w-full">
       {heroIsWide
-        ? <img src={heroImage} alt={post.heroImage?.alt || post.title} class="w-full h-72 lg:h-[600px] object-cover" />
-        : <div class="hero-contain bg-stone-deep"><img src={heroImage} alt={post.heroImage?.alt || post.title} class="block mx-auto h-full w-auto max-w-full object-contain" width={heroDims?.w} height={heroDims?.h} /></div>}
+        ? <img src={heroResp?.src ?? heroImage} srcset={heroResp?.srcset} sizes={heroResp ? heroSizes : undefined} alt={post.heroImage?.alt || post.title} class="w-full h-72 lg:h-[600px] object-cover" />
+        : <div class="hero-contain bg-stone-deep"><img src={heroResp?.src ?? heroImage} srcset={heroResp?.srcset} sizes={heroResp ? heroSizes : undefined} alt={post.heroImage?.alt || post.title} class="block mx-auto h-full w-auto max-w-full object-contain" width={heroDims?.w} height={heroDims?.h} /></div>}
     </div>
 
     <!-- POST HEADER -->
