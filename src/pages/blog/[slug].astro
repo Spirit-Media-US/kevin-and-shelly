@@ -104,6 +104,8 @@ const tags = post.tags || [];
 // Sign-off after the body from the author's first name (Kevin 2026-12-05): "— Kevin" / "— Shelly".
 // Co-written posts ("Kevin and Shelly White") sign "— Kevin and Shelly". Never typed into the Sanity body.
 const signOff = /\band\b/i.test(author) ? author.replace(/\s+White$/i, '') : author.split(/\s+/)[0];
+// Author colour (Kevin 2026-12-05): "— Kevin" in Kevin's colour, "— Shelly" in Shelly's; co-written stays neutral.
+const signOffClass = signOff === 'Kevin' ? 'author-kevin' : signOff === 'Shelly' ? 'author-shelly' : '';
 
 const bodyHtml = renderPortableText(post.body);
 ---
@@ -183,7 +185,7 @@ const bodyHtml = renderPortableText(post.body);
     <section class="bg-stone px-6 py-10 lg:px-8 lg:py-16">
       <div class="post-body mx-auto max-w-[680px]">
         <div set:html={bodyHtml} class="space-y-4" />
-        {signOff && <p class="post-signoff type-body-lg text-stone-700 leading-relaxed mt-4 mb-4">&mdash; {signOff}</p>}
+        {signOff && <p class={`post-signoff ${signOffClass} type-body-lg text-stone-700 leading-relaxed mt-4 mb-4`}>&mdash; {signOff}</p>}
       </div>
     </section>
 
@@ -196,6 +198,8 @@ const bodyHtml = renderPortableText(post.body);
 </Layout>
 
 <style>
+  /* Author colour on the sign-off (Kevin 2026-12-05). */
+  .post-body .post-signoff.author-kevin, .post-body .post-signoff.author-shelly { color: var(--author); }
   /* Square/portrait hero (book covers): whole image, centred on the light band, mobile-first height. */
   .hero-contain { background: var(--color-stone-deep); height: 360px; padding-block: 16px; }
   @media (min-width: 1024px) { .hero-contain { height: 600px; padding-block: 32px; } }

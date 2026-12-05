@@ -1,4 +1,5 @@
 ---
+import { withLinks, stripLinks } from '../lib/withLinks';
 // Story (About) — hero photo, intro, story sections alternating light bands.
 // The "What we lead" FHB + SMP cards were removed (Kevin 2026-12-05: it repeats the footer). SEO/AEO is carried by the
 // Person schema (worksFor Spirit Media Publishing) and the footer links; storyPage.ministries stays in Sanity, unrendered.
@@ -10,21 +11,12 @@ const page = await sanityClient.fetch(`*[_type == "storyPage"][0]{
   heading, intro, seoDescription, heroImage,
   chapters[]{heading, body, image}
 }`);
-// Story bodies are plain text; [words](https://url) becomes a link. Everything else is escaped.
-const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const withLinks = (t: string) => {
-  let out = '', last = 0;
-  for (const m of t.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
-    out += esc(t.slice(last, m.index)) + `<a class="link" href="${esc(m[2])}">${esc(m[1])}</a>`;
-    last = (m.index ?? 0) + m[0].length;
-  }
-  return out + esc(t.slice(last));
-};
+// Story intro + bodies are plain text; [words](https://url) becomes a link (src/lib/withLinks.ts).
 const heroSrc = (w: number) => urlFor(page.heroImage).width(w).height(Math.round(w * 0.42)).format('webp').quality(80).url();
 const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000)} 2000w`;
 ---
 
-<Layout title="Our Testimony of Revival | Kevin and Shelly White" description={page.seoDescription || trimDescription(page.intro)}>
+<Layout title="Our Testimony of Revival | Kevin and Shelly White" description={page.seoDescription || trimDescription(stripLinks(page.intro ?? ''))}>
   <Fragment slot="head">
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <link rel="preload" as="image" href={heroSrc(1200)} imagesrcset={heroSrcset} imagesizes="100vw" fetchpriority="high" />
@@ -44,7 +36,7 @@ const heroSrcset = `${heroSrc(640)} 640w, ${heroSrc(1200)} 1200w, ${heroSrc(2000
         alt={page.heroImage?.alt ?? 'Kevin and Shelly White'} fetchpriority="high" loading="eager" decoding="async" />
       <div class="container-site page-hero-text">
         <h1 class="type-hero">{page.heading}</h1>
-        <p class="type-lead">{page.intro}</p>
+        <p class="type-lead" set:html={withLinks(page.intro ?? '')} />
       </div>
     </section>
 
