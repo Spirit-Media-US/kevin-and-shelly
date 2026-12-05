@@ -61,7 +61,7 @@ const FHB_PRINT = 'https://fathersheartbible.com/print/';
 const FHB_READ = 'https://fathersheartbible.com/read/';
 ---
 
-<Layout title="Children's Books and Bible Stories | Kevin and Shelly White" description="Children's books and Bible stories by Shelly White: funny Bible stories and bedtime stories for kids, plus Kevin White's books on generosity from Christian authors." ogImage={ogImage} ogImageAlt={shareCover ? `${shareCover.title} by Shelly White, book cover` : undefined}>
+<Layout title="Books by Kevin and Shelly White | Children's Bible Stories" description="Children's books and Bible stories by Shelly White: funny Bible stories and bedtime stories for kids, plus Kevin White's books on generosity from Christian authors." ogImage={ogImage} ogImageAlt={shareCover ? `${shareCover.title} by Shelly White, book cover` : undefined}>
   <Fragment slot="head">
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     {firstShelly && <link rel="preload" as="image" href={cover(firstShelly, 280)} imagesrcset={`${cover(firstShelly, 280)} 1x, ${cover(firstShelly, 560)} 2x`} fetchpriority="high" />}
