@@ -76,7 +76,13 @@ const ICONS: Record<string, string> = {
       '@type': 'WebSite',
       name: SITE_NAME,
       url: siteOrigin,
-      publisher: { '@type': 'Organization', name: 'Spirit Media Publishing', url: 'https://spiritmediapublishing.com' },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Spirit Media Publishing',
+        url: 'https://spiritmediapublishing.com',
+        sameAs: ['https://fathersheartbible.com', 'https://thebelieverslibrary.com'],
+        contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+1-888-800-3744' },
+      },
     })}></script>
 
     <slot name="head" />
@@ -134,6 +140,20 @@ const ICONS: Record<string, string> = {
           </ul>
         )}
       </div>
+      <!-- SMP publisher block (Kevin 2026-12-05 ~16:30Z): SMP identity statement + 3 sites + SMP contact.
+           Secondary weight: below the site's own footer row, never hidden. Email address is never printed (MailtoLink). -->
+      <div class="container-site footer-smp">
+        <p class="footer-smp-statement">Spirit Media Publishing publishes Christian books and the Father's Heart Bible™ in Divine Voice™ Color. We deliver them through The Believer's Library: one app for every believer worldwide providing free Bibles and access to all Christian books.</p>
+        <ul class="footer-smp-links">
+          <li><a href="https://spiritmediapublishing.com">spiritmediapublishing.com</a></li>
+          <li><a href="https://fathersheartbible.com">fathersheartbible.com</a></li>
+          <li><a href="https://thebelieverslibrary.com">thebelieverslibrary.com</a></li>
+        </ul>
+        <div class="footer-smp-contact">
+          <MailtoLink email={['hello', 'spiritmediapublishing.com'].join('@')} class="footer-smp-btn">Email us</MailtoLink>
+          <a href="tel:+18888003744" class="footer-smp-phone">1-888-800-3744</a>
+        </div>
+      </div>
       <div class="container-site footer-legal">
         <p>
           &copy; {currentYear} {SITE_NAME}. All rights reserved. &bull; Powered by <a href="https://spiritmediapublishing.com">Spirit Media</a>
@@ -180,6 +200,14 @@ const ICONS: Record<string, string> = {
       .footer-nav a:hover, .footer-socials a:hover, .footer-mail:hover { color: var(--color-gold); }
       .footer-socials { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
       .footer-socials a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--color-on-dark-soft); }
+      .footer-smp { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--color-line-dark); font-size: 14px; color: var(--color-on-dark-soft); }
+      .footer-smp-statement { margin: 0 0 10px; max-width: 72ch; line-height: 1.55; }
+      .footer-smp-links { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+      .footer-smp-links a, .footer-smp-phone { color: var(--color-on-dark); text-decoration: none; overflow-wrap: anywhere; }
+      .footer-smp-links a:hover, .footer-smp-phone:hover { color: var(--color-gold); }
+      .footer-smp-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+      .footer-smp-btn { display: inline-block; padding: 8px 18px; border: 1px solid var(--color-on-dark-soft); border-radius: var(--radius); color: var(--color-on-dark); text-decoration: none; font-weight: 500; }
+      .footer-smp-btn:hover { border-color: var(--color-gold); color: var(--color-gold); }
       .footer-legal { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-line-dark); font-size: 13px; color: var(--color-on-dark-soft); }
       .footer-legal a { color: var(--color-on-dark); }
       @media (max-width: 720px) { .footer-row { flex-direction: column; align-items: flex-start; } }
