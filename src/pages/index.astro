@@ -173,7 +173,23 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
           <p class="type-lead">{home.newsletterText}</p>
         </div>
         <div class="signup">
-          <div id="ghl-signup-form" class="form-placeholder">Sign-up form</div>
+          <!-- Posts to functions/signup.ts → SMP GHL, tag source:kevinandshelly (Kevin 2026-12-05). -->
+          <form id="signup-form" class="signup-form" action="/signup" method="post" novalidate>
+            <label class="signup-field">
+              <span>First name <span class="signup-opt">(optional)</span></span>
+              <input type="text" name="firstName" autocomplete="given-name" maxlength="60" />
+            </label>
+            <label class="signup-field">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" required maxlength="254" />
+            </label>
+            <div class="signup-hp" aria-hidden="true">
+              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <button type="submit" class="btn btn-primary">Sign up</button>
+            <p class="signup-status" role="status" aria-live="polite"></p>
+            <p class="signup-note">New posts and episodes from Kevin and Shelly, sent by Spirit Media Publishing.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -191,4 +207,33 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'nume
   .home-ep-title { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
   .home-ep:hover .home-ep-title { color: var(--color-gold); }
   .hero-text { display: grid; gap: 18px; padding-block: clamp(28px, 4vw, 48px) clamp(48px, 6vw, 72px); }
+  .signup-form { display: grid; gap: 14px; }
+  .signup-field { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
+  .signup-opt { font-weight: 400; color: var(--color-soft); }
+  .signup-field input { font: inherit; font-weight: 400; font-size: 16px; padding: 11px 12px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: #fff; color: var(--color-ink); width: 100%; }
+  .signup-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .signup-form .btn { justify-self: start; }
+  .signup-status { margin: 0; font-size: 14px; min-height: 1em; }
+  .signup-note { margin: 0; font-size: 13.5px; color: var(--color-soft); }
 </style>
+
+<script>
+  const form = document.getElementById('signup-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector('.signup-status') as HTMLElement;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Please enter a valid email address.'; return; }
+      const btn = form.querySelector('button') as HTMLButtonElement;
+      btn.disabled = true;
+      status.textContent = 'Signing you up…';
+      try {
+        const res = await fetch('/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form).entries())) });
+        if (res.ok) { form.reset(); status.textContent = "Thank you. You're on the list."; }
+        else { const d = await res.json().catch(() => ({})); status.textContent = d.error ?? 'Something went wrong. Please try again.'; }
+      } catch { status.textContent = 'Something went wrong. Please try again.'; }
+      btn.disabled = false;
+    });
+  }
+</script>
