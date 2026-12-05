@@ -148,12 +148,14 @@ const ICONS: Record<string, string> = {
         <a href="https://spiritmediapublishing.com" class="footer-smp-logo" aria-label="Spirit Media Publishing">
           <img src="https://assets.spiritmediapublishing.com/spirit-media-publishing/smp-logo-redwhite.webp" alt="Spirit Media Publishing" width="440" height="44" loading="lazy" decoding="async" />
         </a>
+        <div class="footer-smp-row">
         <p class="footer-smp-statement">Spirit Media Publishing publishes Christian books and the Father's Heart Bible™ in Divine Voice™ Color. We deliver them through The Believer's Library: one app for every believer worldwide providing free Bibles and access to all Christian books.</p>
         <ul class="footer-smp-links">
           <li><a href="https://spiritmediapublishing.com"><img src="https://assets.spiritmediapublishing.com/spirit-media-publishing/smp-logo-square-512.png" alt="Spirit Media Publishing" width="56" height="56" loading="lazy" decoding="async" /><span>spiritmediapublishing.com</span></a></li>
           <li><a href="https://fathersheartbible.com"><img src="https://fathersheartbible.com/apple-touch-icon.png" alt="Father's Heart Bible" width="56" height="56" loading="lazy" decoding="async" /><span>fathersheartbible.com</span></a></li>
           <li><a href="https://thebelieverslibrary.com"><img src="https://assets.spiritmediapublishing.com/TBL/app/icon/red2-square-180.png" alt="The Believer's Library" width="56" height="56" loading="lazy" decoding="async" /><span>thebelieverslibrary.com</span></a></li>
         </ul>
+        </div>
         <div class="footer-smp-contact">
           <MailtoLink email={['hello', 'spiritmediapublishing.com'].join('@')} class="footer-smp-btn">Email us</MailtoLink>
           <a href="tel:+18888003744" class="footer-smp-phone">1-888-800-3744</a>
@@ -214,6 +216,12 @@ const ICONS: Record<string, string> = {
       .footer-smp-links img { display: block; width: 56px; height: 56px; border-radius: 12px; }
       .footer-smp-links a, .footer-smp-phone { color: var(--color-on-dark); text-decoration: none; overflow-wrap: anywhere; }
       .footer-smp-links a:hover, .footer-smp-phone:hover { color: var(--color-gold); }
+      /* Kevin 2026-12-05 ~17:55Z: desktop = icons beside the statement (shorter footer); mobile keeps the stack. */
+      @media (min-width: 768px) {
+        .footer-smp-row { display: flex; align-items: center; gap: 32px; margin-bottom: 16px; }
+        .footer-smp-row .footer-smp-statement { flex: 1 1 auto; margin: 0; }
+        .footer-smp-row .footer-smp-links { flex: 0 0 auto; flex-wrap: nowrap; margin: 0; gap: 24px; }
+      }
       .footer-smp-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
       .footer-smp :global(.footer-smp-btn) { display: inline-block; padding: 8px 18px; border: 1px solid var(--color-on-dark-soft); border-radius: var(--radius); color: var(--color-on-dark); text-decoration: none; font-weight: 500; }
       .footer-smp :global(.footer-smp-btn:hover) { border-color: var(--color-gold); color: var(--color-gold); }
