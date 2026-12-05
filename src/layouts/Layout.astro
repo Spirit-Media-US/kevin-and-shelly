@@ -53,6 +53,17 @@ const logo = (img: any, h: number) => (img ? { src: urlFor(img).height(h * 3).fo
 // (Kevin 2026-12-06: "same weight on all pages"). Footer keeps logoOnDark.
 const headerLogo = logo(settings?.logo, 45);
 const footerLogo = logo(settings?.logoOnDark, 40);
+// Footer "Published by" logos from Sanity siteSettings (Kevin 2026-12-05: every image loads from Sanity). Missing = build fails.
+const need = (k: string) => {
+  const img = settings?.[k];
+  if (!img?.asset) throw new Error(`Layout.astro: siteSettings.${k} has no Sanity image — set it in Studio before building.`);
+  return img;
+};
+const smpWordmark = urlFor(need('smpWordmark')).url(); // 440x44 original, shown at 260px wide
+const footerIcon = (k: string) => urlFor(need(k)).width(112).height(112).format('png').url(); // 56px @2x
+const smpIcon = footerIcon('smpIcon');
+const fhbIcon = footerIcon('fhbIcon');
+const tblIcon = footerIcon('tblIcon');
 // Social icon paths (same set as spiritmediapublishing.com footer), keyed by the Sanity social label.
 const ICONS: Record<string, string> = {
   Facebook: '<path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12Z"/>',
@@ -120,14 +131,14 @@ const ICONS: Record<string, string> = {
         </a>
         <nav class="nav-desktop" aria-label="Main">
           {NAV.map((item) => (
-            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={path === item.href.replace(/(.)\/$/, '$1') ? 'page' : undefined}>{item.label}</a>
           ))}
         </nav>
         <details class="nav-mobile">
           <summary aria-label="Menu"><span></span><span></span><span></span></summary>
           <nav aria-label="Main mobile">
             {NAV.map((item) => (
-              <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+              <a href={item.href} aria-current={path === item.href.replace(/(.)\/$/, '$1') ? 'page' : undefined}>{item.label}</a>
             ))}
           </nav>
         </details>
@@ -166,16 +177,16 @@ const ICONS: Record<string, string> = {
            Secondary weight: below the site's own footer row, never hidden. Email address is never printed (MailtoLink). -->
       <div class="container-site footer-smp">
         <!-- Kevin 2026-12-05 ~17:10Z: SMP logo with the red dove tops the statement; each site = icon stacked over its URL.
-             All images are the official production assets (SMP R2, FHB apple-touch-icon, TBL app icon); none in git. -->
+             Images: the official SMP / FHB / TBL assets, uploaded to Sanity siteSettings 2026-12-05; none in git. -->
         <a href="https://spiritmediapublishing.com" class="footer-smp-logo" aria-label="Spirit Media Publishing">
-          <img src="https://assets.spiritmediapublishing.com/spirit-media-publishing/smp-logo-redwhite.webp" alt="Spirit Media Publishing" width="440" height="44" loading="lazy" decoding="async" />
+          <img src={smpWordmark} alt="Spirit Media Publishing" width="440" height="44" loading="lazy" decoding="async" />
         </a>
         <div class="footer-smp-row">
         <p class="footer-smp-statement">Spirit Media Publishing publishes Christian books and the Father's Heart Bible™ in Divine Voice™ Color. We deliver them through The Believer's Library: one app for every believer worldwide providing free Bibles and access to all Christian books.</p>
         <ul class="footer-smp-links">
-          <li><a href="https://spiritmediapublishing.com" aria-label="Spirit Media Publishing"><img src="https://assets.spiritmediapublishing.com/spirit-media-publishing/smp-logo-square-512.png" alt="Spirit Media Publishing" width="56" height="56" loading="lazy" decoding="async" /><span>spiritmediapublishing.com</span></a></li>
-          <li><a href="https://fathersheartbible.com" aria-label="Father's Heart Bible"><img src="https://fathersheartbible.com/apple-touch-icon.png" alt="Father's Heart Bible" width="56" height="56" loading="lazy" decoding="async" /><span>fathersheartbible.com</span></a></li>
-          <li><a href="https://thebelieverslibrary.com" aria-label="The Believer's Library"><img src="https://assets.spiritmediapublishing.com/TBL/app/icon/red2-square-180.png" alt="The Believer's Library" width="56" height="56" loading="lazy" decoding="async" /><span>thebelieverslibrary.com</span></a></li>
+          <li><a href="https://spiritmediapublishing.com" aria-label="Spirit Media Publishing"><img src={smpIcon} alt="Spirit Media Publishing" width="56" height="56" loading="lazy" decoding="async" /><span>spiritmediapublishing.com</span></a></li>
+          <li><a href="https://fathersheartbible.com" aria-label="Father's Heart Bible"><img src={fhbIcon} alt="Father's Heart Bible" width="56" height="56" loading="lazy" decoding="async" /><span>fathersheartbible.com</span></a></li>
+          <li><a href="https://thebelieverslibrary.com" aria-label="The Believer's Library"><img src={tblIcon} alt="The Believer's Library" width="56" height="56" loading="lazy" decoding="async" /><span>thebelieverslibrary.com</span></a></li>
         </ul>
         </div>
         <div class="footer-smp-contact">

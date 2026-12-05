@@ -37,11 +37,11 @@ const pricedOf = (b: any) => store(b)?.editions?.find((e: any) => e.price && e.c
 // Share image (SEO/OG audit 2026-12-05): Shelly's newest Sanity cover FILLED to 1200x630 on charcoal (title never cut).
 const shareCover = (shelly ?? []).find((b: any) => b.cover);
 const ogImage = shareCover ? ogFill(shareCover.cover) : undefined;
-// Sanity cover when the doc has one; otherwise the store's pre-sized cover (-300/-600.webp).
+// Every cover loads from Sanity (Kevin 2026-12-05: "ALL photos, bookcovers, etc load from Sanity"). A book doc with
+// no Sanity cover FAILS THE BUILD — no store/R2 fallback, so a missing cover can never ship as a broken image.
 const cover = (b: any, w: number) => {
-  if (b.cover) return urlFor(b.cover).width(w).format('webp').quality(82).url();
-  const base = String(store(b)?.cover ?? '').replace(/-1200\.jpg$/, '');
-  return `${base}-${w <= 360 ? 300 : 600}.webp`;
+  if (!b?.cover?.asset) throw new Error(`books.astro: book "${b?.title ?? b?._id}" (${b?._id}) has no Sanity cover — upload one in Studio (book.cover) before building.`);
+  return urlFor(b.cover).width(w).format('webp').quality(82).url();
 };
 const ratio = (b: any) => {
   const m = /-(\d+)x(\d+)-/.exec(b?.cover?.asset?._ref ?? '');
@@ -72,7 +72,7 @@ const FHB_READ = 'https://fathersheartbible.com/read/';
         '@type': 'Book', name: b.title,
         author: { '@type': 'Person', name: b.author, url: 'https://kevinandshelly.com/story/' },
         publisher: { '@type': 'Organization', name: 'Spirit Media Publishing', url: 'https://spiritmediapublishing.com' },
-        url: `${TBL}${slugOf(b)}`, image: store(b)?.cover ?? cover(b, 600),
+        url: `${TBL}${slugOf(b)}`, image: urlFor(b.cover).width(1200).url(),
         ...(isbnOf(b) ? { isbn: isbnOf(b) } : {}),
         ...(kwOf(b) ? { keywords: kwOf(b) } : {}),
         offers: {

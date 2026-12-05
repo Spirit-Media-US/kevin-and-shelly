@@ -1,8 +1,9 @@
 ---
 import RelatedPosts from '../../components/RelatedPosts.astro';
 import ShareBar from '../../components/ShareBar.astro';
+import VoiceChips from '../../components/VoiceChips.astro';
 import Layout from '../../layouts/Layout.astro';
-import { sanityClient, urlFor } from '../../lib/sanity';
+import { sanityClient, urlFor, responsive } from '../../lib/sanity';
 import { breadcrumbs, ogFill, getSettings, ORIGIN, STORY_URL, trimDescription } from '../../lib/site';
 
 // Static site — pre-render all blog posts from Sanity at build time
@@ -43,6 +44,10 @@ function renderPortableText(blocks: any[]): string {
           if (marks.length > 0) {
             if (marks.includes('strong')) text = `<strong>${text}</strong>`;
             if (marks.includes('em')) text = `<em>${text}</em>`;
+            // Divine Voice™ Color decorators (Kevin 2026-12-05) — same inks as the /books/ chips.
+            if (marks.includes('dvcFather')) text = `<span class="dvc dvc-father">${text}</span>`;
+            if (marks.includes('dvcSon')) text = `<span class="dvc dvc-son">${text}</span>`;
+            if (marks.includes('dvcSpirit')) text = `<span class="dvc dvc-spirit">${text}</span>`;
             // Marks are markDef _key strings (standard Portable Text); resolve them
             // against block.markDefs. Inline link objects are still accepted.
             const markDefs = Array.isArray(block.markDefs) ? block.markDefs : [];
@@ -88,6 +93,12 @@ const heroDims = (() => {
   return m ? { w: Number(m[1]), h: Number(m[2]) } : null;
 })();
 const heroIsWide = !heroDims || heroDims.w / heroDims.h >= 1.3;
+// Hero srcset 640..2400w capped at the original's width (Kevin 2026-12-05 image pass): wide = full-bleed 100vw cover;
+// square/portrait = contained at the band's inner height (328px phone / 536px desktop), so its width follows that.
+const heroResp = post.heroImage?.asset ? responsive(post.heroImage, { quality: 82 }) : null;
+const heroSizes = heroIsWide || !heroDims
+  ? '100vw'
+  : `(min-width: 1024px) min(100vw, ${Math.ceil(536 * heroDims.w / heroDims.h)}px), min(100vw, ${Math.ceil(328 * heroDims.w / heroDims.h)}px)`;
 // Share image only (SEO/OG audit 2026-12-05): exactly 1200x630 JPG. Wide photos crop (hotspot-aware);
 // square/portrait images (book covers) are FILLED on charcoal so the cover title is never cut off.
 const ogImage = post.heroImage
@@ -107,7 +118,17 @@ const signOff = /\band\b/i.test(author) ? author.replace(/\s+White$/i, '') : aut
 // Author colour (Kevin 2026-12-05): "— Kevin" in Kevin's colour, "— Shelly" in Shelly's; co-written stays neutral.
 const signOffClass = signOff === 'Kevin' ? 'author-kevin' : signOff === 'Shelly' ? 'author-shelly' : '';
 
-const bodyHtml = renderPortableText(post.body);
+// Body split into HTML runs and component blocks (dvcChips -> VoiceChips, the one source shared with /books/).
+const bodySegments: Array<{ html: string } | { chips: true }> = [];
+for (const b of Array.isArray(post.body) ? post.body : []) {
+  if (b?._type === 'dvcChips') bodySegments.push({ chips: true });
+  else {
+    const html = renderPortableText([b]);
+    const last = bodySegments[bodySegments.length - 1];
+    if (last && 'html' in last) last.html += html;
+    else bodySegments.push({ html });
+  }
+}
 ---
 
 <Layout
@@ -148,14 +169,14 @@ const bodyHtml = renderPortableText(post.body);
     <!-- HERO IMAGE -->
     <div class="w-full">
       {heroIsWide
-        ? <img src={heroImage} alt={post.heroImage?.alt || post.title} class="w-full h-72 lg:h-[600px] object-cover" />
-        : <div class="hero-contain bg-stone-deep"><img src={heroImage} alt={post.heroImage?.alt || post.title} class="block mx-auto h-full w-auto max-w-full object-contain" width={heroDims?.w} height={heroDims?.h} /></div>}
+        ? <img src={heroResp?.src ?? heroImage} srcset={heroResp?.srcset} sizes={heroResp ? heroSizes : undefined} alt={post.heroImage?.alt || post.title} class="w-full h-72 lg:h-[600px] object-cover" />
+        : <div class="hero-contain bg-stone-deep"><img src={heroResp?.src ?? heroImage} srcset={heroResp?.srcset} sizes={heroResp ? heroSizes : undefined} alt={post.heroImage?.alt || post.title} class="block mx-auto h-full w-auto max-w-full object-contain" width={heroDims?.w} height={heroDims?.h} /></div>}
     </div>
 
     <!-- POST HEADER -->
     <section class="bg-stone px-6 pt-10 pb-2 lg:px-8">
       <div class="mx-auto max-w-[680px]">
-        <a href="/blog" class="inline-flex items-center gap-1.5 text-sm font-semibold text-denim hover:text-denim-deep transition-colors mb-5">&larr; Back to Blog</a>
+        <a href="/blog/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-denim hover:text-denim-deep transition-colors mb-5">&larr; Back to Blog</a>
         <h1 class="type-hero text-ink">{post.title}</h1>
         {post.excerpt && <p class="mt-3 type-body-lg text-stone-600 max-w-2xl">{post.excerpt}</p>}
         <div class="flex items-center gap-3 mt-4 pb-8 text-sm text-stone-500 border-b border-stone-200">
@@ -172,7 +193,7 @@ const bodyHtml = renderPortableText(post.body);
         <div class="mx-auto max-w-[680px]">
           <div class="flex flex-wrap gap-2">
             {tags.map((tag: string) => (
-              <a href={`/blog?tag=${encodeURIComponent(tag)}`} class="text-xs font-semibold text-stone-600 bg-stone-200 hover:bg-denim hover:text-white rounded-full px-3 py-1 transition-colors">
+              <a href={`/blog/?tag=${encodeURIComponent(tag)}`} class="text-xs font-semibold text-stone-600 bg-stone-200 hover:bg-denim hover:text-white rounded-full px-3 py-1 transition-colors">
                 {tag}
               </a>
             ))}
@@ -184,13 +205,17 @@ const bodyHtml = renderPortableText(post.body);
     <!-- POST CONTENT -->
     <section class="bg-stone px-6 py-10 lg:px-8 lg:py-16">
       <div class="post-body mx-auto max-w-[680px]">
-        <div set:html={bodyHtml} class="space-y-4" />
+        {bodySegments.map((seg) =>
+          'chips' in seg
+            ? <div class="post-dvc-chips"><VoiceChips size="1.25rem" class="mb-0" /></div>
+            : <div set:html={seg.html} class="space-y-4" />
+        )}
         {signOff && <p class={`post-signoff ${signOffClass} type-body-lg text-stone-700 leading-relaxed mt-4 mb-4`}>&mdash; {signOff}</p>}
       </div>
     </section>
 
     <!-- SHARE BAR -->
-    <ShareBar title={post.title} url={`https://kevinandshelly.com/blog/${post.slug.current}`} />
+    <ShareBar title={post.title} url={`https://kevinandshelly.com/blog/${post.slug.current}/`} />
 
     <!-- RELATED POSTS -->
     <RelatedPosts currentSlug={`/blog/${post.slug.current}`} currentTags={tags} />
@@ -199,6 +224,10 @@ const bodyHtml = renderPortableText(post.body);
 
 <style>
   /* Author colour on the sign-off (Kevin 2026-12-05). */
+  .post-body :global(.dvc-father) { color: var(--color-voice-father); }
+  .post-body :global(.dvc-son) { color: var(--color-voice-son); }
+  .post-body :global(.dvc-spirit) { color: var(--color-voice-spirit); }
+  .post-dvc-chips { margin: 28px 0 32px; }
   .post-body .post-signoff.author-kevin, .post-body .post-signoff.author-shelly { color: var(--author); }
   /* Square/portrait hero (book covers): whole image, centred on the light band, mobile-first height. */
   .hero-contain { background: var(--color-stone-deep); height: 360px; padding-block: 16px; }

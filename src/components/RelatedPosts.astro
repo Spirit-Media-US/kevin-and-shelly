@@ -43,7 +43,7 @@ const related = allPosts
     <h2 class="font-serif text-2xl font-bold text-ink mb-8">Related Posts</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {related.map((post: any) => (
-        <a href={post.slug} class="group bg-stone rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+        <a href={`${post.slug}/`} class="group bg-stone rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
           <div class="h-36 overflow-hidden">
             {post.heroImage ? (
               <img

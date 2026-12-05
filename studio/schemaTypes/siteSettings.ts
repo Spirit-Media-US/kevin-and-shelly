@@ -19,5 +19,10 @@ export default {
       ] }],
     },
     { name: 'location', title: 'Location Line (footer)', type: 'string' },
+    // Footer "Published by" block logos (Kevin 2026-12-05: every image loads from Sanity).
+    { name: 'smpWordmark', title: 'Footer: Spirit Media Publishing wordmark', type: 'image', fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }] },
+    { name: 'smpIcon', title: 'Footer: Spirit Media Publishing icon', type: 'image', fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }] },
+    { name: 'fhbIcon', title: "Footer: Father's Heart Bible icon", type: 'image', fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }] },
+    { name: 'tblIcon', title: "Footer: The Believer's Library icon", type: 'image', fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }] },
   ],
 };
