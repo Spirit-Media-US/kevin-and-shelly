@@ -4,6 +4,8 @@
 
 This site: Kevin and Shelly | Repo: github.com/Spirit-Media-US/kevin-and-shelly | Domain: kevinandshelly.com (GoDaddy, SMP account) | Sanity ID: a53g9qeq | Registry project: aec0e58e (newsite)
 
+DNS Pattern: 2 (CF nameservers — Kevin approved 2026-12-05 '2 yes'; GoDaddy email records copied)
+
 **Build protocol:** /home/deploy/bin/tools-api/pipelines/newsite/CLAUDE.md
 **Blog protocol:** /home/deploy/claude-config/specs/blog-protocol.md
 
