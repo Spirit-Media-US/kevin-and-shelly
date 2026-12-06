@@ -1,3 +1,4 @@
+// CMS-content rebuild marker 2026-12-06 (footer socials from Sanity siteSettings)
 import { sanityClient, urlFor } from './sanity';
 
 export const SITE_NAME = 'Kevin and Shelly White';
