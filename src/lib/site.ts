@@ -75,6 +75,7 @@ const SMP_FAMILY = ['https://spiritmediapublishing.com', 'https://fathersheartbi
 
 export const KEVIN = {
   '@type': 'Person',
+  '@id': `${ORIGIN}/#person`,
   name: 'Kevin White',
   jobTitle: 'Christian author, podcast host and publisher',
   image: PEOPLE_PHOTO,
@@ -95,6 +96,7 @@ export const KEVIN = {
 // Shelly sameAs: Facebook + Instagram supplied by Kevin 2026-12-05.
 export const SHELLY = {
   '@type': 'Person',
+  '@id': `${ORIGIN}/#shelly`,
   name: 'Shelly White',
   jobTitle: "Children's book author and podcast host",
   image: PEOPLE_PHOTO,
