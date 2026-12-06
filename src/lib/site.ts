@@ -86,7 +86,7 @@ export const KEVIN = {
     'https://www.facebook.com/kevinwhite.usa',
     'https://www.instagram.com/kevinwhiteus/',
     'https://www.linkedin.com/in/kevinwhiteus/',
-    'https://www.youtube.com/@KevinWhiteTV',
+    'https://www.youtube.com/@kevinandshelly',
     ...SMP_FAMILY,
   ],
 };
