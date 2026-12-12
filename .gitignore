@@ -18,6 +18,10 @@ node_modules/
 *.svg
 *.mp4
 *.mp3
+*.wav
+*.m4a
+*.aiff
+*.flac
 *.mov
 *.pdf
 *.bak
