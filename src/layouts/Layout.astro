@@ -9,6 +9,8 @@ import MailtoLink from '../components/MailtoLink.astro';
 import { urlFor } from '../lib/sanity';
 import { FOOTER_NAV, getSettings, NAV, SITE_NAME } from '../lib/site';
 import '../styles/global.css';
+import ShareFloat from '../components/ShareFloat.astro';
+import { hasShareTab } from '../lib/share-tab';
 
 interface Props {
   title: string;
@@ -149,6 +151,7 @@ const ICONS: Record<string, string> = {
       </div>
     </header>
 
+    {hasShareTab(Astro.url.pathname) && <ShareFloat title={title} url={canonicalURL} />}
     <slot />
 
     <!-- Compact footer (Kevin 2026-10-15): one row — logo · nav · email · social icons — then the legal line.
